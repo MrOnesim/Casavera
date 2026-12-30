@@ -123,7 +123,10 @@ export function AdminSettingsModules({
     return (
       <form onSubmit={handleSaveBank} className="max-w-xl space-y-4">
         <div>
-          <h2 className="text-xl font-semibold text-[#141413]">Configuración bancaria</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+            <span className="text-[#A6894E]">N°12</span> — Banco
+          </p>
+          <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Configuración bancaria</h2>
           <p className="text-xs text-[#5A5A56] mt-0.5">
             Estos datos se muestran en el checkout y nunca se escriben en el código fuente.
           </p>
@@ -184,7 +187,10 @@ export function AdminSettingsModules({
   if (section === 'general') {
     return (
       <form onSubmit={handleSaveGeneral} className="max-w-xl space-y-4">
-        <h2 className="text-xl font-semibold text-[#141413]">Configuración general</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°13</span> — General
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Configuración general</h2>
         <div className="space-y-3 border border-[#E5E5E0] bg-white p-6 text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -219,6 +225,18 @@ export function AdminSettingsModules({
               <label className="block mb-1 text-[#5A5A56]">Periodo comercial</label>
               <input value={genForm.campaignPeriod || ''} onChange={(e) => setGenForm({ ...genForm, campaignPeriod: e.target.value })} className="w-full px-3 py-2 border border-[#E5E5E0]" />
             </div>
+            <div className="md:col-span-2">
+              <label className="block mb-1 text-[#5A5A56]">Dirección del almacén / domicilio social</label>
+              <input
+                value={genForm.companyAddress || ''}
+                onChange={(e) => setGenForm({ ...genForm, companyAddress: e.target.value })}
+                placeholder="Calle, número, código postal, ciudad, España"
+                className="w-full px-3 py-2 border border-[#E5E5E0]"
+              />
+              <p className="mt-1 text-[11px] text-[#5A5A56]">
+                Se muestra en el pie de página, la página de contacto y el aviso legal.
+              </p>
+            </div>
           </div>
           <button type="submit" className="px-6 py-2.5 bg-[#141413] text-white font-medium cursor-pointer">
             Guardar configuración
@@ -231,7 +249,10 @@ export function AdminSettingsModules({
   if (section === 'categorias') {
     return (
       <div className="space-y-5">
-        <h2 className="text-xl font-semibold text-[#141413]">Gestión de categorías</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°03</span> — Categorías
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de categorías</h2>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -267,7 +288,10 @@ export function AdminSettingsModules({
   if (section === 'promociones') {
     return (
       <div className="space-y-5">
-        <h2 className="text-xl font-semibold text-[#141413]">Gestión de promociones</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°10</span> — Promociones
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de promociones</h2>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -325,7 +349,10 @@ export function AdminSettingsModules({
   if (section === 'resenas') {
     return (
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-[#141413]">Moderación de reseñas</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°11</span> — Reseñas
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Moderación de reseñas</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
           {reviews.map((r) => (
             <div key={r.id} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -368,7 +395,10 @@ export function AdminSettingsModules({
   if (section === 'administradores') {
     return (
       <div className="space-y-5">
-        <h2 className="text-xl font-semibold text-[#141413]">Gestión de administradores</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°14</span> — Administradores
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de administradores</h2>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -387,7 +417,7 @@ export function AdminSettingsModules({
           }}
           className="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs"
         >
-          <input value={newAdminUid} onChange={(e) => setNewAdminUid(e.target.value)} placeholder="UID Firebase" className="px-3 py-2 border border-[#E5E5E0] bg-white font-mono" />
+          <input value={newAdminUid} onChange={(e) => setNewAdminUid(e.target.value)} placeholder="UID del usuario (Auth)" className="px-3 py-2 border border-[#E5E5E0] bg-white font-mono" />
           <input value={newAdminEmail} onChange={(e) => setNewAdminEmail(e.target.value)} placeholder="correo@casavera.es" className="px-3 py-2 border border-[#E5E5E0] bg-white" />
           <input value={newAdminName} onChange={(e) => setNewAdminName(e.target.value)} placeholder="Nombre" className="px-3 py-2 border border-[#E5E5E0] bg-white" />
           <div className="flex gap-2">
@@ -417,7 +447,10 @@ export function AdminSettingsModules({
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <h2 className="text-xl font-semibold text-[#141413]">Registro de auditoría</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°16</span> — Auditoría
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Registro de auditoría</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs max-h-72 overflow-y-auto">
           {auditLogs.map((log) => (
             <div key={log.id} className="px-4 py-2.5 flex justify-between gap-4">
@@ -433,7 +466,7 @@ export function AdminSettingsModules({
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-base font-semibold text-[#141413]">Notificaciones de correo</h3>
+        <h3 className="font-serif-display text-xl font-medium text-[#141413]">Notificaciones de correo</h3>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs max-h-60 overflow-y-auto">
           {notifications.map((n) => (
             <div key={n.id} className="px-4 py-2.5 flex justify-between gap-4">
@@ -446,7 +479,7 @@ export function AdminSettingsModules({
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-base font-semibold text-[#141413]">Suscriptores al boletín ({newsletter.length})</h3>
+        <h3 className="font-serif-display text-xl font-medium text-[#141413]">Suscriptores al boletín ({newsletter.length})</h3>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs max-h-48 overflow-y-auto">
           {newsletter.map((s) => (
             <div key={s.id} className="px-4 py-2">{s.email}</div>

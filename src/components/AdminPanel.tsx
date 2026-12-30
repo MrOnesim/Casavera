@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { signInWithPopup, signOut, type User } from 'firebase/auth';
+import type { User } from '@supabase/supabase-js';
 import { LogOut, RefreshCw, Shield } from 'lucide-react';
-import { auth, googleProvider, INITIAL_ADMIN_EMAIL } from '../lib/firebase';
+import { supabase } from '../lib/supabase';
 import {
+  fetchAdminMe,
   fetchAdminNewsletter,
   fetchAdminOrders,
   fetchAdminPromotions,
@@ -102,11 +103,29 @@ export function AdminPanel({
   const [auditLogs, setAuditLogs] = useState<AuditLogRecord[]>([]);
   const [notifications, setNotifications] = useState<EmailNotificationRecord[]>([]);
   const [newsletter, setNewsletter] = useState<NewsletterRecord[]>([]);
+  const [adminRecord, setAdminRecord] = useState<AdminUserRecord | null>(null);
 
-  const isAuthorizedAdmin =
-    Boolean(user?.emailVerified) &&
-    (user?.email?.toLowerCase() === INITIAL_ADMIN_EMAIL.toLowerCase() ||
-      admins.some((a) => a.email.toLowerCase() === user?.email?.toLowerCase() && a.active));
+  // Admin identity is enforced by the database (admins table + RLS + RPCs).
+  // The panel only mirrors it for gating the UI.
+  const isAuthorizedAdmin = Boolean(user?.email_confirmed_at) && Boolean(adminRecord?.active);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!user?.email_confirmed_at) {
+      setAdminRecord(null);
+      return;
+    }
+    void fetchAdminMe()
+      .then((record) => {
+        if (!cancelled) setAdminRecord(record);
+      })
+      .catch(() => {
+        if (!cancelled) setAdminRecord(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user]);
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -114,7 +133,7 @@ export function AdminPanel({
   };
 
   const loadAll = useCallback(async () => {
-    if (!user?.emailVerified) return;
+    if (!isAuthorizedAdmin) return;
     setLoading(true);
     try {
       const [
@@ -162,19 +181,25 @@ export function AdminPanel({
     } finally {
       setLoading(false);
     }
-  }, [user, onStoreDataChanged]);
+  }, [isAuthorizedAdmin, onStoreDataChanged]);
 
   useEffect(() => {
-    if (authReady && user?.emailVerified) {
+    if (authReady && isAuthorizedAdmin) {
       setAuthError('');
       void loadAll();
     }
-  }, [authReady, user, loadAll]);
+  }, [authReady, isAuthorizedAdmin, loadAll]);
 
   const handleSignIn = async () => {
     setAuthError('');
     try {
-      await signInWithPopup(auth, googleProvider);
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) {
+        setAuthError('No se pudo completar el inicio de sesión con Google.');
+      }
     } catch {
       setAuthError('No se pudo completar el inicio de sesión con Google.');
     }
@@ -194,8 +219,8 @@ export function AdminPanel({
         <div className="border border-[#E5E5E0] bg-white p-10 text-center space-y-5">
           <Shield className="w-7 h-7 text-[#876E3A] mx-auto" aria-hidden="true" />
           <div>
-            <p className="text-xs text-[#876E3A] tracking-[0.14em] mb-1">Área restringida</p>
-            <h1 className="font-serif-display text-3xl text-[#141413]">Panel Administrativo</h1>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">N°01 — Área restringida</p>
+            <h1 className="font-serif-display text-4xl font-medium text-[#141413]">Panel <em className="italic text-[#876E3A]">Administrativo</em></h1>
           </div>
           <p className="text-xs text-[#5A5A56] leading-relaxed">
             Inicia sesión con tu cuenta verificada de administrador para gestionar productos, inventario, justificantes bancarios y configuración de CASAVERA.
@@ -217,7 +242,7 @@ export function AdminPanel({
             {user && (
               <button
                 type="button"
-                onClick={() => void signOut(auth)}
+                onClick={() => void supabase.auth.signOut()}
                 className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer"
               >
                 Cerrar sesión
@@ -234,23 +259,26 @@ export function AdminPanel({
       {/* Sidebar */}
       <aside className="lg:w-64 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-[#E5E5E0] flex flex-col">
         <div className="px-5 py-5 border-b border-[#E5E5E0]">
-          <p className="text-xs text-[#876E3A] tracking-[0.12em]">CASAVERA Admin</p>
-          <p className="text-xs text-[#5A5A56] truncate mt-1">{user.email}</p>
+          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">CASAVERA<span className="text-[#A6894E]">.</span> Admin</p>
+          <p className="mt-1 truncate text-xs text-[#5A5A56]">{user.email}</p>
         </div>
 
         <nav aria-label="Módulos administrativos" className="p-3 flex lg:flex-col gap-1 overflow-x-auto">
-          {SIDEBAR_ITEMS.map((item) => (
+          {SIDEBAR_ITEMS.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setActiveTab(item.id)}
-              className={`text-left px-3 py-2 text-xs whitespace-nowrap transition-colors cursor-pointer ${
+              className={`flex items-baseline gap-2 px-3 py-2 text-left whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === item.id
-                  ? 'bg-[#141413] text-white font-medium'
+                  ? 'bg-[#141413] text-white'
                   : 'text-[#5A5A56] hover:bg-[#F6F6F4] hover:text-[#141413]'
               }`}
             >
-              {item.label}
+              <span className="text-[9px] font-semibold tracking-wide text-[#A6894E]">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <span className="font-serif-display text-[15px] leading-tight">{item.label}</span>
             </button>
           ))}
         </nav>
@@ -258,7 +286,7 @@ export function AdminPanel({
         <div className="mt-auto p-4 border-t border-[#E5E5E0] hidden lg:block">
           <button
             type="button"
-            onClick={() => void signOut(auth)}
+            onClick={() => void supabase.auth.signOut()}
             className="inline-flex items-center gap-2 text-xs text-[#5A5A56] hover:text-[#141413] cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" /> Cerrar sesión
@@ -269,9 +297,14 @@ export function AdminPanel({
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-5 md:p-8 space-y-6">
         <div className="flex items-center justify-between gap-4 border-b border-[#E5E5E0] pb-4">
-          <p className="text-xs text-[#5A5A56]">
-            Administración / <strong className="text-[#141413]">{SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label}</strong>
-          </p>
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+              <span className="text-[#A6894E]">N°{String(SIDEBAR_ITEMS.findIndex((i) => i.id === activeTab) + 1).padStart(2, '0')}</span> — Administración
+            </p>
+            <h2 className="mt-1 font-serif-display text-3xl font-medium leading-tight text-[#141413]">
+              {SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label}
+            </h2>
+          </div>
           <button
             type="button"
             onClick={() => void loadAll()}

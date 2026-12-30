@@ -21,6 +21,10 @@ export function ProductCard({
   onToggleCompare,
 }: ProductCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
+  const discountPct =
+    product.previousPrice && product.previousPrice > product.price
+      ? Math.round((1 - product.price / product.previousPrice) * 100)
+      : 0;
 
   return (
     <article className="group flex flex-col bg-white transition-transform duration-200 hover:-translate-y-0.5">
@@ -44,19 +48,27 @@ export function ProductCard({
             <span className="text-[11px] font-mono text-[#5A5A56] mt-1">{product.sku}</span>
           </div>
         )}
+        {discountPct > 0 && (
+          <span className="absolute left-3 top-3 bg-[#141413] px-2 py-1 text-[11px] font-semibold tabular-nums text-white">
+            −{discountPct}%
+          </span>
+        )}
+        {product.isNew && discountPct === 0 && (
+          <span className="absolute left-3 top-3 bg-[#A6894E] px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
+            Nuevo
+          </span>
+        )}
       </button>
 
       <div className="pt-4 flex flex-col flex-1">
-        <div className="flex items-center gap-2 text-[11px] text-[#5A5A56] tracking-wide mb-1.5">
-          <span className="truncate">{categoryName || product.brand || 'CASAVERA'}</span>
-          <span aria-hidden="true">·</span>
-          <span className="font-mono">{product.sku}</span>
-        </div>
+        <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#876E3A]">
+          {categoryName || product.brand || 'CASAVERA'}
+        </p>
 
         <button
           type="button"
           onClick={() => onSelect(product)}
-          className="text-left text-[15px] font-semibold text-[#141413] leading-snug hover:text-[#876E3A] transition-colors cursor-pointer"
+          className="text-left font-serif-display text-[21px] font-medium leading-tight text-[#141413] transition-colors hover:text-[#876E3A] cursor-pointer"
         >
           {product.name}
         </button>
@@ -70,7 +82,7 @@ export function ProductCard({
         <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-b border-[#E5E5E0] pb-4">
           <div className="flex flex-col">
             <div className="flex items-baseline gap-2">
-              <span className="text-[15px] font-semibold text-[#141413] tabular-nums">
+              <span className="font-serif-display text-[22px] font-semibold leading-none text-[#141413] tabular-nums">
                 {formatEUR(product.price)}
               </span>
               {product.previousPrice && product.previousPrice > product.price && (

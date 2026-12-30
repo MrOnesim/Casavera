@@ -1,7 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { Eye, EyeOff, Plus, Trash2, UploadCloud } from 'lucide-react';
 import { AVAILABILITY_LABELS, computeAvailability, formatEUR } from '../../lib/commerce';
-import { deleteProduct, makeSafeId, saveProduct, seedCatalogIfAdmin } from '../../lib/storeService';
+import {
+  deleteProduct,
+  deleteProductImage,
+  makeSafeId,
+  saveProduct,
+  seedCatalogIfAdmin,
+  uploadProductImage,
+  validateProductImage,
+} from '../../lib/storeService';
+import { INITIAL_PRODUCTS } from '../../data/catalog';
 import type { Category, Product } from '../../types';
 
 interface AdminProductsModuleProps {
@@ -31,7 +40,8 @@ const EMPTY_FORM: Product = {
   featured: false,
   isNew: false,
   isOffer: false,
-  imageUrl: '/src/assets/images/cat_cocina_espresso_1798598192692.jpg',
+  imageUrl: '',
+  gallery: [],
   specs: [],
 };
 
@@ -47,6 +57,7 @@ export function AdminProductsModule({
   const [specInput, setSpecInput] = useState('');
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const filtered = products.filter((p) => {
     const q = search.trim().toLowerCase();
@@ -105,6 +116,10 @@ export function AdminProductsModule({
       onNotify('Completa SKU, nombre y un precio mayor que 0 €.');
       return;
     }
+    if (!editing.imageUrl.trim()) {
+      onNotify('Sube una imagen principal o pega su URL antes de guardar.');
+      return;
+    }
     setSaving(true);
     try {
       const parsedSpecs = specInput
@@ -138,11 +153,49 @@ export function AdminProductsModule({
     setSpecInput((base.specs || []).map((s) => `${s.label}: ${s.value}`).join('\n'));
   };
 
+  const handleImageFile = async (file: File | undefined, target: 'main' | 'gallery') => {
+    if (!file) return;
+    const validationError = validateProductImage(file);
+    if (validationError) {
+      onNotify(validationError);
+      return;
+    }
+    setUploading(true);
+    try {
+      const publicUrl = await uploadProductImage(file);
+      setEditing((prev) => {
+        if (!prev) return prev;
+        if (target === 'main') return { ...prev, imageUrl: publicUrl };
+        return { ...prev, gallery: [...(prev.gallery || []), publicUrl] };
+      });
+      onNotify(target === 'main' ? 'Imagen principal subida correctamente.' : 'Imagen de galería añadida.');
+    } catch (err) {
+      onNotify(
+        err instanceof Error ? `Error al subir la imagen: ${err.message}` : 'Error al subir la imagen.'
+      );
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const removeGalleryImage = (index: number) => {
+    setEditing((prev) => {
+      if (!prev) return prev;
+      const gallery = [...(prev.gallery || [])];
+      const [removed] = gallery.splice(index, 1);
+      if (removed) void deleteProductImage(removed);
+      return { ...prev, gallery };
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-[#141413]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+            <span className="text-[#A6894E]">{mode === 'inventario' ? 'N°04' : 'N°02'}</span> — {mode === 'inventario' ? 'Inventario' : 'Catálogo'}
+          </p>
+          <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">
             {mode === 'inventario' ? 'Control de inventario' : 'Gestión de productos'}
           </h2>
           <p className="text-xs text-[#5A5A56] mt-0.5 tabular-nums">
@@ -157,7 +210,7 @@ export function AdminProductsModule({
             className="inline-flex items-center gap-2 px-4 py-2 border border-[#141413] bg-white text-xs font-medium text-[#141413] hover:bg-[#F6F6F4] cursor-pointer disabled:opacity-50"
           >
             <UploadCloud className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{seeding ? 'Sincronizando...' : 'Sincronizar catálogo (30)'}</span>
+            <span>{seeding ? 'Sincronizando...' : `Sincronizar catálogo (${INITIAL_PRODUCTS.length})`}</span>
           </button>
           <button
             type="button"
@@ -181,7 +234,7 @@ export function AdminProductsModule({
       {editing && (
         <form onSubmit={handleSave} className="border border-[#141413] bg-[#F6F6F4] p-6 space-y-4">
           <div className="flex items-center justify-between border-b border-[#E5E5E0] pb-3">
-            <h3 className="text-sm font-semibold text-[#141413]">
+            <h3 className="font-serif-display text-2xl font-medium leading-tight text-[#141413]">
               {editing.id ? `Editar ${editing.sku}` : 'Alta de producto'}
             </h3>
             <button type="button" onClick={() => setEditing(null)} className="text-xs underline cursor-pointer">
@@ -267,13 +320,83 @@ export function AdminProductsModule({
                 className="w-full px-3 py-2 bg-white border border-[#E5E5E0]"
               />
             </div>
-            <div className="md:col-span-2">
-              <label className="block mb-1 text-[#5A5A56]">URL de fotografía</label>
-              <input
-                value={editing.imageUrl}
-                onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
-                className="w-full px-3 py-2 bg-white border border-[#E5E5E0]"
-              />
+            <div className="md:col-span-3 space-y-2">
+              <label className="block text-[#5A5A56]">Imagen principal</label>
+              <div className="flex items-start gap-3">
+                {editing.imageUrl ? (
+                  <img
+                    src={editing.imageUrl}
+                    alt="Vista previa de la imagen principal"
+                    className="w-16 h-16 object-cover border border-[#E5E5E0] bg-white shrink-0"
+                  />
+                ) : (
+                  <div className="w-16 h-16 border border-dashed border-[#E5E5E0] bg-white flex items-center justify-center text-[#5A5A56] shrink-0">
+                    —
+                  </div>
+                )}
+                <div className="flex-1 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label
+                      className={`inline-flex items-center gap-2 px-3 py-2 border border-[#141413] bg-white text-xs cursor-pointer hover:bg-[#F6F6F4] ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
+                    >
+                      <UploadCloud className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{uploading ? 'Subiendo…' : 'Subir imagen (JPG/PNG/WEBP, máx. 5 MB)'}</span>
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="sr-only"
+                        onChange={(e) => {
+                          void handleImageFile(e.target.files?.[0], 'main');
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                    <span className="text-[11px] text-[#5A5A56]">o pega una URL directa:</span>
+                  </div>
+                  <input
+                    value={editing.imageUrl}
+                    onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
+                    placeholder="https://… o /src/assets/images/…"
+                    className="w-full px-3 py-2 bg-white border border-[#E5E5E0]"
+                  />
+                </div>
+              </div>
+
+              <label className="block pt-2 text-[#5A5A56]">
+                Galería — fotos adicionales del producto (mínimo 2 en total; se muestran en la ficha)
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {(editing.gallery || []).map((g, i) => (
+                  <div key={`${g}-${i}`} className="relative w-20 h-20 border border-[#E5E5E0] bg-white">
+                    <img src={g} alt={`Imagen de galería ${i + 1}`} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      aria-label={`Quitar imagen de galería ${i + 1}`}
+                      onClick={() => removeGalleryImage(i)}
+                      className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#141413] text-white text-xs leading-none cursor-pointer"
+                    >
+                      ×
+                    </button>
+                  </div>
+                ))}
+                <label
+                  className={`w-20 h-20 border border-dashed border-[#A6894E] bg-[#F6F6F4] flex items-center justify-center text-[#876E3A] text-xl cursor-pointer hover:bg-[#ECECE8] ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
+                  title="Añadir fotos a la galería"
+                >
+                  +
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    className="sr-only"
+                    onChange={(e) => {
+                      const files = Array.from(e.target.files || []);
+                      for (const f of files) void handleImageFile(f, 'gallery');
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
+              </div>
             </div>
             <div>
               <label className="block mb-1 text-[#5A5A56]">Dimensiones</label>
@@ -406,7 +529,7 @@ export function AdminProductsModule({
             {filtered.length === 0 && (
               <tr>
                 <td colSpan={7} className="py-10 text-center text-[#5A5A56]">
-                  No hay productos en Firestore todavía. Pulsa «Sincronizar catálogo (30)» para cargar las 30 referencias iniciales.
+                  No hay productos en la base de datos todavía. Pulsa «Sincronizar catálogo» para cargar las referencias iniciales o crea el primero con «Nuevo producto».
                 </td>
               </tr>
             )}

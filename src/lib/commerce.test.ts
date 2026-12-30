@@ -9,7 +9,7 @@ import {
   isValidIbanFormat,
   isValidSpanishPostalCode,
   validateReceiptSubmission,
-} from './commerce';
+} from './commerce.ts';
 import type { Promotion } from '../types';
 
 test('calculateCartTotals applies shipping fee below threshold and free shipping above', () => {

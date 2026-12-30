@@ -8,16 +8,15 @@ interface TrackingViewProps {
   initialCode?: string;
 }
 
-function formatFirestoreDate(value: unknown): string {
+function formatOrderDate(value: unknown): string {
   if (!value) return 'Reciente';
-  if (typeof value === 'object' && value !== null && 'toDate' in value && typeof (value as { toDate: () => Date }).toDate === 'function') {
-    return (value as { toDate: () => Date }).toDate().toLocaleDateString('es-ES', {
-      day: '2-digit',
-      month: 'long',
-      year: 'numeric',
-    });
-  }
-  return String(value);
+  const date = new Date(String(value));
+  if (Number.isNaN(date.getTime())) return String(value);
+  return date.toLocaleDateString('es-ES', {
+    day: '2-digit',
+    month: 'long',
+    year: 'numeric',
+  });
 }
 
 export function TrackingView({ initialCode = '' }: TrackingViewProps) {
@@ -63,9 +62,11 @@ export function TrackingView({ initialCode = '' }: TrackingViewProps) {
   return (
     <main className="max-w-[820px] mx-auto px-5 md:px-10 py-14 md:py-20">
       <div className="text-center max-w-lg mx-auto mb-10">
-        <p className="text-xs text-[#876E3A] tracking-[0.14em] mb-2">Seguimiento</p>
-        <h1 className="font-serif-display text-4xl font-medium text-[#141413]">
-          Consulta el estado de tu pedido
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°01</span> — Seguimiento
+        </p>
+        <h1 className="font-serif-display text-[clamp(2.2rem,5vw,3.4rem)] font-medium leading-[1.05] text-[#141413]">
+          Consulta el estado de <em className="italic text-[#876E3A]">tu pedido</em>
         </h1>
         <p className="text-sm text-[#5A5A56] mt-3">
           Introduce el código único de pedido (por ejemplo <span className="font-mono text-[#141413]">CV-2027-XXXXXX</span>) para comprobar el estado del pago y la entrega.
@@ -109,7 +110,7 @@ export function TrackingView({ initialCode = '' }: TrackingViewProps) {
             </div>
             <div className="sm:text-right">
               <p className="text-xs text-[#5A5A56]">Fecha de compra</p>
-              <p className="text-sm text-[#141413]">{formatFirestoreDate(record.createdAt)}</p>
+              <p className="text-sm text-[#141413]">{formatOrderDate(record.createdAt)}</p>
             </div>
           </div>
 

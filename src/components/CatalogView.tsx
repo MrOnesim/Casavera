@@ -65,12 +65,16 @@ export function CatalogView({
   return (
     <main className="max-w-[1280px] mx-auto px-5 md:px-10 py-10 md:py-14">
       <div className="border-b border-[#E5E5E0] pb-8 mb-8">
-        <p className="text-xs text-[#876E3A] tracking-[0.14em] mb-2">
-          {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°01</span> — {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}
         </p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <h1 className="font-serif-display text-4xl font-medium text-[#141413]">
-            {onlyOffers ? 'Selección con descuento' : 'Todas las referencias'}
+          <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413]">
+            {onlyOffers ? (
+              <>Selección <em className="italic text-[#876E3A]">con descuento</em></>
+            ) : (
+              <>Todas las <em className="italic text-[#876E3A]">referencias</em></>
+            )}
           </h1>
           <p className="text-xs text-[#5A5A56] tabular-nums">
             Mostrando {filtered.length} de {products.filter((p) => p.published).length} productos · IVA incluido
@@ -78,14 +82,14 @@ export function CatalogView({
         </div>
 
         {/* Category segmented buttons */}
-        <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="Filtrar por categoría">
+        <div className="mt-6 flex items-center gap-5 overflow-x-auto" role="group" aria-label="Filtrar por categoría">
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`border-b-2 px-1 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               selectedCategory === 'all'
-                ? 'bg-[#141413] text-white'
-                : 'bg-[#F6F6F4] text-[#5A5A56] hover:text-[#141413]'
+                ? 'border-[#A6894E] text-[#141413]'
+                : 'border-transparent text-[#5A5A56] hover:border-[#E5E5E0] hover:text-[#141413]'
             }`}
           >
             Todas
@@ -104,10 +108,10 @@ export function CatalogView({
                 type="button"
                 aria-label={cat.name}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`border-b-2 px-1 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedCategory === cat.id
-                    ? 'bg-[#141413] text-white'
-                    : 'bg-[#F6F6F4] text-[#5A5A56] hover:text-[#141413]'
+                    ? 'border-[#A6894E] text-[#141413]'
+                    : 'border-transparent text-[#5A5A56] hover:border-[#E5E5E0] hover:text-[#141413]'
                 }`}
               >
                 {shortLabel}

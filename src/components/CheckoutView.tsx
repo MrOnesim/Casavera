@@ -166,7 +166,7 @@ export function CheckoutView({
       setCreatedOrder({
         orderId: result.orderId,
         orderCode: result.orderCode,
-        total: totals.total,
+        total: result.total,
         recipientEmail: email.trim().toLowerCase(),
       });
       onOrderCreated(result.orderCode);
@@ -265,8 +265,10 @@ export function CheckoutView({
   return (
     <main className="max-w-[1040px] mx-auto px-5 md:px-10 py-10 md:py-14">
       <div className="border-b border-[#E5E5E0] pb-6 mb-10">
-        <p className="text-xs text-[#876E3A] tracking-[0.14em] mb-2">Proceso de compra</p>
-        <h1 className="font-serif-display text-3xl md:text-4xl font-medium text-[#141413]">
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°01</span> — Proceso de compra
+        </p>
+        <h1 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
           {step <= 4 ? 'Finalizar pedido' : step === 5 ? 'Transferencia y justificante' : 'Justificante recibido'}
         </h1>
 

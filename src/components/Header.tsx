@@ -34,12 +34,12 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
           onClick={() => handleNav('home')}
           className="font-serif-display text-2xl font-semibold tracking-[0.14em] text-[#141413] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E]"
         >
-          CASAVERA
+          CASAVERA<span className="text-[#A6894E]" aria-hidden="true">.</span>
         </button>
 
         {/* Zone 2: 5 concise single-line nav links */}
         <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-7 text-[13px] font-medium text-[#5A5A56]">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.map((item, idx) => {
             const active = currentView === item.view;
             return (
               <button
@@ -50,9 +50,12 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
                   active ? 'text-[#141413]' : 'hover:text-[#141413]'
                 }`}
               >
+                <span className="mr-1 align-super text-[9px] font-semibold tracking-wide text-[#A6894E]">
+                  0{idx + 1}
+                </span>
                 {item.label}
                 {active && (
-                  <span className="absolute left-0 right-0 -bottom-[2px] h-[1.5px] bg-[#A6894E]" />
+                  <span className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[#A6894E]" />
                 )}
               </button>
             );
@@ -89,16 +92,17 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
           aria-label="Navegación móvil"
           className="md:hidden border-t border-[#E5E5E0] bg-white px-5 py-4 flex flex-col gap-1"
         >
-          {NAV_ITEMS.map((item) => (
+          {NAV_ITEMS.map((item, idx) => (
             <button
               key={item.view}
               type="button"
               onClick={() => handleNav(item.view)}
-              className={`text-left py-2.5 px-2 text-sm border-b border-[#F1F1EE] last:border-b-0 cursor-pointer ${
-                currentView === item.view ? 'font-semibold text-[#141413]' : 'text-[#5A5A56]'
+              className={`flex items-baseline gap-3 text-left py-3 px-2 border-b border-[#F1F1EE] last:border-b-0 cursor-pointer ${
+                currentView === item.view ? 'text-[#141413]' : 'text-[#5A5A56]'
               }`}
             >
-              {item.label}
+              <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">0{idx + 1}</span>
+              <span className="font-serif-display text-xl">{item.label}</span>
             </button>
           ))}
         </nav>

@@ -1,0 +1,700 @@
+{
+  "products": {
+    "prod-01": [
+      "prod-01-1.webp",
+      "prod-01-2.webp"
+    ],
+    "prod-02": [
+      "prod-02-1.webp",
+      "prod-02-2.webp"
+    ],
+    "prod-03": [
+      "prod-03-1.webp",
+      "prod-03-2.webp"
+    ],
+    "prod-15": [
+      "prod-15-1.webp",
+      "prod-15-2.webp"
+    ],
+    "prod-19": [
+      "prod-19-1.webp",
+      "prod-19-2.webp"
+    ],
+    "prod-20": [
+      "prod-20-1.webp",
+      "prod-20-2.webp"
+    ],
+    "prod-22": [
+      "prod-22-1.webp",
+      "prod-22-2.webp"
+    ],
+    "prod-23": [
+      "prod-23-1.webp",
+      "prod-23-2.webp"
+    ],
+    "prod-30": [
+      "prod-30-1.webp",
+      "prod-30-2.webp"
+    ],
+    "prod-04": [
+      "prod-04-1.webp",
+      "prod-04-2.webp"
+    ],
+    "prod-05": [
+      "prod-05-1.webp",
+      "prod-05-2.webp"
+    ],
+    "prod-06": [
+      "prod-06-1.webp",
+      "prod-06-2.webp"
+    ],
+    "prod-07": [
+      "prod-07-1.webp",
+      "prod-07-2.webp"
+    ],
+    "prod-10": [
+      "prod-10-1.webp",
+      "prod-10-2.webp"
+    ],
+    "prod-11": [
+      "prod-11-1.webp",
+      "prod-11-2.webp"
+    ],
+    "prod-12": [
+      "prod-12-1.webp",
+      "prod-12-2.webp"
+    ],
+    "prod-16": [
+      "prod-16-1.webp",
+      "prod-16-2.webp"
+    ],
+    "prod-17": [
+      "prod-17-1.webp",
+      "prod-17-2.webp"
+    ],
+    "prod-21": [
+      "prod-21-1.webp",
+      "prod-21-2.webp"
+    ],
+    "prod-08": [
+      "prod-08-1.webp",
+      "prod-08-2.webp"
+    ],
+    "prod-09": [
+      "prod-09-1.webp",
+      "prod-09-2.webp"
+    ],
+    "prod-24": [
+      "prod-24-1.webp",
+      "prod-24-2.webp"
+    ],
+    "prod-26": [
+      "prod-26-1.webp",
+      "prod-26-2.webp"
+    ],
+    "prod-31": [
+      "prod-31-1.webp",
+      "prod-31-2.webp"
+    ],
+    "prod-32": [
+      "prod-32-1.webp",
+      "prod-32-2.webp"
+    ],
+    "prod-14": [
+      "prod-14-1.webp",
+      "prod-14-2.webp"
+    ],
+    "prod-25": [
+      "prod-25-1.webp",
+      "prod-25-2.webp"
+    ],
+    "prod-29": [
+      "prod-29-1.webp",
+      "prod-29-2.webp"
+    ],
+    "prod-13": [
+      "prod-13-1.webp",
+      "prod-13-2.webp"
+    ],
+    "prod-18": [
+      "prod-18-1.webp",
+      "prod-18-2.webp"
+    ],
+    "prod-27": [
+      "prod-27-1.webp",
+      "prod-27-2.webp"
+    ],
+    "prod-28": [
+      "prod-28-1.webp",
+      "prod-28-2.webp"
+    ]
+  },
+  "categories": {
+    "cocina": [
+      "cocina-1.webp",
+      "cocina-2.webp"
+    ],
+    "climatizacion": [
+      "climatizacion-1.webp",
+      "climatizacion-2.webp"
+    ],
+    "cuidado-personal": [
+      "cuidado-personal-1.webp",
+      "cuidado-personal-2.webp"
+    ],
+    "otros-hogar": [
+      "otros-hogar-1.webp",
+      "otros-hogar-2.webp"
+    ],
+    "limpieza": [
+      "limpieza-1.webp",
+      "limpieza-2.webp"
+    ],
+    "almacenamiento": [
+      "almacenamiento-1.webp",
+      "almacenamiento-2.webp"
+    ]
+  },
+  "hero": "hero-1.webp",
+  "credits": [
+    {
+      "file": "prod-04-1.webp",
+      "title": "2023 Czajnik elektryczny N'OVEEN.jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_N%27OVEEN.jpg"
+    },
+    {
+      "file": "prod-04-2.webp",
+      "title": "2023 Czajnik elektryczny Bosch (2).jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2023_Czajnik_elektryczny_Bosch_(2).jpg"
+    },
+    {
+      "file": "prod-06-1.webp",
+      "title": "Panini Maker - two open.JPG",
+      "author": "© Konstantin Silka",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Panini_Maker_-_two_open.JPG"
+    },
+    {
+      "file": "prod-07-1.webp",
+      "title": "Panasonic RICE COOKER SR-L15H8.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Panasonic_RICE_COOKER_SR-L15H8.jpg"
+    },
+    {
+      "file": "prod-07-2.webp",
+      "title": "Panasonic RICE COOKER SR-DQ102-N.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Panasonic_RICE_COOKER_SR-DQ102-N.jpg"
+    },
+    {
+      "file": "prod-10-1.webp",
+      "title": "Robot vacuum cleaner concept study 1994.jpg",
+      "author": "TiHa",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Robot_vacuum_cleaner_concept_study_1994.jpg"
+    },
+    {
+      "file": "prod-11-2.webp",
+      "title": "Aspirapolvere cordless Electrolux.jpg",
+      "author": "Antonio Mette",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Aspirapolvere_cordless_Electrolux.jpg"
+    },
+    {
+      "file": "prod-16-1.webp",
+      "title": "Air dehumidifier with a European plug.jpg",
+      "author": "Photograph by Mike Peel (www.mikepeel.net).",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_dehumidifier_with_a_European_plug.jpg"
+    },
+    {
+      "file": "prod-16-2.webp",
+      "title": "SHARP DEHUMIDIFIER DW-CE15F-W CONTROL PANEL.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:SHARP_DEHUMIDIFIER_DW-CE15F-W_CONTROL_PANEL.jpg"
+    },
+    {
+      "file": "prod-17-1.webp",
+      "title": "Ventilatore a torre Orieme.jpg",
+      "author": "Air fans",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ventilatore_a_torre_Orieme.jpg"
+    },
+    {
+      "file": "prod-17-2.webp",
+      "title": "Kinzo Cooling tower fan, Oude Pekela (2018) 05.jpg",
+      "author": "Donald Trung Quoc Don (chữ Hán: 徵國單) - Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kinzo_Cooling_tower_fan,_Oude_Pekela_(2018)_05.jpg"
+    },
+    {
+      "file": "cocina-1.webp",
+      "title": "Set of seven handcrafted made in India wooden kitchen utensils (68607).jpg",
+      "author": "Badhan.kv",
+      "license": "CC BY-SA 4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Set_of_seven_handcrafted_made_in_India_wooden_kitchen_utensils_(68607).jpg"
+    },
+    {
+      "file": "prod-05-1.webp",
+      "title": "Blender (immersion).png",
+      "author": "Fluous",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Blender_(immersion).png"
+    },
+    {
+      "file": "prod-06-2.webp",
+      "title": "Professional panini machine.JPG",
+      "author": "Rivalinb2",
+      "license": "CC BY-SA 3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Professional_panini_machine.JPG"
+    },
+    {
+      "file": "prod-05-2.webp",
+      "title": "Immersion blender used to puree applesauce.jpg",
+      "author": "Nutrition, Food Safety &amp; Health",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:Immersion_blender_used_to_puree_applesauce.jpg"
+    },
+    {
+      "file": "prod-10-2.webp",
+      "title": "BrainOS-powered Softbank cleaning robot.jpg",
+      "author": "Syced",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:BrainOS-powered_Softbank_cleaning_robot.jpg"
+    },
+    {
+      "file": "prod-12-1.webp",
+      "title": "VAG200.jpg",
+      "author": "Dakakeka",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:VAG200.jpg"
+    },
+    {
+      "file": "prod-12-2.webp",
+      "title": "RUNZEL VAG170.jpg",
+      "author": "Dakakeka",
+      "license": "CC0",
+      "page": "https://commons.wikimedia.org/wiki/File:RUNZEL_VAG170.jpg"
+    },
+    {
+      "file": "prod-11-1.webp",
+      "title": "Cordless vacuum cleaner in the kitchen closeup.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cordless_vacuum_cleaner_in_the_kitchen_closeup.jpg"
+    },
+    {
+      "file": "prod-21-1.webp",
+      "title": "Woman Using Hair Straighteners 02.jpg",
+      "author": "geehairimages",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_Using_Hair_Straighteners_02.jpg"
+    },
+    {
+      "file": "prod-21-2.webp",
+      "title": "Woman Using Hair Straighteners 03.jpg",
+      "author": "geehairimages",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_Using_Hair_Straighteners_03.jpg"
+    },
+    {
+      "file": "climatizacion-1.webp",
+      "title": "Woman adjusting air conditioning remote in modern living room undefined.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_adjusting_air_conditioning_remote_in_modern_living_room_undefined.jpg"
+    },
+    {
+      "file": "cocina-2.webp",
+      "title": "Kitchen utensils-01.jpg",
+      "author": "Jeppestown",
+      "license": "CC BY-SA 2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kitchen_utensils-01.jpg"
+    },
+    {
+      "file": "climatizacion-2.webp",
+      "title": "EFTA00002183 - Cozy living room with wicker furniture a red rug and an air conditioner in the corner.jpg",
+      "author": "Federal Bureau of Investigation",
+      "license": "Public domain",
+      "page": "https://commons.wikimedia.org/wiki/File:EFTA00002183_-_Cozy_living_room_with_wicker_furniture_a_red_rug_and_an_air_conditioner_in_the_corner.jpg"
+    },
+    {
+      "file": "prod-01-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_fryer_interior.jpg",
+      "title": "Air fryer interior.jpg",
+      "author": "Samay9211",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-01-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_Fryer_2020.jpg",
+      "title": "Air Fryer 2020.jpg",
+      "author": "I am R.",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-02-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:(Zerdo,_Quito)_(espresso_machine_at_the_bar).jpg",
+      "title": "(Zerdo, Quito) (espresso machine at the bar).jpg",
+      "author": "David Adam Kess",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-02-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Machine-espresso_01.JPG",
+      "title": "Machine-espresso 01.JPG",
+      "author": "Traumrune",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "prod-03-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Toaster-commercial-popup-slot_width.jpg",
+      "title": "Toaster-commercial-popup-slot width.jpg",
+      "author": "Cyungbluth",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-03-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Four-slot_toaster_from_Original_Gourmet.jpg",
+      "title": "Four-slot toaster from Original Gourmet.jpg",
+      "author": "Ser Amantio di Nicolao",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-15-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Rectangular_air_purifier_HEPA_filter_%26_activated_carbon_filter.jpg",
+      "title": "Rectangular air purifier HEPA filter & activated carbon filter.jpg",
+      "author": "Home Air Quality Guides",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "file": "prod-15-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_Purifier_(Levoit_LV-H133)_(49318569197).jpg",
+      "title": "Air Purifier (Levoit LV-H133) (49318569197).jpg",
+      "author": "Home Air Quality Guides",
+      "license": "CC BY-SA 2.0"
+    },
+    {
+      "file": "prod-19-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_conditioner_2.jpg",
+      "title": "Air conditioner 2.jpg",
+      "author": "Solijon Solayev",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-19-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Air_conditioner_3.jpg",
+      "title": "Air conditioner 3.jpg",
+      "author": "Solijon Solayev",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-20-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:HITACHI_HAIR_DRYER_HD-1650.jpg",
+      "title": "HITACHI HAIR DRYER HD-1650.jpg",
+      "author": "Dinkun Chen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-20-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_dryer_in_a_bag_in_the_hotel_bathroom.jpg",
+      "title": "Hair dryer in a bag in the hotel bathroom.jpg",
+      "author": "Ser Amantio di Nicolao",
+      "license": "CC0"
+    },
+    {
+      "file": "prod-22-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:2024_Szczoteczka_do_z%C4%99b%C3%B3w_Oral-B_Pro_3_3000_(1).jpg",
+      "title": "2024 Szczoteczka do zębów Oral-B Pro 3 3000 (1).jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-22-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:2024_Szczoteczka_do_z%C4%99b%C3%B3w_Oral-B_Pro_3_3000_(2).jpg",
+      "title": "2024 Szczoteczka do zębów Oral-B Pro 3 3000 (2).jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-23-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:2023_Golarka_Philips.jpg",
+      "title": "2023 Golarka Philips.jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-23-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:2023_Philips_OneBlade.jpg",
+      "title": "2023 Philips OneBlade.jpg",
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-30-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Woman_sewing_a_face_mask_with_a_Singer_machine_09.jpg",
+      "title": "Woman sewing a face mask with a Singer machine 09.jpg",
+      "author": "Tadeáš Bednarz",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-30-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Vesta_sewing_machine_IMGP0718.jpg",
+      "title": "Vesta sewing machine IMGP0718.jpg",
+      "author": "Nikodem Nijaki",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "hero-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Modern_luxury_living_room_with_kitchen_interior.jpg",
+      "title": "Modern luxury living room with kitchen interior.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-08-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Parts_of_a_centrifugal_juicer.jpg",
+      "title": "Parts of a centrifugal juicer.jpg",
+      "author": "Alex16756",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-08-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Potato_juice.jpg",
+      "title": "Potato juice.jpg",
+      "author": "Fritzs",
+      "license": "CC BY 3.0"
+    },
+    {
+      "file": "prod-09-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D1%81%D0%B5%D1%80_%D0%94%D0%9E%D0%9C%D0%9E%D0%A2%D0%95%D0%9A.jpg",
+      "title": "Миксер ДОМОТЕК.jpg",
+      "author": "Schekinov Alexey Victorovich",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-09-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:White_KitchenAid_mixer_(KSM150PSWH).jpg",
+      "title": "White KitchenAid mixer (KSM150PSWH).jpg",
+      "author": "Your Best Digs",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-24-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Bartschneider.jpg",
+      "title": "Bartschneider.jpg",
+      "author": "Gmhofmann",
+      "license": "Public domain"
+    },
+    {
+      "file": "prod-24-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Split_End_Hair_Trimmer_Results_-_First_Time_Used.jpg",
+      "title": "Split End Hair Trimmer Results - First Time Used.jpg",
+      "author": "Pkarch1988",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-26-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:EFTA00001679_-_Wooden_shoe_rack_holds_mismatched_footwear_and_hanging_clothes_in_a_tidy_closet_space.jpg",
+      "title": "EFTA00001679 - Wooden shoe rack holds mismatched footwear and hanging clothes in a tidy closet space.jpg",
+      "author": "Federal Bureau of Investigation",
+      "license": "Public domain"
+    },
+    {
+      "file": "prod-26-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:EFTA00001678_-_Wooden_clothing_rack_with_clothes_on_hangers_folded_shirts_on_shelves_and_various_shoes_neatly_arranged_at_the_bottom.jpg",
+      "title": "EFTA00001678 - Wooden clothing rack with clothes on hangers folded shirts on shelves and various shoes neatly arranged at the bottom.jpg",
+      "author": "Federal Bureau of Investigation",
+      "license": "Public domain"
+    },
+    {
+      "file": "prod-31-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Escali_digital_kitchen_scale.jpg",
+      "title": "Escali digital kitchen scale.jpg",
+      "author": "Ser Amantio di Nicolao",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-31-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Digital_kitchen_scale_KE_901-0330.jpg",
+      "title": "Digital kitchen scale KE 901-0330.jpg",
+      "author": "Raimond Spekking",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-32-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Cuisinart_food_processor.jpg",
+      "title": "Cuisinart food processor.jpg",
+      "author": "Maxis ftw (talk)",
+      "license": "CC BY 3.0"
+    },
+    {
+      "file": "prod-32-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:BladeCuisinart.JPG",
+      "title": "BladeCuisinart.JPG",
+      "author": "fitm",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "cuidado-personal-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Salon_z_perukami_Hair_Lux_%E2%80%93_wn%C4%99trze.jpg",
+      "title": "Salon z perukami Hair Lux – wnętrze.jpg",
+      "author": "Tabrus",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "cuidado-personal-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Hair_salon_-_Arlington,_MA.jpg",
+      "title": "Hair salon - Arlington, MA.jpg",
+      "author": "Daderot",
+      "license": "CC0"
+    },
+    {
+      "file": "prod-14-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Electric_steam_iron.jpg",
+      "title": "Electric steam iron.jpg",
+      "author": "Colin",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "file": "prod-14-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%82%D1%8E%D0%B3.jpg",
+      "title": "Утюг.jpg",
+      "author": "George Shuklin",
+      "license": "CC BY-SA 1.0"
+    },
+    {
+      "file": "prod-25-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Curling_irons_for_hair_styling.jpg",
+      "title": "Curling irons for hair styling.jpg",
+      "author": "_bekahhogue",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-25-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:71_PLANCHA.jpg",
+      "title": "71 PLANCHA.jpg",
+      "author": "Museuvalenciaetnologia",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-29-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Vaccum_seal_bag.jpg",
+      "title": "Vaccum seal bag.jpg",
+      "author": "DCastilloL",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-29-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:HK_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_%E6%9F%8F%E5%AF%A7%E9%85%92%E5%BA%97_Park_Lane_Hotel_basement_%E5%AE%9C%E5%AE%B6%E5%AE%B6%E5%B1%85_IKEA_shop_September_2022_Px3_%E7%9C%9F%E7%A9%BA%E8%A2%8B_01.jpg",
+      "title": "HK CWB 銅鑼灣 Causeway Bay 柏寧酒店 Park Lane Hotel basement 宜家家居 IKEA shop September 2022 Px3 真空袋 01.jpg",
+      "author": "TOMUWN 2sreimoa HUNGAI",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "otros-hogar-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Wooden_spools_of_sewing_thread_in_different_colors_6.jpg",
+      "title": "Wooden spools of sewing thread in different colors 6.jpg",
+      "author": "W.carter",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "otros-hogar-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Red_thread_(yarn).jpg",
+      "title": "Red thread (yarn).jpg",
+      "author": "多多123",
+      "license": "CC BY 4.0"
+    },
+    {
+      "file": "prod-13-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Steam_cleaner01.jpg",
+      "title": "Steam cleaner01.jpg",
+      "author": "Fix 1998",
+      "license": "CC BY 3.0"
+    },
+    {
+      "file": "prod-13-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Polti_steam_mop_or_portable.jpg",
+      "title": "Polti steam mop or portable.jpg",
+      "author": "Cjp24",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-18-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Electric_Ceramic_Space_Heater_(32569563908).jpg",
+      "title": "Electric Ceramic Space Heater (32569563908).jpg",
+      "author": "Tony Webster from Minneapolis, Minnesota, United States",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-18-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Termoventilatore_DeLonghi.JPG",
+      "title": "Termoventilatore DeLonghi.JPG",
+      "author": "Antonio Mette",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-27-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Orange_plastic_storage_container_on_top_of_a_stack.jpg",
+      "title": "Orange plastic storage container on top of a stack.jpg",
+      "author": "Ser Amantio di Nicolao",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "prod-27-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:1990s_Dynoplast_Norway_stackable_plastic_storage_bin_model_6734.jpg",
+      "title": "1990s Dynoplast Norway stackable plastic storage bin model 6734.jpg",
+      "author": "R. Henrik Nilsson",
+      "license": "CC BY 4.0"
+    },
+    {
+      "file": "limpieza-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Dyson_V6_cordless_stick_vacuum.jpg",
+      "title": "Dyson V6 cordless stick vacuum.jpg",
+      "author": "MattClayt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "limpieza-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Dyson_Cyclone_V10_Absolute_cordless_stick_vacuum.jpg",
+      "title": "Dyson Cyclone V10 Absolute cordless stick vacuum.jpg",
+      "author": "MattClayt",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "file": "almacenamiento-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:EFTA00001876_-_Well-organized_kitchen_pantry_with_shelves_stocked_with_food_items_and_supplies_including_jars_of_condiments_and_cleaning_products.jpg",
+      "title": "EFTA00001876 - Well-organized kitchen pantry with shelves stocked with food items and supplies including jars of condiments and cleaning products.jpg",
+      "author": "Federal Bureau of Investigation",
+      "license": "Public domain"
+    },
+    {
+      "file": "almacenamiento-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Container_storage_at_a_kitchen_pantry_with_different_types_of_food_items_in_jars_and_bottles_at_home.jpg",
+      "title": "Container storage at a kitchen pantry with different types of food items in jars and bottles at home.jpg",
+      "author": "Shixart1985",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-28-1.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Clothes_rack.jpg",
+      "title": "Clothes rack.jpg",
+      "author": "UNIFORM Studio",
+      "license": "CC BY 2.0"
+    },
+    {
+      "file": "prod-28-2.webp",
+      "page": "https://commons.wikimedia.org/wiki/File:Kledingruil_kledingrek.jpg",
+      "title": "Kledingruil kledingrek.jpg",
+      "author": "Little Green Dress",
+      "license": "CC BY 2.0"
+    }
+  ]
+}

@@ -43,34 +43,37 @@ export function AdminReportsModule({
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-semibold text-[#141413]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">{mode === 'dashboard' ? 'N°01' : 'N°15'}</span> — {mode === 'dashboard' ? 'Dashboard' : 'Informes'}
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">
           {mode === 'dashboard' ? 'Resumen ejecutivo' : 'Informes y estadísticas'}
         </h2>
-        <p className="text-xs text-[#5A5A56] mt-0.5">Datos en tiempo real de Firestore · Periodo Enero – Abril 2027</p>
+        <p className="mt-1 text-xs text-[#5A5A56]">Datos en tiempo real de Supabase · Periodo Enero – Abril 2027</p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E5E5E0] bg-white">
         <div className="p-5 border-r border-b border-[#E5E5E0]">
           <p className="text-xs text-[#5A5A56]">Ingresos confirmados</p>
-          <p className="mt-2 text-2xl font-semibold text-[#141413] tabular-nums">{formatEUR(confirmedRevenue)}</p>
+          <p className="mt-2 font-serif-display text-[30px] font-medium leading-none text-[#141413] tabular-nums">{formatEUR(confirmedRevenue)}</p>
         </div>
         <div className="p-5 border-r border-b border-[#E5E5E0]">
           <p className="text-xs text-[#5A5A56]">Pedidos totales</p>
-          <p className="mt-2 text-2xl font-semibold text-[#141413] tabular-nums">{orders.length}</p>
+          <p className="mt-2 font-serif-display text-[30px] font-medium leading-none text-[#141413] tabular-nums">{orders.length}</p>
         </div>
         <div className="p-5 border-r border-b border-[#E5E5E0]">
           <p className="text-xs text-[#5A5A56]">Justificantes por validar</p>
-          <p className="mt-2 text-2xl font-semibold text-[#876E3A] tabular-nums">{receipts.filter((r) => r.reviewStatus !== 'pago_confirmado' && r.reviewStatus !== 'pago_rechazado').length}</p>
+          <p className="mt-2 font-serif-display text-[30px] font-medium leading-none text-[#876E3A] tabular-nums">{receipts.filter((r) => r.reviewStatus !== 'pago_confirmado' && r.reviewStatus !== 'pago_rechazado').length}</p>
         </div>
         <div className="p-5 border-r border-b border-[#E5E5E0]">
           <p className="text-xs text-[#5A5A56]">Referencias stock bajo</p>
-          <p className="mt-2 text-2xl font-semibold text-[#141413] tabular-nums">{lowStockCount}</p>
+          <p className="mt-2 font-serif-display text-[30px] font-medium leading-none text-[#141413] tabular-nums">{lowStockCount}</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="border border-[#E5E5E0] bg-white p-5">
-          <h3 className="text-sm font-semibold text-[#141413] mb-4">Unidades en inventario por categoría</h3>
+          <h3 className="font-serif-display text-xl font-medium text-[#141413] mb-4">Unidades en inventario por categoría</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={byCategory}>
@@ -85,7 +88,7 @@ export function AdminReportsModule({
         </div>
 
         <div className="border border-[#E5E5E0] bg-white p-5">
-          <h3 className="text-sm font-semibold text-[#141413] mb-4">Distribución de pagos</h3>
+          <h3 className="font-serif-display text-xl font-medium text-[#141413] mb-4">Distribución de pagos</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={statusCounts}>

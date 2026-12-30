@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Download, Eye } from 'lucide-react';
-import { auth } from '../../lib/firebase';
+import { FUNCTIONS_BASE_URL, SUPABASE_ANON_KEY, getAccessToken } from '../../lib/supabase';
 import { formatEUR, PAYMENT_STATUS_LABELS, SHIPPING_STATUS_LABELS } from '../../lib/commerce';
 import { updateOrderStatusAdmin } from '../../lib/storeService';
 import type { OrderRecord, PaymentStatus, ReceiptSubmissionRecord, ShippingStatus } from '../../types';
@@ -31,14 +31,14 @@ export function AdminOrdersModule({
 
   const openReceiptSecurely = async (receipt: ReceiptSubmissionRecord, download = false) => {
     try {
-      const token = await auth.currentUser?.getIdToken();
+      const token = await getAccessToken();
       if (!token) {
         onNotify('Sesión expirada. Vuelve a iniciar sesión.');
         return;
       }
       const res = await fetch(
-        `/api/admin/receipts/${encodeURIComponent(receipt.storageKey)}${download ? '?download=1' : ''}`,
-        { headers: { Authorization: `Bearer ${token}` } }
+        `${FUNCTIONS_BASE_URL}/receipt-view?storageKey=${encodeURIComponent(receipt.storageKey)}${download ? '&download=1' : ''}`,
+        { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } }
       );
       if (!res.ok) {
         onNotify('El archivo de justificante no se encontró o no tienes permiso.');
@@ -111,7 +111,10 @@ export function AdminOrdersModule({
 
     return (
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-[#141413]">Directorio de clientes</h2>
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°08</span> — Clientes
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Directorio de clientes</h2>
         <div className="border border-[#E5E5E0] overflow-x-auto bg-white">
           <table className="w-full text-xs text-left border-collapse">
             <thead className="bg-[#F6F6F4] border-b border-[#E5E5E0] text-[#5A5A56]">
@@ -149,7 +152,10 @@ export function AdminOrdersModule({
     return (
       <div className="space-y-5">
         <div>
-          <h2 className="text-xl font-semibold text-[#141413]">Justificantes bancarios recibidos</h2>
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+            <span className="text-[#A6894E]">N°07</span> — Justificantes
+          </p>
+          <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Justificantes bancarios recibidos</h2>
           <p className="text-xs text-[#5A5A56] mt-0.5">
             Archivos almacenados en directorio privado. Verifica el abono real en tu banco antes de aprobar.
           </p>
@@ -256,7 +262,10 @@ export function AdminOrdersModule({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-semibold text-[#141413]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">{mode === 'pagos' ? 'N°06' : mode === 'envios' ? 'N°09' : 'N°05'}</span> — {mode === 'pagos' ? 'Pagos' : mode === 'envios' ? 'Envíos' : 'Pedidos'}
+        </p>
+        <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">
           {mode === 'pagos' ? 'Gestión de pagos' : mode === 'envios' ? 'Gestión de envíos' : 'Gestión de pedidos'}
         </h2>
         <p className="text-xs text-[#5A5A56] mt-0.5 tabular-nums">
@@ -312,7 +321,7 @@ export function AdminOrdersModule({
         <div className="border border-[#141413] bg-[#F6F6F4] p-6 space-y-4">
           <div className="flex justify-between items-start border-b border-[#E5E5E0] pb-3">
             <div>
-              <h3 className="font-mono text-base font-semibold text-[#141413]">{selectedOrder.orderCode}</h3>
+              <h3 className="font-serif-display text-2xl font-medium text-[#141413]">{selectedOrder.orderCode}</h3>
               <p className="text-xs text-[#5A5A56]">
                 {selectedOrder.customerName} · {selectedOrder.customerEmail} · {selectedOrder.customerPhone}
               </p>

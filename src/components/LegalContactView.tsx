@@ -1,4 +1,4 @@
-import { Mail, Phone, ShieldCheck, Truck } from 'lucide-react';
+import { Mail, MapPin, Phone, ShieldCheck, Truck } from 'lucide-react';
 import type { GeneralSettings, LegalPageKey } from '../types';
 
 const LEGAL_CONTENT: Record<LegalPageKey, { title: string; sections: Array<{ heading: string; body: string }> }> = {
@@ -90,8 +90,10 @@ const LEGAL_CONTENT: Record<LegalPageKey, { title: string; sections: Array<{ hea
 export function ContactView({ settings }: { settings: GeneralSettings }) {
   return (
     <main className="max-w-[960px] mx-auto px-5 md:px-10 py-14 md:py-20">
-      <p className="text-xs text-[#876E3A] tracking-[0.14em] mb-2">Atención al cliente</p>
-      <h1 className="font-serif-display text-4xl font-medium text-[#141413]">Contacto</h1>
+      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+        <span className="text-[#A6894E]">N°01</span> — Atención al cliente
+      </p>
+      <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413]">Contacto</h1>
       <p className="text-sm text-[#5A5A56] mt-3 max-w-xl leading-relaxed">
         Estamos disponibles para ayudarte con dudas sobre especificaciones técnicas, transferencias bancarias, justificantes de pago y seguimiento de entregas en España.
       </p>
@@ -117,6 +119,16 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
               </a>
             </div>
           </div>
+
+          {settings.companyAddress && (
+            <div className="flex items-start gap-3">
+              <MapPin className="w-4 h-4 text-[#876E3A] mt-0.5" aria-hidden="true" />
+              <div>
+                <p className="text-xs text-[#5A5A56]">Almacén central</p>
+                <p className="text-sm font-medium text-[#141413] leading-relaxed">{settings.companyAddress}</p>
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-3 text-xs text-[#5A5A56]">
@@ -138,19 +150,27 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
   );
 }
 
-export function LegalView({ pageKey }: { pageKey: LegalPageKey }) {
+export function LegalView({ pageKey, settings }: { pageKey: LegalPageKey; settings?: GeneralSettings }) {
   const doc = LEGAL_CONTENT[pageKey];
   return (
     <main className="max-w-[760px] mx-auto px-5 md:px-10 py-14 md:py-20">
-      <p className="text-xs text-[#876E3A] tracking-[0.14em] mb-2">Documentación legal</p>
-      <h1 className="font-serif-display text-4xl font-medium text-[#141413] mb-8">{doc.title}</h1>
+      <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+        <span className="text-[#A6894E]">N°01</span> — Documentación legal
+      </p>
+      <h1 className="font-serif-display text-[clamp(2.2rem,5vw,3.4rem)] font-medium leading-[1.05] text-[#141413] mb-8">{doc.title}</h1>
       <div className="space-y-8 border-t border-[#E5E5E0] pt-8">
-        {doc.sections.map((section) => (
+        {doc.sections.map((section, idx) => (
           <section key={section.heading}>
-            <h2 className="text-base font-semibold text-[#141413] mb-2">{section.heading}</h2>
+            <h2 className="text-base font-semibold text-[#141413] mb-2"><span className="mr-2 text-xs font-semibold tracking-wide text-[#A6894E]">0{idx + 1}</span>{section.heading}</h2>
             <p className="text-sm text-[#5A5A56] leading-relaxed">{section.body}</p>
           </section>
         ))}
+        {pageKey === 'aviso-legal' && settings?.companyAddress && (
+          <section>
+            <h2 className="text-base font-semibold text-[#141413] mb-2">Domicilio del almacén</h2>
+            <p className="text-sm text-[#5A5A56] leading-relaxed">{settings.companyAddress}</p>
+          </section>
+        )}
       </div>
     </main>
   );

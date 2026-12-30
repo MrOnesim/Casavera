@@ -1,851 +1,1511 @@
 import type { Category, Product, Promotion } from '../types';
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_casavera_kitchen_1798598193374.jpg';
+// ─────────────────────────────────────────────────────────────────────────────
+// CATÁLOGO INICIAL — 32 productos con fotografías reales.
+// Las fotos proceden de Wikimedia Commons (ver CREDITS.md en la raíz) y se
+// bundlean localmente en src/assets/images/. Cada producto define su imagen
+// principal (imageUrl) y una segunda foto en gallery, visible en la ficha.
+// Se sincroniza en Supabase desde el panel administrativo
+// (Productos → «Sincronizar catálogo»), tras lo cual el administrador puede
+// editar, publicar/despublicar y subir nuevas imágenes (bucket público
+// 'product-images').
+// Generado por scripts/generate-catalog.mjs — no editar a mano los importes
+// de imagen sin antes regenerar las fotos con scripts/fetch-product-images.mjs.
+// ─────────────────────────────────────────────────────────────────────────────
 
-const IMG_COCINA = '/src/assets/images/cat_cocina_espresso_1798598192692.jpg';
-const IMG_LIMPIEZA = '/src/assets/images/cat_limpieza_robot_1798598195072.jpg';
-const IMG_CLIMA = '/src/assets/images/cat_climatizacion_purifier_1798598193666.jpg';
-const IMG_CUIDADO = '/src/assets/images/cat_cuidado_secador_1798598193946.jpg';
-const IMG_ALMACEN = '/src/assets/images/cat_almacenamiento_zapatero_1798598194893.jpg';
+export const HERO_IMAGE_URL = '/src/assets/images/hero-1.webp';
 
 export const INITIAL_CATEGORIES: Category[] = [
   {
-    id: 'cocina',
-    name: 'Cocina y pequeños electrodomésticos',
-    slug: 'cocina',
-    description: 'Preparación diaria, café de precisión y pequeños aparatos para encimeras ordenadas.',
-    imageUrl: IMG_COCINA,
-    sortOrder: 1,
-    active: true,
+    "id": "cocina",
+    "name": "Cocina y pequeños electrodomésticos",
+    "slug": "cocina",
+    "description": "Preparación diaria, café de precisión y pequeños aparatos para encimeras ordenadas.",
+    "imageUrl": "/src/assets/images/categories/cocina-1.webp",
+    "sortOrder": 1,
+    "active": true
   },
   {
-    id: 'limpieza',
-    name: 'Limpieza y mantenimiento',
-    slug: 'limpieza',
-    description: 'Aspiración inteligente, vapor y cuidado de superficies sin esfuerzo.',
-    imageUrl: IMG_LIMPIEZA,
-    sortOrder: 2,
-    active: true,
+    "id": "limpieza",
+    "name": "Limpieza y mantenimiento",
+    "slug": "limpieza",
+    "description": "Aspiración inteligente, vapor y cuidado de superficies sin esfuerzo.",
+    "imageUrl": "/src/assets/images/categories/limpieza-1.webp",
+    "sortOrder": 2,
+    "active": true
   },
   {
-    id: 'climatizacion',
-    name: 'Climatización y calidad del aire',
-    slug: 'climatizacion',
-    description: 'Confort térmico y filtración HEPA silenciosa para cada estación en España.',
-    imageUrl: IMG_CLIMA,
-    sortOrder: 3,
-    active: true,
+    "id": "climatizacion",
+    "name": "Climatización y calidad del aire",
+    "slug": "climatizacion",
+    "description": "Confort térmico y filtración HEPA silenciosa para cada estación en España.",
+    "imageUrl": "/src/assets/images/categories/climatizacion-1.webp",
+    "sortOrder": 3,
+    "active": true
   },
   {
-    id: 'cuidado-personal',
-    name: 'Cuidado personal y ropa',
-    slug: 'cuidado-personal',
-    description: 'Tecnología iónica, cerámica de precisión y vapor vertical para el día a día.',
-    imageUrl: IMG_CUIDADO,
-    sortOrder: 4,
-    active: true,
+    "id": "cuidado-personal",
+    "name": "Cuidado personal y ropa",
+    "slug": "cuidado-personal",
+    "description": "Tecnología iónica, cerámica de precisión y vapor vertical para el día a día.",
+    "imageUrl": "/src/assets/images/categories/cuidado-personal-1.webp",
+    "sortOrder": 4,
+    "active": true
   },
   {
-    id: 'almacenamiento',
-    name: 'Organización y almacenamiento',
-    slug: 'almacenamiento',
-    description: 'Mobiliario auxiliar compacto y cajas modulares para interiores despejados.',
-    imageUrl: IMG_ALMACEN,
-    sortOrder: 5,
-    active: true,
+    "id": "almacenamiento",
+    "name": "Organización y almacenamiento",
+    "slug": "almacenamiento",
+    "description": "Mobiliario auxiliar compacto y cajas modulares para interiores despejados.",
+    "imageUrl": "/src/assets/images/categories/almacenamiento-1.webp",
+    "sortOrder": 5,
+    "active": true
   },
   {
-    id: 'otros-hogar',
-    name: 'Otros productos para el hogar',
-    slug: 'otros-hogar',
-    description: 'Soluciones prácticas de costura doméstica y secado eficiente.',
-    imageUrl: IMG_ALMACEN,
-    sortOrder: 6,
-    active: true,
-  },
+    "id": "otros-hogar",
+    "name": "Otros productos para el hogar",
+    "slug": "otros-hogar",
+    "description": "Soluciones prácticas de costura doméstica y secado eficiente.",
+    "imageUrl": "/src/assets/images/categories/otros-hogar-1.webp",
+    "sortOrder": 6,
+    "active": true
+  }
 ];
 
 export const INITIAL_PROMOTIONS: Promotion[] = [
   {
-    id: 'CASAVERA10',
-    code: 'CASAVERA10',
-    description: '10% de descuento en pedidos superiores a 150 € (campaña Enero – Abril 2027).',
-    discountType: 'percent',
-    discountValue: 10,
-    minSubtotal: 150,
-    active: true,
-    expiresAt: '2027-04-30',
+    "id": "CASAVERA10",
+    "code": "CASAVERA10",
+    "description": "10% de descuento en pedidos superiores a 150 € (campaña Enero – Abril 2027).",
+    "discountType": "percent",
+    "discountValue": 10,
+    "minSubtotal": 150,
+    "active": true,
+    "expiresAt": "2027-04-30"
   },
   {
-    id: 'HOGAR25',
-    code: 'HOGAR25',
-    description: '25 € de descuento directo en compras desde 300 €.',
-    discountType: 'fixed',
-    discountValue: 25,
-    minSubtotal: 300,
-    active: true,
-    expiresAt: '2027-04-30',
-  },
+    "id": "HOGAR25",
+    "code": "HOGAR25",
+    "description": "25 € de descuento directo en compras desde 300 €.",
+    "discountType": "fixed",
+    "discountValue": 25,
+    "minSubtotal": 300,
+    "active": true,
+    "expiresAt": "2027-04-30"
+  }
 ];
 
 export const INITIAL_PRODUCTS: Product[] = [
-  // ── 1–8: Cocina y pequeños electrodomésticos ──
   {
-    id: 'prod-01',
-    sku: 'CV-COC-001',
-    name: 'Freidora de aire digital',
-    brand: 'Casavera Atelier',
-    model: 'CV-AF55D',
-    categoryId: 'cocina',
-    shortDescription: 'Capacidad de 5,5 L con control táctil preciso y 8 programas de cocción sin aceite.',
-    longDescription: 'Diseñada para cocinas modernas, nuestra freidora de aire digital combina circulación de aire caliente a 360° con cesta antiadherente extraíble apta para lavavajillas. Ajuste exacto de temperatura entre 80 °C y 200 °C y temporizador de 60 minutos.',
-    price: 119.0,
-    previousPrice: 149.0,
-    stock: 18,
-    weightKg: 4.8,
-    dimensions: '31 × 31 × 34 cm',
-    availability: 'en_stock',
-    published: true,
-    featured: true,
-    isOffer: true,
-    imageUrl: HERO_IMAGE_URL,
-    specs: [
-      { label: 'Capacidad', value: '5,5 litros' },
-      { label: 'Potencia', value: '1.700 W' },
-      { label: 'Temperatura', value: '80 – 200 °C' },
-      { label: 'Garantía', value: '3 años en España' },
+    "id": "prod-01",
+    "sku": "CV-COC-001",
+    "name": "Freidora de aire digital",
+    "brand": "Casavera Atelier",
+    "model": "CV-AF55D",
+    "categoryId": "cocina",
+    "shortDescription": "Capacidad de 5,5 L con control táctil preciso y 8 programas de cocción sin aceite.",
+    "longDescription": "Diseñada para cocinas modernas, nuestra freidora de aire digital combina circulación de aire caliente a 360° con cesta antiadherente extraíble apta para lavavajillas. Ajuste exacto de temperatura entre 80 °C y 200 °C y temporizador de 60 minutos.",
+    "price": 119,
+    "previousPrice": 149,
+    "stock": 18,
+    "weightKg": 4.8,
+    "dimensions": "31 × 31 × 34 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-01-1.webp",
+    "specs": [
+      {
+        "label": "Capacidad",
+        "value": "5,5 litros"
+      },
+      {
+        "label": "Potencia",
+        "value": "1.700 W"
+      },
+      {
+        "label": "Temperatura",
+        "value": "80 – 200 °C"
+      },
+      {
+        "label": "Garantía",
+        "value": "3 años en España"
+      }
     ],
-    relatedIds: ['prod-02', 'prod-04', 'prod-07'],
+    "relatedIds": [
+      "prod-02",
+      "prod-04",
+      "prod-07"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-01-2.webp"
+    ]
   },
   {
-    id: 'prod-02',
-    sku: 'CV-COC-002',
-    name: 'Cafetera espresso',
-    brand: 'Casavera Atelier',
-    model: 'CV-ES20B',
-    categoryId: 'cocina',
-    shortDescription: 'Bomba italiana de 20 bares con vaporizador orientable y cuerpo de acero cepillado.',
-    longDescription: 'Extrae espresso con crema densa gracias a su sistema Thermoblock de calentamiento rápido y portafiltro profesional de 58 mm. Incluye vaporizador de acero inoxidable para microespuma sedosa.',
-    price: 229.0,
-    previousPrice: 269.0,
-    stock: 12,
-    weightKg: 6.2,
-    dimensions: '24 × 30 × 31 cm',
-    availability: 'en_stock',
-    published: true,
-    featured: true,
-    isOffer: true,
-    imageUrl: IMG_COCINA,
-    specs: [
-      { label: 'Presión', value: '20 bares' },
-      { label: 'Depósito', value: '1,8 L extraíble' },
-      { label: 'Potencia', value: '1.350 W' },
-      { label: 'Material', value: 'Acero cepillado y negro mate' },
+    "id": "prod-02",
+    "sku": "CV-COC-002",
+    "name": "Cafetera espresso",
+    "brand": "Casavera Atelier",
+    "model": "CV-ES20B",
+    "categoryId": "cocina",
+    "shortDescription": "Bomba italiana de 20 bares con vaporizador orientable y cuerpo de acero cepillado.",
+    "longDescription": "Extrae espresso con crema densa gracias a su sistema Thermoblock de calentamiento rápido y portafiltro profesional de 58 mm. Incluye vaporizador de acero inoxidable para microespuma sedosa.",
+    "price": 229,
+    "previousPrice": 269,
+    "stock": 12,
+    "weightKg": 6.2,
+    "dimensions": "24 × 30 × 31 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-02-1.webp",
+    "specs": [
+      {
+        "label": "Presión",
+        "value": "20 bares"
+      },
+      {
+        "label": "Depósito",
+        "value": "1,8 L extraíble"
+      },
+      {
+        "label": "Potencia",
+        "value": "1.350 W"
+      },
+      {
+        "label": "Material",
+        "value": "Acero cepillado y negro mate"
+      }
     ],
-    relatedIds: ['prod-03', 'prod-07', 'prod-01'],
+    "relatedIds": [
+      "prod-03",
+      "prod-07",
+      "prod-01"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-02-2.webp"
+    ]
   },
   {
-    id: 'prod-03',
-    sku: 'CV-COC-003',
-    name: 'Cafetera superautomática',
-    brand: 'Casavera Atelier',
-    model: 'CV-SA15G',
-    categoryId: 'cocina',
-    shortDescription: 'Molinillo cónico integrado de 13 niveles y preparación de café en un solo toque.',
-    longDescription: 'Disfruta de café recién molido cada mañana. Permite personalizar intensidad, volumen y temperatura con sistema de autolimpieza tras cada ciclo y depósito hermético para 250 g de grano.',
-    price: 499.0,
-    stock: 5,
-    weightKg: 9.4,
-    dimensions: '25 × 41 × 35 cm',
-    availability: 'pocas_unidades',
-    published: true,
-    featured: true,
-    isNew: true,
-    imageUrl: IMG_COCINA,
-    specs: [
-      { label: 'Molinillo', value: 'Acero cónico (13 ajustes)' },
-      { label: 'Presión', value: '15 bares' },
-      { label: 'Depósito de agua', value: '1,9 L' },
-      { label: 'Potencia', value: '1.450 W' },
+    "id": "prod-03",
+    "sku": "CV-COC-003",
+    "name": "Cafetera superautomática",
+    "brand": "Casavera Atelier",
+    "model": "CV-SA15G",
+    "categoryId": "cocina",
+    "shortDescription": "Molinillo cónico integrado de 13 niveles y preparación de café en un solo toque.",
+    "longDescription": "Disfruta de café recién molido cada mañana. Permite personalizar intensidad, volumen y temperatura con sistema de autolimpieza tras cada ciclo y depósito hermético para 250 g de grano.",
+    "price": 499,
+    "stock": 5,
+    "weightKg": 9.4,
+    "dimensions": "25 × 41 × 35 cm",
+    "availability": "pocas_unidades",
+    "published": true,
+    "featured": true,
+    "isNew": true,
+    "imageUrl": "/src/assets/images/products/prod-03-1.webp",
+    "specs": [
+      {
+        "label": "Molinillo",
+        "value": "Acero cónico (13 ajustes)"
+      },
+      {
+        "label": "Presión",
+        "value": "15 bares"
+      },
+      {
+        "label": "Depósito de agua",
+        "value": "1,9 L"
+      },
+      {
+        "label": "Potencia",
+        "value": "1.450 W"
+      }
     ],
-    relatedIds: ['prod-02', 'prod-07', 'prod-08'],
+    "relatedIds": [
+      "prod-02",
+      "prod-07",
+      "prod-08"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-03-2.webp"
+    ]
   },
   {
-    id: 'prod-04',
-    sku: 'CV-COC-004',
-    name: 'Robot de cocina multifunción',
-    brand: 'Casavera Atelier',
-    model: 'CV-RC35',
-    categoryId: 'cocina',
-    shortDescription: 'Jarra de acero de 3,5 L, báscula integrada y 12 funciones desde picar hasta cocinar al vapor.',
-    longDescription: 'Sustituye múltiples aparatos en un solo equipo compacto. Incluye vaporera de dos niveles, mariposa emulsionadora, espátula de silicona y pantalla intuitiva en español.',
-    price: 389.0,
-    previousPrice: 449.0,
-    stock: 9,
-    weightKg: 7.1,
-    dimensions: '35 × 29 × 33 cm',
-    availability: 'en_stock',
-    published: true,
-    isOffer: true,
-    imageUrl: HERO_IMAGE_URL,
-    specs: [
-      { label: 'Capacidad jarra', value: '3,5 L acero inoxidable' },
-      { label: 'Potencia motor', value: '1.200 W (calentamiento 1.000 W)' },
-      { label: 'Temperatura', value: '37 – 120 °C' },
-      { label: 'Báscula', value: 'Integrada hasta 5 kg' },
+    "id": "prod-04",
+    "sku": "CV-COC-004",
+    "name": "Robot de cocina multifunción",
+    "brand": "Casavera Atelier",
+    "model": "CV-RC35",
+    "categoryId": "cocina",
+    "shortDescription": "Jarra de acero de 3,5 L, báscula integrada y 12 funciones desde picar hasta cocinar al vapor.",
+    "longDescription": "Sustituye múltiples aparatos en un solo equipo compacto. Incluye vaporera de dos niveles, mariposa emulsionadora, espátula de silicona y pantalla intuitiva en español.",
+    "price": 389,
+    "previousPrice": 449,
+    "stock": 9,
+    "weightKg": 7.1,
+    "dimensions": "35 × 29 × 33 cm",
+    "availability": "en_stock",
+    "published": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-04-1.webp",
+    "specs": [
+      {
+        "label": "Capacidad jarra",
+        "value": "3,5 L acero inoxidable"
+      },
+      {
+        "label": "Potencia motor",
+        "value": "1.200 W (calentamiento 1.000 W)"
+      },
+      {
+        "label": "Temperatura",
+        "value": "37 – 120 °C"
+      },
+      {
+        "label": "Báscula",
+        "value": "Integrada hasta 5 kg"
+      }
     ],
-    relatedIds: ['prod-01', 'prod-05', 'prod-08'],
+    "relatedIds": [
+      "prod-01",
+      "prod-05",
+      "prod-08"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-04-2.webp"
+    ]
   },
   {
-    id: 'prod-05',
-    sku: 'CV-COC-005',
-    name: 'Batidora de vaso',
-    brand: 'Casavera',
-    model: 'CV-BV1500',
-    categoryId: 'cocina',
-    shortDescription: 'Jarra de cristal borosilicato de 1,75 L y cuchillas de 6 hojas en titanio.',
-    longDescription: 'Ideal para cremas calientes, batidos y picado de hielo con total estabilidad gracias a su base antideslizante en acabado mate.',
-    price: 79.0,
-    stock: 22,
-    weightKg: 3.9,
-    dimensions: '19 × 21 × 42 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_COCINA,
-    specs: [
-      { label: 'Potencia', value: '1.500 W' },
-      { label: 'Capacidad', value: '1,75 L cristal térmico' },
-      { label: 'Velocidades', value: '5 + función Pulse' },
-      { label: 'Cuchillas', value: '6 hojas de acero recubierto' },
+    "id": "prod-05",
+    "sku": "CV-COC-005",
+    "name": "Batidora de vaso",
+    "brand": "Casavera",
+    "model": "CV-BV1500",
+    "categoryId": "cocina",
+    "shortDescription": "Jarra de cristal borosilicato de 1,75 L y cuchillas de 6 hojas en titanio.",
+    "longDescription": "Ideal para cremas calientes, batidos y picado de hielo con total estabilidad gracias a su base antideslizante en acabado mate.",
+    "price": 79,
+    "stock": 22,
+    "weightKg": 3.9,
+    "dimensions": "19 × 21 × 42 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-05-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "1.500 W"
+      },
+      {
+        "label": "Capacidad",
+        "value": "1,75 L cristal térmico"
+      },
+      {
+        "label": "Velocidades",
+        "value": "5 + función Pulse"
+      },
+      {
+        "label": "Cuchillas",
+        "value": "6 hojas de acero recubierto"
+      }
     ],
-    relatedIds: ['prod-08', 'prod-04', 'prod-01'],
+    "relatedIds": [
+      "prod-08",
+      "prod-04",
+      "prod-01"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-05-2.webp"
+    ]
   },
   {
-    id: 'prod-06',
-    sku: 'CV-COC-006',
-    name: 'Sandwichera eléctrica',
-    brand: 'Casavera',
-    model: 'CV-SW900',
-    categoryId: 'cocina',
-    shortDescription: 'Placas grill antiadherentes flotantes y apertura 180° para tostados uniformes.',
-    longDescription: 'Acabado compacto en acero y negro mate, calentamiento rápido con termostato automático y bandeja recogegrasas extraíble.',
-    price: 44.9,
-    stock: 30,
-    weightKg: 2.1,
-    dimensions: '29 × 24 × 10 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: HERO_IMAGE_URL,
-    specs: [
-      { label: 'Potencia', value: '900 W' },
-      { label: 'Placas', value: 'Antiadherentes sin PFOA' },
-      { label: 'Almacenaje', value: 'Vertical compacto' },
-      { label: 'Indicadores', value: 'Piloto de temperatura' },
+    "id": "prod-06",
+    "sku": "CV-COC-006",
+    "name": "Sandwichera eléctrica",
+    "brand": "Casavera",
+    "model": "CV-SW900",
+    "categoryId": "cocina",
+    "shortDescription": "Placas grill antiadherentes flotantes y apertura 180° para tostados uniformes.",
+    "longDescription": "Acabado compacto en acero y negro mate, calentamiento rápido con termostato automático y bandeja recogegrasas extraíble.",
+    "price": 44.9,
+    "stock": 30,
+    "weightKg": 2.1,
+    "dimensions": "29 × 24 × 10 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-06-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "900 W"
+      },
+      {
+        "label": "Placas",
+        "value": "Antiadherentes sin PFOA"
+      },
+      {
+        "label": "Almacenaje",
+        "value": "Vertical compacto"
+      },
+      {
+        "label": "Indicadores",
+        "value": "Piloto de temperatura"
+      }
     ],
-    relatedIds: ['prod-07', 'prod-02', 'prod-01'],
+    "relatedIds": [
+      "prod-07",
+      "prod-02",
+      "prod-01"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-06-2.webp"
+    ]
   },
   {
-    id: 'prod-07',
-    sku: 'CV-COC-007',
-    name: 'Hervidor eléctrico',
-    brand: 'Casavera Atelier',
-    model: 'CV-HE17C',
-    categoryId: 'cocina',
-    shortDescription: 'Cuerpo de doble pared de 1,7 L con selector de temperatura para tés e infusiones.',
-    longDescription: 'Mantiene el calor exterior frío al tacto mientras hierve rápidamente gracias a su resistencia oculta de 2.200 W. Boquilla de precisión antigoteo.',
-    price: 59.0,
-    stock: 25,
-    weightKg: 1.3,
-    dimensions: '21 × 16 × 25 cm',
-    availability: 'en_stock',
-    published: true,
-    isNew: true,
-    imageUrl: HERO_IMAGE_URL,
-    specs: [
-      { label: 'Capacidad', value: '1,7 L' },
-      { label: 'Potencia', value: '2.200 W' },
-      { label: 'Base', value: 'Giratoria 360°' },
-      { label: 'Seguridad', value: 'Apagado automático' },
+    "id": "prod-07",
+    "sku": "CV-COC-007",
+    "name": "Hervidor eléctrico",
+    "brand": "Casavera Atelier",
+    "model": "CV-HE17C",
+    "categoryId": "cocina",
+    "shortDescription": "Cuerpo de doble pared de 1,7 L con selector de temperatura para tés e infusiones.",
+    "longDescription": "Mantiene el calor exterior frío al tacto mientras hierve rápidamente gracias a su resistencia oculta de 2.200 W. Boquilla de precisión antigoteo.",
+    "price": 59,
+    "stock": 25,
+    "weightKg": 1.3,
+    "dimensions": "21 × 16 × 25 cm",
+    "availability": "en_stock",
+    "published": true,
+    "isNew": true,
+    "imageUrl": "/src/assets/images/products/prod-07-1.webp",
+    "specs": [
+      {
+        "label": "Capacidad",
+        "value": "1,7 L"
+      },
+      {
+        "label": "Potencia",
+        "value": "2.200 W"
+      },
+      {
+        "label": "Base",
+        "value": "Giratoria 360°"
+      },
+      {
+        "label": "Seguridad",
+        "value": "Apagado automático"
+      }
     ],
-    relatedIds: ['prod-02', 'prod-03', 'prod-06'],
+    "relatedIds": [
+      "prod-02",
+      "prod-03",
+      "prod-06"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-07-2.webp"
+    ]
   },
   {
-    id: 'prod-08',
-    sku: 'CV-COC-008',
-    name: 'Batidora amasadora',
-    brand: 'Casavera Atelier',
-    model: 'CV-BA55',
-    categoryId: 'cocina',
-    shortDescription: 'Bol de acero inoxidable de 5,5 L con movimiento planetario y 3 accesorios metálicos.',
-    longDescription: 'Preparada para masas densas de panadería, bizcochos y merengues gracias a sus 6 velocidades más pulso y motor de transmisión directa.',
-    price: 169.0,
-    stock: 11,
-    weightKg: 5.8,
-    dimensions: '38 × 24 × 32 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_COCINA,
-    specs: [
-      { label: 'Capacidad bol', value: '5,5 L acero inox' },
-      { label: 'Potencia', value: '1.300 W' },
-      { label: 'Accesorios', value: 'Gancho, pala y varillas' },
-      { label: 'Velocidades', value: '6 + pulso' },
+    "id": "prod-08",
+    "sku": "CV-COC-008",
+    "name": "Batidora amasadora",
+    "brand": "Casavera Atelier",
+    "model": "CV-BA55",
+    "categoryId": "cocina",
+    "shortDescription": "Bol de acero inoxidable de 5,5 L con movimiento planetario y 3 accesorios metálicos.",
+    "longDescription": "Preparada para masas densas de panadería, bizcochos y merengues gracias a sus 6 velocidades más pulso y motor de transmisión directa.",
+    "price": 169,
+    "stock": 11,
+    "weightKg": 5.8,
+    "dimensions": "38 × 24 × 32 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-08-1.webp",
+    "specs": [
+      {
+        "label": "Capacidad bol",
+        "value": "5,5 L acero inox"
+      },
+      {
+        "label": "Potencia",
+        "value": "1.300 W"
+      },
+      {
+        "label": "Accesorios",
+        "value": "Gancho, pala y varillas"
+      },
+      {
+        "label": "Velocidades",
+        "value": "6 + pulso"
+      }
     ],
-    relatedIds: ['prod-04', 'prod-05', 'prod-01'],
-  },
-
-  // ── 9–14: Limpieza y mantenimiento ──
-  {
-    id: 'prod-09',
-    sku: 'CV-LIM-009',
-    name: 'Robot aspirador',
-    brand: 'Casavera Home',
-    model: 'CV-RB5000',
-    categoryId: 'limpieza',
-    shortDescription: 'Navegación láser LiDAR, succión de 5.000 Pa y función de fregado controlado.',
-    longDescription: 'Mapea varias plantas del hogar, evita obstáculos con precisión y regresa automáticamente a su base de carga discreta. Ideal para suelos de parqué y alfombras.',
-    price: 349.0,
-    previousPrice: 419.0,
-    stock: 8,
-    weightKg: 3.4,
-    dimensions: '35 × 35 × 9,6 cm',
-    availability: 'en_stock',
-    published: true,
-    featured: true,
-    isOffer: true,
-    imageUrl: IMG_LIMPIEZA,
-    specs: [
-      { label: 'Succión', value: '5.000 Pa' },
-      { label: 'Autonomía', value: 'Hasta 160 min' },
-      { label: 'Navegación', value: 'Láser LiDAR 360°' },
-      { label: 'Depósito polvo', value: '450 ml + agua 250 ml' },
+    "relatedIds": [
+      "prod-04",
+      "prod-05",
+      "prod-01"
     ],
-    relatedIds: ['prod-10', 'prod-11', 'prod-13'],
+    "gallery": [
+      "/src/assets/images/products/prod-08-2.webp"
+    ]
   },
   {
-    id: 'prod-10',
-    sku: 'CV-LIM-010',
-    name: 'Aspiradora escoba sin cable',
-    brand: 'Casavera Home',
-    model: 'CV-AE420',
-    categoryId: 'limpieza',
-    shortDescription: 'Motor digital sin escobillas, batería extraíble de 60 min y cepillo antienredos.',
-    longDescription: 'Ligera y equilibrada para limpiezas rápidas en suelos duros, alfombras y techos. Filtración ciclónica en 5 etapas con filtro HEPA lavable.',
-    price: 239.0,
-    stock: 14,
-    weightKg: 2.6,
-    dimensions: '25 × 22 × 118 cm',
-    availability: 'en_stock',
-    published: true,
-    isNew: true,
-    imageUrl: IMG_LIMPIEZA,
-    specs: [
-      { label: 'Potencia', value: '420 W motor digital' },
-      { label: 'Autonomía', value: 'Hasta 60 min en modo Eco' },
-      { label: 'Filtración', value: 'HEPA H13 lavable' },
-      { label: 'Nivel sonoro', value: '68 dB' },
+    "id": "prod-09",
+    "sku": "CV-LIM-009",
+    "name": "Robot aspirador",
+    "brand": "Casavera Home",
+    "model": "CV-RB5000",
+    "categoryId": "limpieza",
+    "shortDescription": "Navegación láser LiDAR, succión de 5.000 Pa y función de fregado controlado.",
+    "longDescription": "Mapea varias plantas del hogar, evita obstáculos con precisión y regresa automáticamente a su base de carga discreta. Ideal para suelos de parqué y alfombras.",
+    "price": 349,
+    "previousPrice": 419,
+    "stock": 8,
+    "weightKg": 3.4,
+    "dimensions": "35 × 35 × 9,6 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-09-1.webp",
+    "specs": [
+      {
+        "label": "Succión",
+        "value": "5.000 Pa"
+      },
+      {
+        "label": "Autonomía",
+        "value": "Hasta 160 min"
+      },
+      {
+        "label": "Navegación",
+        "value": "Láser LiDAR 360°"
+      },
+      {
+        "label": "Depósito polvo",
+        "value": "450 ml + agua 250 ml"
+      }
     ],
-    relatedIds: ['prod-09', 'prod-11', 'prod-14'],
+    "relatedIds": [
+      "prod-10",
+      "prod-11",
+      "prod-13"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-09-2.webp"
+    ]
   },
   {
-    id: 'prod-11',
-    sku: 'CV-LIM-011',
-    name: 'Aspiradora de mano',
-    brand: 'Casavera Home',
-    model: 'CV-AM18',
-    categoryId: 'limpieza',
-    shortDescription: 'Compacta de carga USB-C para coche, encimeras y tapicerías delicadas.',
-    longDescription: 'Equipada con boquilla estrecha para rincones y cepillo suave para textiles. Diseño minimalista pensado para tenerla siempre a mano.',
-    price: 54.0,
-    stock: 27,
-    weightKg: 0.72,
-    dimensions: '31 × 7 × 7 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_LIMPIEZA,
-    specs: [
-      { label: 'Succión', value: '12.000 Pa' },
-      { label: 'Autonomía', value: '30 min' },
-      { label: 'Carga', value: 'USB-C (3,5 h)' },
-      { label: 'Peso', value: '720 g' },
+    "id": "prod-10",
+    "sku": "CV-LIM-010",
+    "name": "Aspiradora escoba sin cable",
+    "brand": "Casavera Home",
+    "model": "CV-AE420",
+    "categoryId": "limpieza",
+    "shortDescription": "Motor digital sin escobillas, batería extraíble de 60 min y cepillo antienredos.",
+    "longDescription": "Ligera y equilibrada para limpiezas rápidas en suelos duros, alfombras y techos. Filtración ciclónica en 5 etapas con filtro HEPA lavable.",
+    "price": 239,
+    "stock": 14,
+    "weightKg": 2.6,
+    "dimensions": "25 × 22 × 118 cm",
+    "availability": "en_stock",
+    "published": true,
+    "isNew": true,
+    "imageUrl": "/src/assets/images/products/prod-10-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "420 W motor digital"
+      },
+      {
+        "label": "Autonomía",
+        "value": "Hasta 60 min en modo Eco"
+      },
+      {
+        "label": "Filtración",
+        "value": "HEPA H13 lavable"
+      },
+      {
+        "label": "Nivel sonoro",
+        "value": "68 dB"
+      }
     ],
-    relatedIds: ['prod-10', 'prod-14', 'prod-09'],
+    "relatedIds": [
+      "prod-09",
+      "prod-11",
+      "prod-14"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-10-2.webp"
+    ]
   },
   {
-    id: 'prod-12',
-    sku: 'CV-LIM-012',
-    name: 'Limpiador a vapor',
-    brand: 'Casavera Home',
-    model: 'CV-LV1500',
-    categoryId: 'limpieza',
-    shortDescription: 'Higienización sin químicos a 105 °C con kit de 9 boquillas para baños y cocinas.',
-    longDescription: 'Desincrusta grasa y suciedad difícil únicamente con agua a presión. Calentamiento listo en 35 segundos y bloqueo de seguridad infantil.',
-    price: 94.0,
-    stock: 13,
-    weightKg: 3.1,
-    dimensions: '28 × 19 × 24 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_LIMPIEZA,
-    specs: [
-      { label: 'Potencia', value: '1.500 W' },
-      { label: 'Presión vapor', value: '3,5 bares' },
-      { label: 'Calentamiento', value: '35 segundos' },
-      { label: 'Depósito', value: '450 ml' },
+    "id": "prod-11",
+    "sku": "CV-LIM-011",
+    "name": "Aspiradora de mano",
+    "brand": "Casavera Home",
+    "model": "CV-AM18",
+    "categoryId": "limpieza",
+    "shortDescription": "Compacta de carga USB-C para coche, encimeras y tapicerías delicadas.",
+    "longDescription": "Equipada con boquilla estrecha para rincones y cepillo suave para textiles. Diseño minimalista pensado para tenerla siempre a mano.",
+    "price": 54,
+    "stock": 27,
+    "weightKg": 0.72,
+    "dimensions": "31 × 7 × 7 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-11-1.webp",
+    "specs": [
+      {
+        "label": "Succión",
+        "value": "12.000 Pa"
+      },
+      {
+        "label": "Autonomía",
+        "value": "30 min"
+      },
+      {
+        "label": "Carga",
+        "value": "USB-C (3,5 h)"
+      },
+      {
+        "label": "Peso",
+        "value": "720 g"
+      }
     ],
-    relatedIds: ['prod-14', 'prod-13', 'prod-09'],
+    "relatedIds": [
+      "prod-10",
+      "prod-14",
+      "prod-09"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-11-2.webp"
+    ]
   },
   {
-    id: 'prod-13',
-    sku: 'CV-LIM-013',
-    name: 'Robot limpiacristales',
-    brand: 'Casavera Home',
-    model: 'CV-LC280',
-    categoryId: 'limpieza',
-    shortDescription: 'Doble pulverizador ultrasónico, detección de bordes y cuerda de seguridad de 4 m.',
-    longDescription: 'Limpia ventanales, mamparas y espejos con trayectorias inteligentes en Z/N. Incluye batería SAI de respaldo ante cortes eléctricos.',
-    price: 199.0,
-    stock: 4,
-    weightKg: 1.4,
-    dimensions: '24 × 24 × 8 cm',
-    availability: 'pocas_unidades',
-    published: true,
-    imageUrl: IMG_LIMPIEZA,
-    specs: [
-      { label: 'Adherencia', value: '2.800 Pa' },
-      { label: 'Seguridad', value: 'Batería respaldo 20 min' },
-      { label: 'Cuerda', value: '4 metros alta resistencia' },
-      { label: 'Paños', value: '6 microfibras lavables' },
+    "id": "prod-12",
+    "sku": "CV-LIM-012",
+    "name": "Limpiador a vapor",
+    "brand": "Casavera Home",
+    "model": "CV-LV1500",
+    "categoryId": "limpieza",
+    "shortDescription": "Higienización sin químicos a 105 °C con kit de 9 boquillas para baños y cocinas.",
+    "longDescription": "Desincrusta grasa y suciedad difícil únicamente con agua a presión. Calentamiento listo en 35 segundos y bloqueo de seguridad infantil.",
+    "price": 94,
+    "stock": 13,
+    "weightKg": 3.1,
+    "dimensions": "28 × 19 × 24 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-12-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "1.500 W"
+      },
+      {
+        "label": "Presión vapor",
+        "value": "3,5 bares"
+      },
+      {
+        "label": "Calentamiento",
+        "value": "35 segundos"
+      },
+      {
+        "label": "Depósito",
+        "value": "450 ml"
+      }
     ],
-    relatedIds: ['prod-09', 'prod-12', 'prod-10'],
+    "relatedIds": [
+      "prod-14",
+      "prod-13",
+      "prod-09"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-12-2.webp"
+    ]
   },
   {
-    id: 'prod-14',
-    sku: 'CV-LIM-014',
-    name: 'Limpiador de tapicerías',
-    brand: 'Casavera Home',
-    model: 'CV-LT650',
-    categoryId: 'limpieza',
-    shortDescription: 'Inyección y extracción de agua para sofás, colchones, alfombras y asientos.',
-    longDescription: 'Dos depósitos independientes (agua limpia y sucia) para una limpieza profunda de manchas rebeldes y alérgenos textiles.',
-    price: 139.0,
-    previousPrice: 169.0,
-    stock: 10,
-    weightKg: 4.3,
-    dimensions: '33 × 22 × 31 cm',
-    availability: 'en_stock',
-    published: true,
-    isOffer: true,
-    imageUrl: IMG_LIMPIEZA,
-    specs: [
-      { label: 'Potencia', value: '650 W' },
-      { label: 'Succión', value: '14 kPa' },
-      { label: 'Depósitos', value: '1,4 L limpia / 1,0 L sucia' },
-      { label: 'Manguera', value: '1,8 m flexible' },
+    "id": "prod-13",
+    "sku": "CV-LIM-013",
+    "name": "Robot limpiacristales",
+    "brand": "Casavera Home",
+    "model": "CV-LC280",
+    "categoryId": "limpieza",
+    "shortDescription": "Doble pulverizador ultrasónico, detección de bordes y cuerda de seguridad de 4 m.",
+    "longDescription": "Limpia ventanales, mamparas y espejos con trayectorias inteligentes en Z/N. Incluye batería SAI de respaldo ante cortes eléctricos.",
+    "price": 199,
+    "stock": 4,
+    "weightKg": 1.4,
+    "dimensions": "24 × 24 × 8 cm",
+    "availability": "pocas_unidades",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-13-1.webp",
+    "specs": [
+      {
+        "label": "Adherencia",
+        "value": "2.800 Pa"
+      },
+      {
+        "label": "Seguridad",
+        "value": "Batería respaldo 20 min"
+      },
+      {
+        "label": "Cuerda",
+        "value": "4 metros alta resistencia"
+      },
+      {
+        "label": "Paños",
+        "value": "6 microfibras lavables"
+      }
     ],
-    relatedIds: ['prod-12', 'prod-10', 'prod-11'],
-  },
-
-  // ── 15–20: Climatización y calidad del aire ──
-  {
-    id: 'prod-15',
-    sku: 'CV-CLI-015',
-    name: 'Calefactor cerámico',
-    brand: 'Casavera Clima',
-    model: 'CV-CC2000',
-    categoryId: 'climatizacion',
-    shortDescription: 'Calor inmediato PTC de 2.000 W, oscilación silenciosa y termostato digital.',
-    longDescription: 'Ideal para despachos y dormitorios de hasta 22 m². Incorpora protección antivuelco, temporizador de 12 horas y modo ventilador.',
-    price: 69.0,
-    stock: 19,
-    weightKg: 2.2,
-    dimensions: '18 × 18 × 41 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_CLIMA,
-    specs: [
-      { label: 'Potencia', value: '1.200 / 2.000 W' },
-      { label: 'Superficie', value: 'Hasta 22 m²' },
-      { label: 'Seguridad', value: 'Antivuelco + sobrecalentamiento' },
-      { label: 'Control', value: 'Panel táctil y mando' },
+    "relatedIds": [
+      "prod-09",
+      "prod-12",
+      "prod-10"
     ],
-    relatedIds: ['prod-16', 'prod-18', 'prod-17'],
+    "gallery": [
+      "/src/assets/images/products/prod-13-2.webp"
+    ]
   },
   {
-    id: 'prod-16',
-    sku: 'CV-CLI-016',
-    name: 'Radiador de aceite',
-    brand: 'Casavera Clima',
-    model: 'CV-RO9E',
-    categoryId: 'climatizacion',
-    shortDescription: '9 elementos de inercia térmica con 3 niveles de potencia y ruedas ocultas.',
-    longDescription: 'Calefacción uniforme y totalmente silenciosa sin resecar el ambiente, perfecta para estancias prolongadas durante el invierno.',
-    price: 109.0,
-    stock: 15,
-    weightKg: 9.8,
-    dimensions: '42 × 24 × 64 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_CLIMA,
-    specs: [
-      { label: 'Potencia', value: '800 / 1.200 / 2.000 W' },
-      { label: 'Elementos', value: '9 aletas de acero' },
-      { label: 'Superficie', value: 'Hasta 25 m²' },
-      { label: 'Temporizador', value: '24 horas programable' },
+    "id": "prod-14",
+    "sku": "CV-LIM-014",
+    "name": "Limpiador de tapicerías",
+    "brand": "Casavera Home",
+    "model": "CV-LT650",
+    "categoryId": "limpieza",
+    "shortDescription": "Inyección y extracción de agua para sofás, colchones, alfombras y asientos.",
+    "longDescription": "Dos depósitos independientes (agua limpia y sucia) para una limpieza profunda de manchas rebeldes y alérgenos textiles.",
+    "price": 139,
+    "previousPrice": 169,
+    "stock": 10,
+    "weightKg": 4.3,
+    "dimensions": "33 × 22 × 31 cm",
+    "availability": "en_stock",
+    "published": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-14-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "650 W"
+      },
+      {
+        "label": "Succión",
+        "value": "14 kPa"
+      },
+      {
+        "label": "Depósitos",
+        "value": "1,4 L limpia / 1,0 L sucia"
+      },
+      {
+        "label": "Manguera",
+        "value": "1,8 m flexible"
+      }
     ],
-    relatedIds: ['prod-15', 'prod-17', 'prod-19'],
+    "relatedIds": [
+      "prod-12",
+      "prod-10",
+      "prod-11"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-14-2.webp"
+    ]
   },
   {
-    id: 'prod-17',
-    sku: 'CV-CLI-017',
-    name: 'Deshumidificador',
-    brand: 'Casavera Clima',
-    model: 'CV-DH20L',
-    categoryId: 'climatizacion',
-    shortDescription: 'Extracción de hasta 20 L/día con modo secado de ropa y drenaje continuo.',
-    longDescription: 'Ayuda a prevenir condensación, moho y olores de humedad en zonas costeras o interiores húmedos. Funcionamiento discreto de solo 39 dB.',
-    price: 219.0,
-    stock: 7,
-    weightKg: 12.6,
-    dimensions: '34 × 23 × 51 cm',
-    availability: 'en_stock',
-    published: true,
-    isNew: true,
-    imageUrl: IMG_CLIMA,
-    specs: [
-      { label: 'Capacidad extracción', value: '20 L / 24 h' },
-      { label: 'Depósito', value: '4,2 L con parada auto' },
-      { label: 'Ruido', value: '39 dB' },
-      { label: 'Área recomendada', value: 'Hasta 45 m²' },
+    "id": "prod-15",
+    "sku": "CV-CLI-015",
+    "name": "Calefactor cerámico",
+    "brand": "Casavera Clima",
+    "model": "CV-CC2000",
+    "categoryId": "climatizacion",
+    "shortDescription": "Calor inmediato PTC de 2.000 W, oscilación silenciosa y termostato digital.",
+    "longDescription": "Ideal para despachos y dormitorios de hasta 22 m². Incorpora protección antivuelco, temporizador de 12 horas y modo ventilador.",
+    "price": 69,
+    "stock": 19,
+    "weightKg": 2.2,
+    "dimensions": "18 × 18 × 41 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-15-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "1.200 / 2.000 W"
+      },
+      {
+        "label": "Superficie",
+        "value": "Hasta 22 m²"
+      },
+      {
+        "label": "Seguridad",
+        "value": "Antivuelco + sobrecalentamiento"
+      },
+      {
+        "label": "Control",
+        "value": "Panel táctil y mando"
+      }
     ],
-    relatedIds: ['prod-18', 'prod-30', 'prod-19'],
+    "relatedIds": [
+      "prod-16",
+      "prod-18",
+      "prod-17"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-15-2.webp"
+    ]
   },
   {
-    id: 'prod-18',
-    sku: 'CV-CLI-018',
-    name: 'Purificador de aire HEPA',
-    brand: 'Casavera Clima',
-    model: 'CV-PA320',
-    categoryId: 'climatizacion',
-    shortDescription: 'Filtración verdadera HEPA H13 y carbón activo para polen, polvo y olores.',
-    longDescription: 'Diseño cilíndrico en blanco mate con sensor láser PM2.5 que ajusta automáticamente la velocidad y modo noche ultra silencioso (22 dB).',
-    price: 179.0,
-    previousPrice: 209.0,
-    stock: 16,
-    weightKg: 4.5,
-    dimensions: '24 × 24 × 46 cm',
-    availability: 'en_stock',
-    published: true,
-    featured: true,
-    isOffer: true,
-    imageUrl: IMG_CLIMA,
-    specs: [
-      { label: 'CADR', value: '320 m³/h' },
-      { label: 'Filtro', value: '3 etapas (Prefiltro, HEPA H13, Carbón)' },
-      { label: 'Modo noche', value: '22 dB' },
-      { label: 'Superficie', value: 'Hasta 40 m²' },
+    "id": "prod-16",
+    "sku": "CV-CLI-016",
+    "name": "Radiador de aceite",
+    "brand": "Casavera Clima",
+    "model": "CV-RO9E",
+    "categoryId": "climatizacion",
+    "shortDescription": "9 elementos de inercia térmica con 3 niveles de potencia y ruedas ocultas.",
+    "longDescription": "Calefacción uniforme y totalmente silenciosa sin resecar el ambiente, perfecta para estancias prolongadas durante el invierno.",
+    "price": 109,
+    "stock": 15,
+    "weightKg": 9.8,
+    "dimensions": "42 × 24 × 64 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-16-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "800 / 1.200 / 2.000 W"
+      },
+      {
+        "label": "Elementos",
+        "value": "9 aletas de acero"
+      },
+      {
+        "label": "Superficie",
+        "value": "Hasta 25 m²"
+      },
+      {
+        "label": "Temporizador",
+        "value": "24 horas programable"
+      }
     ],
-    relatedIds: ['prod-19', 'prod-17', 'prod-20'],
+    "relatedIds": [
+      "prod-15",
+      "prod-17",
+      "prod-19"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-16-2.webp"
+    ]
   },
   {
-    id: 'prod-19',
-    sku: 'CV-CLI-019',
-    name: 'Humidificador ultrasónico',
-    brand: 'Casavera Clima',
-    model: 'CV-HU4L',
-    categoryId: 'climatizacion',
-    shortDescription: 'Depósito superior de 4 L de fácil llenado con niebla fría regulable e higróstato.',
-    longDescription: 'Mantiene niveles óptimos de humedad en dormitorios infantiles o estancias con calefacción, con apagado automático sin agua.',
-    price: 59.0,
-    stock: 20,
-    weightKg: 1.6,
-    dimensions: '19 × 19 × 31 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_CLIMA,
-    specs: [
-      { label: 'Depósito', value: '4 litros' },
-      { label: 'Autonomía', value: 'Hasta 36 h' },
-      { label: 'Nivel sonoro', value: '26 dB' },
-      { label: 'Cobertura', value: '30 m²' },
+    "id": "prod-17",
+    "sku": "CV-CLI-017",
+    "name": "Deshumidificador",
+    "brand": "Casavera Clima",
+    "model": "CV-DH20L",
+    "categoryId": "climatizacion",
+    "shortDescription": "Extracción de hasta 20 L/día con modo secado de ropa y drenaje continuo.",
+    "longDescription": "Ayuda a prevenir condensación, moho y olores de humedad en zonas costeras o interiores húmedos. Funcionamiento discreto de solo 39 dB.",
+    "price": 219,
+    "stock": 7,
+    "weightKg": 12.6,
+    "dimensions": "34 × 23 × 51 cm",
+    "availability": "en_stock",
+    "published": true,
+    "isNew": true,
+    "imageUrl": "/src/assets/images/products/prod-17-1.webp",
+    "specs": [
+      {
+        "label": "Capacidad extracción",
+        "value": "20 L / 24 h"
+      },
+      {
+        "label": "Depósito",
+        "value": "4,2 L con parada auto"
+      },
+      {
+        "label": "Ruido",
+        "value": "39 dB"
+      },
+      {
+        "label": "Área recomendada",
+        "value": "Hasta 45 m²"
+      }
     ],
-    relatedIds: ['prod-18', 'prod-16', 'prod-15'],
+    "relatedIds": [
+      "prod-18",
+      "prod-30",
+      "prod-19"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-17-2.webp"
+    ]
   },
   {
-    id: 'prod-20',
-    sku: 'CV-CLI-020',
-    name: 'Ventilador de pie',
-    brand: 'Casavera Clima',
-    model: 'CV-VPDC',
-    categoryId: 'climatizacion',
-    shortDescription: 'Motor DC silencioso de bajo consumo con 12 velocidades y oscilación 3D.',
-    longDescription: 'Altura regulable y estética arquitectónica para refrescar salones durante los meses cálidos gastando una fracción de energía.',
-    price: 99.0,
-    stock: 14,
-    weightKg: 5.2,
-    dimensions: '35 × 35 × 125 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_CLIMA,
-    specs: [
-      { label: 'Motor', value: 'DC brushless 28 W' },
-      { label: 'Velocidades', value: '12 + modo brisa' },
-      { label: 'Ruido mínimo', value: '24 dB' },
-      { label: 'Temporizador', value: '12 horas' },
+    "id": "prod-18",
+    "sku": "CV-CLI-018",
+    "name": "Purificador de aire HEPA",
+    "brand": "Casavera Clima",
+    "model": "CV-PA320",
+    "categoryId": "climatizacion",
+    "shortDescription": "Filtración verdadera HEPA H13 y carbón activo para polen, polvo y olores.",
+    "longDescription": "Diseño cilíndrico en blanco mate con sensor láser PM2.5 que ajusta automáticamente la velocidad y modo noche ultra silencioso (22 dB).",
+    "price": 179,
+    "previousPrice": 209,
+    "stock": 16,
+    "weightKg": 4.5,
+    "dimensions": "24 × 24 × 46 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-18-1.webp",
+    "specs": [
+      {
+        "label": "CADR",
+        "value": "320 m³/h"
+      },
+      {
+        "label": "Filtro",
+        "value": "3 etapas (Prefiltro, HEPA H13, Carbón)"
+      },
+      {
+        "label": "Modo noche",
+        "value": "22 dB"
+      },
+      {
+        "label": "Superficie",
+        "value": "Hasta 40 m²"
+      }
     ],
-    relatedIds: ['prod-18', 'prod-17', 'prod-15'],
-  },
-
-  // ── 21–24: Cuidado personal y ropa ──
-  {
-    id: 'prod-21',
-    sku: 'CV-CUI-021',
-    name: 'Secador de pelo iónico',
-    brand: 'Casavera Care',
-    model: 'CV-SP1800',
-    categoryId: 'cuidado-personal',
-    shortDescription: 'Motor de alta velocidad sin escobillas, control térmico inteligente y boquilla magnética.',
-    longDescription: 'Reduce el encrespamiento mediante emisión continua de iones negativos mientras protege el brillo natural del cabello. Acabado antracita con anillo dorado satinado.',
-    price: 129.0,
-    previousPrice: 159.0,
-    stock: 16,
-    weightKg: 0.58,
-    dimensions: '26 × 9 × 7 cm',
-    availability: 'en_stock',
-    published: true,
-    featured: true,
-    isOffer: true,
-    imageUrl: IMG_CUIDADO,
-    specs: [
-      { label: 'Potencia', value: '1.800 W (110.000 rpm)' },
-      { label: 'Accesorios', value: 'Concentrador + difusor magnético' },
-      { label: 'Temperaturas', value: '4 niveles + golpe frío' },
-      { label: 'Cable', value: '2,5 m profesional' },
+    "relatedIds": [
+      "prod-19",
+      "prod-17",
+      "prod-20"
     ],
-    relatedIds: ['prod-22', 'prod-23', 'prod-24'],
+    "gallery": [
+      "/src/assets/images/products/prod-18-2.webp"
+    ]
   },
   {
-    id: 'prod-22',
-    sku: 'CV-CUI-022',
-    name: 'Plancha de pelo cerámica',
-    brand: 'Casavera Care',
-    model: 'CV-PP230',
-    categoryId: 'cuidado-personal',
-    shortDescription: 'Placas flotantes de cerámica con turmalina y calentamiento uniforme en 20 segundos.',
-    longDescription: 'Deslizamiento suave sin tirones con rango térmico de 140 °C a 230 °C apto para todo tipo de cabello y apagado automático de seguridad.',
-    price: 74.0,
-    stock: 19,
-    weightKg: 0.44,
-    dimensions: '29 × 3,2 × 3,5 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_CUIDADO,
-    specs: [
-      { label: 'Temperatura', value: '140 – 230 °C digital' },
-      { label: 'Placas', value: 'Cerámica y turmalina' },
-      { label: 'Seguridad', value: 'Apagado a los 60 min' },
-      { label: 'Voltaje', value: 'Universal 100–240 V' },
+    "id": "prod-19",
+    "sku": "CV-CLI-019",
+    "name": "Humidificador ultrasónico",
+    "brand": "Casavera Clima",
+    "model": "CV-HU4L",
+    "categoryId": "climatizacion",
+    "shortDescription": "Depósito superior de 4 L de fácil llenado con niebla fría regulable e higróstato.",
+    "longDescription": "Mantiene niveles óptimos de humedad en dormitorios infantiles o estancias con calefacción, con apagado automático sin agua.",
+    "price": 59,
+    "stock": 20,
+    "weightKg": 1.6,
+    "dimensions": "19 × 19 × 31 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-19-1.webp",
+    "specs": [
+      {
+        "label": "Depósito",
+        "value": "4 litros"
+      },
+      {
+        "label": "Autonomía",
+        "value": "Hasta 36 h"
+      },
+      {
+        "label": "Nivel sonoro",
+        "value": "26 dB"
+      },
+      {
+        "label": "Cobertura",
+        "value": "30 m²"
+      }
     ],
-    relatedIds: ['prod-21', 'prod-23', 'prod-24'],
+    "relatedIds": [
+      "prod-18",
+      "prod-16",
+      "prod-15"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-19-2.webp"
+    ]
   },
   {
-    id: 'prod-23',
-    sku: 'CV-CUI-023',
-    name: 'Cortapelos y barba',
-    brand: 'Casavera Care',
-    model: 'CV-CB12',
-    categoryId: 'cuidado-personal',
-    shortDescription: 'Cuchillas de acero autoafilables, resistente al agua IPX6 y 120 min de autonomía.',
-    longDescription: 'Kit completo de precisión con dial de longitud en pasos de 0,5 mm y base de carga minimalista para baño.',
-    price: 62.0,
-    stock: 23,
-    weightKg: 0.38,
-    dimensions: '16 × 4,5 × 4,2 cm',
-    availability: 'en_stock',
-    published: true,
-    isNew: true,
-    imageUrl: IMG_CUIDADO,
-    specs: [
-      { label: 'Autonomía', value: '120 min litio' },
-      { label: 'Resistencia', value: 'IPX6 lavable' },
-      { label: 'Cuchillas', value: 'Acero inoxidable autoafilable' },
-      { label: 'Peines guía', value: '4 peines (1 – 18 mm)' },
+    "id": "prod-20",
+    "sku": "CV-CLI-020",
+    "name": "Ventilador de pie",
+    "brand": "Casavera Clima",
+    "model": "CV-VPDC",
+    "categoryId": "climatizacion",
+    "shortDescription": "Motor DC silencioso de bajo consumo con 12 velocidades y oscilación 3D.",
+    "longDescription": "Altura regulable y estética arquitectónica para refrescar salones durante los meses cálidos gastando una fracción de energía.",
+    "price": 99,
+    "stock": 14,
+    "weightKg": 5.2,
+    "dimensions": "35 × 35 × 125 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-20-1.webp",
+    "specs": [
+      {
+        "label": "Motor",
+        "value": "DC brushless 28 W"
+      },
+      {
+        "label": "Velocidades",
+        "value": "12 + modo brisa"
+      },
+      {
+        "label": "Ruido mínimo",
+        "value": "24 dB"
+      },
+      {
+        "label": "Temporizador",
+        "value": "12 horas"
+      }
     ],
-    relatedIds: ['prod-21', 'prod-22', 'prod-24'],
+    "relatedIds": [
+      "prod-18",
+      "prod-17",
+      "prod-15"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-20-2.webp"
+    ]
   },
   {
-    id: 'prod-24',
-    sku: 'CV-CUI-024',
-    name: 'Plancha de vapor vertical',
-    brand: 'Casavera Care',
-    model: 'CV-PV1600',
-    categoryId: 'cuidado-personal',
-    shortDescription: 'Lista en 25 segundos para camisas, americanas y cortinas sin tabla de planchar.',
-    longDescription: 'Flujo de vapor constante de 28 g/min que elimina arrugas y refresca tejidos delicados de forma rápida y segura.',
-    price: 68.0,
-    stock: 15,
-    weightKg: 1.05,
-    dimensions: '16 × 12 × 28 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_CUIDADO,
-    specs: [
-      { label: 'Potencia', value: '1.600 W' },
-      { label: 'Vapor continuo', value: '28 g/min' },
-      { label: 'Depósito', value: '280 ml extraíble' },
-      { label: 'Calentamiento', value: '25 segundos' },
+    "id": "prod-21",
+    "sku": "CV-CUI-021",
+    "name": "Secador de pelo iónico",
+    "brand": "Casavera Care",
+    "model": "CV-SP1800",
+    "categoryId": "cuidado-personal",
+    "shortDescription": "Motor de alta velocidad sin escobillas, control térmico inteligente y boquilla magnética.",
+    "longDescription": "Reduce el encrespamiento mediante emisión continua de iones negativos mientras protege el brillo natural del cabello. Acabado antracita con anillo dorado satinado.",
+    "price": 129,
+    "previousPrice": 159,
+    "stock": 16,
+    "weightKg": 0.58,
+    "dimensions": "26 × 9 × 7 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-21-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "1.800 W (110.000 rpm)"
+      },
+      {
+        "label": "Accesorios",
+        "value": "Concentrador + difusor magnético"
+      },
+      {
+        "label": "Temperaturas",
+        "value": "4 niveles + golpe frío"
+      },
+      {
+        "label": "Cable",
+        "value": "2,5 m profesional"
+      }
     ],
-    relatedIds: ['prod-30', 'prod-21', 'prod-22'],
-  },
-
-  // ── 25–28: Organización y almacenamiento ──
-  {
-    id: 'prod-25',
-    sku: 'CV-ALM-025',
-    name: 'Cajas organizadoras de zapatos',
-    brand: 'Casavera Living',
-    model: 'CV-CZ6',
-    categoryId: 'almacenamiento',
-    shortDescription: 'Set de 6 cajas apilables en lino reforzado con puerta frontal transparente.',
-    longDescription: 'Protegen el calzado del polvo y permiten identificar cada par al instante. Estructura rígida plegable para optimizar armarios y recibidores.',
-    price: 49.0,
-    stock: 28,
-    weightKg: 2.9,
-    dimensions: '34 × 24 × 18 cm (unidad)',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_ALMACEN,
-    specs: [
-      { label: 'Contenido', value: 'Pack de 6 unidades' },
-      { label: 'Material', value: 'Lino sintético y estructura PP' },
-      { label: 'Capacidad', value: 'Hasta talla 46 EU' },
-      { label: 'Ventilación', value: 'Orificios traseros transpirables' },
+    "relatedIds": [
+      "prod-22",
+      "prod-23",
+      "prod-24"
     ],
-    relatedIds: ['prod-26', 'prod-27', 'prod-28'],
+    "gallery": [
+      "/src/assets/images/products/prod-21-2.webp"
+    ]
   },
   {
-    id: 'prod-26',
-    sku: 'CV-ALM-026',
-    name: 'Zapatero moderno',
-    brand: 'Casavera Living',
-    model: 'CV-ZM24',
-    categoryId: 'almacenamiento',
-    shortDescription: 'Mueble estrecho de solo 24 cm de fondo en roble claro y acero negro mate.',
-    longDescription: 'Dos trampillas abatibles con doble altura interior para alojar hasta 16 pares con estética arquitectónica pensada para recibidores españoles.',
-    price: 159.0,
-    stock: 9,
-    weightKg: 19.5,
-    dimensions: '80 × 24 × 98 cm',
-    availability: 'en_stock',
-    published: true,
-    featured: true,
-    imageUrl: IMG_ALMACEN,
-    specs: [
-      { label: 'Capacidad', value: 'Hasta 16 pares' },
-      { label: 'Material', value: 'Tablero roble y acero pintado' },
-      { label: 'Fondo', value: '24 cm extrafino' },
-      { label: 'Montaje', value: 'Incluye anclaje a pared' },
+    "id": "prod-22",
+    "sku": "CV-CUI-022",
+    "name": "Plancha de pelo cerámica",
+    "brand": "Casavera Care",
+    "model": "CV-PP230",
+    "categoryId": "cuidado-personal",
+    "shortDescription": "Placas flotantes de cerámica con turmalina y calentamiento uniforme en 20 segundos.",
+    "longDescription": "Deslizamiento suave sin tirones con rango térmico de 140 °C a 230 °C apto para todo tipo de cabello y apagado automático de seguridad.",
+    "price": 74,
+    "stock": 19,
+    "weightKg": 0.44,
+    "dimensions": "29 × 3,2 × 3,5 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-22-1.webp",
+    "specs": [
+      {
+        "label": "Temperatura",
+        "value": "140 – 230 °C digital"
+      },
+      {
+        "label": "Placas",
+        "value": "Cerámica y turmalina"
+      },
+      {
+        "label": "Seguridad",
+        "value": "Apagado a los 60 min"
+      },
+      {
+        "label": "Voltaje",
+        "value": "Universal 100–240 V"
+      }
     ],
-    relatedIds: ['prod-25', 'prod-27', 'prod-28'],
+    "relatedIds": [
+      "prod-21",
+      "prod-23",
+      "prod-24"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-22-2.webp"
+    ]
   },
   {
-    id: 'prod-27',
-    sku: 'CV-ALM-027',
-    name: 'Cajas de almacenamiento plegables',
-    brand: 'Casavera Living',
-    model: 'CV-CP4',
-    categoryId: 'almacenamiento',
-    shortDescription: 'Pack de 4 cestas textiles de gran capacidad con tapa y asas reforzadas.',
-    longDescription: 'Solución versátil para ropa de temporada, mantas o juguetes. Se pliegan completamente cuando no se utilizan.',
-    price: 42.0,
-    stock: 32,
-    weightKg: 2.3,
-    dimensions: '42 × 32 × 25 cm (unidad)',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_ALMACEN,
-    specs: [
-      { label: 'Contenido', value: 'Pack de 4 unidades' },
-      { label: 'Capacidad', value: '33 L por caja' },
-      { label: 'Acabado', value: 'Tejido neutro lavable' },
-      { label: 'Asas', value: 'Reforzadas con costura doble' },
+    "id": "prod-23",
+    "sku": "CV-CUI-023",
+    "name": "Cortapelos y barba",
+    "brand": "Casavera Care",
+    "model": "CV-CB12",
+    "categoryId": "cuidado-personal",
+    "shortDescription": "Cuchillas de acero autoafilables, resistente al agua IPX6 y 120 min de autonomía.",
+    "longDescription": "Kit completo de precisión con dial de longitud en pasos de 0,5 mm y base de carga minimalista para baño.",
+    "price": 62,
+    "stock": 23,
+    "weightKg": 0.38,
+    "dimensions": "16 × 4,5 × 4,2 cm",
+    "availability": "en_stock",
+    "published": true,
+    "isNew": true,
+    "imageUrl": "/src/assets/images/products/prod-23-1.webp",
+    "specs": [
+      {
+        "label": "Autonomía",
+        "value": "120 min litio"
+      },
+      {
+        "label": "Resistencia",
+        "value": "IPX6 lavable"
+      },
+      {
+        "label": "Cuchillas",
+        "value": "Acero inoxidable autoafilable"
+      },
+      {
+        "label": "Peines guía",
+        "value": "4 peines (1 – 18 mm)"
+      }
     ],
-    relatedIds: ['prod-28', 'prod-25', 'prod-26'],
+    "relatedIds": [
+      "prod-21",
+      "prod-22",
+      "prod-24"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-23-2.webp"
+    ]
   },
   {
-    id: 'prod-28',
-    sku: 'CV-ALM-028',
-    name: 'Organizadores bajo la cama',
-    brand: 'Casavera Living',
-    model: 'CV-OB2',
-    categoryId: 'almacenamiento',
-    shortDescription: 'Par de bolsas rígidas extraplanas con doble cremallera y ventana identificadora.',
-    longDescription: 'Aprovecha el espacio bajo camas de 16 cm o más manteniendo edredones, sábanas y abrigos libres de polvo.',
-    price: 34.0,
-    stock: 26,
-    weightKg: 1.5,
-    dimensions: '80 × 45 × 15 cm (unidad)',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_ALMACEN,
-    specs: [
-      { label: 'Contenido', value: 'Pack de 2 unidades' },
-      { label: 'Altura', value: '15 cm perfil bajo' },
-      { label: 'Cremallera', value: 'Acero bidireccional' },
-      { label: 'Asas', value: '3 asas de extracción' },
+    "id": "prod-24",
+    "sku": "CV-CUI-024",
+    "name": "Plancha de vapor vertical",
+    "brand": "Casavera Care",
+    "model": "CV-PV1600",
+    "categoryId": "cuidado-personal",
+    "shortDescription": "Lista en 25 segundos para camisas, americanas y cortinas sin tabla de planchar.",
+    "longDescription": "Flujo de vapor constante de 28 g/min que elimina arrugas y refresca tejidos delicados de forma rápida y segura.",
+    "price": 68,
+    "stock": 15,
+    "weightKg": 1.05,
+    "dimensions": "16 × 12 × 28 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-24-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "1.600 W"
+      },
+      {
+        "label": "Vapor continuo",
+        "value": "28 g/min"
+      },
+      {
+        "label": "Depósito",
+        "value": "280 ml extraíble"
+      },
+      {
+        "label": "Calentamiento",
+        "value": "25 segundos"
+      }
     ],
-    relatedIds: ['prod-27', 'prod-25', 'prod-26'],
-  },
-
-  // ── 29–30: Otros productos para el hogar ──
-  {
-    id: 'prod-29',
-    sku: 'CV-HOG-029',
-    name: 'Máquina de coser doméstica',
-    brand: 'Casavera Home',
-    model: 'CV-MC24',
-    categoryId: 'otros-hogar',
-    shortDescription: '24 puntadas integradas, brazo libre, luz LED fría y ojal automático en 4 pasos.',
-    longDescription: 'Ideal tanto para arreglos cotidianos como para proyectos creativos en tejidos ligeros y vaqueros. Incluye prensatelas y kit de accesorios.',
-    price: 149.0,
-    stock: 6,
-    weightKg: 6.1,
-    dimensions: '39 × 17 × 29 cm',
-    availability: 'en_stock',
-    published: true,
-    imageUrl: IMG_ALMACEN,
-    specs: [
-      { label: 'Puntadas', value: '24 programas' },
-      { label: 'Motor', value: '70 W con pedal electrónico' },
-      { label: 'Iluminación', value: 'LED integrada' },
-      { label: 'Estructura', value: 'Chasis metálico interior' },
+    "relatedIds": [
+      "prod-30",
+      "prod-21",
+      "prod-22"
     ],
-    relatedIds: ['prod-30', 'prod-24', 'prod-27'],
+    "gallery": [
+      "/src/assets/images/products/prod-24-2.webp"
+    ]
   },
   {
-    id: 'prod-30',
-    sku: 'CV-HOG-030',
-    name: 'Tendedero eléctrico plegable',
-    brand: 'Casavera Home',
-    model: 'CV-TE230',
-    categoryId: 'otros-hogar',
-    shortDescription: 'Aluminio anodizado de 230 W con alas plegables para secado rápido en interiores.',
-    longDescription: 'Perfecto para días de lluvia o invierno en España. Alcanza una temperatura suave y segura para prendas delicadas ocupando mínimo espacio al guardarlo.',
-    price: 84.0,
-    previousPrice: 99.0,
-    stock: 11,
-    weightKg: 3.3,
-    dimensions: '147 × 54 × 94 cm (abierto)',
-    availability: 'en_stock',
-    published: true,
-    isOffer: true,
-    imageUrl: IMG_ALMACEN,
-    specs: [
-      { label: 'Potencia', value: '230 W bajo consumo' },
-      { label: 'Varillas', value: '18 barras calefactables' },
-      { label: 'Temperatura', value: '45 – 55 °C' },
-      { label: 'Carga máxima', value: '15 kg' },
+    "id": "prod-25",
+    "sku": "CV-ALM-025",
+    "name": "Cajas organizadoras de zapatos",
+    "brand": "Casavera Living",
+    "model": "CV-CZ6",
+    "categoryId": "almacenamiento",
+    "shortDescription": "Set de 6 cajas apilables en lino reforzado con puerta frontal transparente.",
+    "longDescription": "Protegen el calzado del polvo y permiten identificar cada par al instante. Estructura rígida plegable para optimizar armarios y recibidores.",
+    "price": 49,
+    "stock": 28,
+    "weightKg": 2.9,
+    "dimensions": "34 × 24 × 18 cm (unidad)",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-25-1.webp",
+    "specs": [
+      {
+        "label": "Contenido",
+        "value": "Pack de 6 unidades"
+      },
+      {
+        "label": "Material",
+        "value": "Lino sintético y estructura PP"
+      },
+      {
+        "label": "Capacidad",
+        "value": "Hasta talla 46 EU"
+      },
+      {
+        "label": "Ventilación",
+        "value": "Orificios traseros transpirables"
+      }
     ],
-    relatedIds: ['prod-17', 'prod-24', 'prod-29'],
+    "relatedIds": [
+      "prod-26",
+      "prod-27",
+      "prod-28"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-25-2.webp"
+    ]
   },
+  {
+    "id": "prod-26",
+    "sku": "CV-ALM-026",
+    "name": "Zapatero moderno",
+    "brand": "Casavera Living",
+    "model": "CV-ZM24",
+    "categoryId": "almacenamiento",
+    "shortDescription": "Mueble estrecho de solo 24 cm de fondo en roble claro y acero negro mate.",
+    "longDescription": "Dos trampillas abatibles con doble altura interior para alojar hasta 16 pares con estética arquitectónica pensada para recibidores españoles.",
+    "price": 159,
+    "stock": 9,
+    "weightKg": 19.5,
+    "dimensions": "80 × 24 × 98 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "imageUrl": "/src/assets/images/products/prod-26-1.webp",
+    "specs": [
+      {
+        "label": "Capacidad",
+        "value": "Hasta 16 pares"
+      },
+      {
+        "label": "Material",
+        "value": "Tablero roble y acero pintado"
+      },
+      {
+        "label": "Fondo",
+        "value": "24 cm extrafino"
+      },
+      {
+        "label": "Montaje",
+        "value": "Incluye anclaje a pared"
+      }
+    ],
+    "relatedIds": [
+      "prod-25",
+      "prod-27",
+      "prod-28"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-26-2.webp"
+    ]
+  },
+  {
+    "id": "prod-27",
+    "sku": "CV-ALM-027",
+    "name": "Cajas de almacenamiento plegables",
+    "brand": "Casavera Living",
+    "model": "CV-CP4",
+    "categoryId": "almacenamiento",
+    "shortDescription": "Pack de 4 cestas textiles de gran capacidad con tapa y asas reforzadas.",
+    "longDescription": "Solución versátil para ropa de temporada, mantas o juguetes. Se pliegan completamente cuando no se utilizan.",
+    "price": 42,
+    "stock": 32,
+    "weightKg": 2.3,
+    "dimensions": "42 × 32 × 25 cm (unidad)",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-27-1.webp",
+    "specs": [
+      {
+        "label": "Contenido",
+        "value": "Pack de 4 unidades"
+      },
+      {
+        "label": "Capacidad",
+        "value": "33 L por caja"
+      },
+      {
+        "label": "Acabado",
+        "value": "Tejido neutro lavable"
+      },
+      {
+        "label": "Asas",
+        "value": "Reforzadas con costura doble"
+      }
+    ],
+    "relatedIds": [
+      "prod-28",
+      "prod-25",
+      "prod-26"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-27-2.webp"
+    ]
+  },
+  {
+    "id": "prod-28",
+    "sku": "CV-ALM-028",
+    "name": "Organizadores bajo la cama",
+    "brand": "Casavera Living",
+    "model": "CV-OB2",
+    "categoryId": "almacenamiento",
+    "shortDescription": "Par de bolsas rígidas extraplanas con doble cremallera y ventana identificadora.",
+    "longDescription": "Aprovecha el espacio bajo camas de 16 cm o más manteniendo edredones, sábanas y abrigos libres de polvo.",
+    "price": 34,
+    "stock": 26,
+    "weightKg": 1.5,
+    "dimensions": "80 × 45 × 15 cm (unidad)",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-28-1.webp",
+    "specs": [
+      {
+        "label": "Contenido",
+        "value": "Pack de 2 unidades"
+      },
+      {
+        "label": "Altura",
+        "value": "15 cm perfil bajo"
+      },
+      {
+        "label": "Cremallera",
+        "value": "Acero bidireccional"
+      },
+      {
+        "label": "Asas",
+        "value": "3 asas de extracción"
+      }
+    ],
+    "relatedIds": [
+      "prod-27",
+      "prod-25",
+      "prod-26"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-28-2.webp"
+    ]
+  },
+  {
+    "id": "prod-29",
+    "sku": "CV-HOG-029",
+    "name": "Máquina de coser doméstica",
+    "brand": "Casavera Home",
+    "model": "CV-MC24",
+    "categoryId": "otros-hogar",
+    "shortDescription": "24 puntadas integradas, brazo libre, luz LED fría y ojal automático en 4 pasos.",
+    "longDescription": "Ideal tanto para arreglos cotidianos como para proyectos creativos en tejidos ligeros y vaqueros. Incluye prensatelas y kit de accesorios.",
+    "price": 149,
+    "stock": 6,
+    "weightKg": 6.1,
+    "dimensions": "39 × 17 × 29 cm",
+    "availability": "en_stock",
+    "published": true,
+    "imageUrl": "/src/assets/images/products/prod-29-1.webp",
+    "specs": [
+      {
+        "label": "Puntadas",
+        "value": "24 programas"
+      },
+      {
+        "label": "Motor",
+        "value": "70 W con pedal electrónico"
+      },
+      {
+        "label": "Iluminación",
+        "value": "LED integrada"
+      },
+      {
+        "label": "Estructura",
+        "value": "Chasis metálico interior"
+      }
+    ],
+    "relatedIds": [
+      "prod-30",
+      "prod-24",
+      "prod-27"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-29-2.webp"
+    ]
+  },
+  {
+    "id": "prod-30",
+    "sku": "CV-HOG-030",
+    "name": "Tendedero eléctrico plegable",
+    "brand": "Casavera Home",
+    "model": "CV-TE230",
+    "categoryId": "otros-hogar",
+    "shortDescription": "Aluminio anodizado de 230 W con alas plegables para secado rápido en interiores.",
+    "longDescription": "Perfecto para días de lluvia o invierno en España. Alcanza una temperatura suave y segura para prendas delicadas ocupando mínimo espacio al guardarlo.",
+    "price": 84,
+    "previousPrice": 99,
+    "stock": 11,
+    "weightKg": 3.3,
+    "dimensions": "147 × 54 × 94 cm (abierto)",
+    "availability": "en_stock",
+    "published": true,
+    "isOffer": true,
+    "imageUrl": "/src/assets/images/products/prod-30-1.webp",
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "230 W bajo consumo"
+      },
+      {
+        "label": "Varillas",
+        "value": "18 barras calefactables"
+      },
+      {
+        "label": "Temperatura",
+        "value": "45 – 55 °C"
+      },
+      {
+        "label": "Carga máxima",
+        "value": "15 kg"
+      }
+    ],
+    "relatedIds": [
+      "prod-17",
+      "prod-24",
+      "prod-29"
+    ],
+    "gallery": [
+      "/src/assets/images/products/prod-30-2.webp"
+    ]
+  },
+  {
+    "id": "prod-31",
+    "sku": "CV-HOG-031",
+    "name": "Báscula de cocina digital de precisión",
+    "brand": "Casavera",
+    "model": "CV-KS05",
+    "categoryId": "otros-hogar",
+    "shortDescription": "Báscula digital de 5 kg con precisión de 1 g, pantalla LCD retroiluminada y función de tara.",
+    "longDescription": "Plataforma de vidrio templado de 23 × 17 cm fácil de limpiar, con conversión de unidades g/ml/lb:oz y apagado automático. Ideal para repostería precisa y control diario de porciones.",
+    "price": 24.9,
+    "previousPrice": 34.9,
+    "stock": 22,
+    "weightKg": 0.4,
+    "dimensions": "23 × 17 × 2 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": false,
+    "isNew": true,
+    "isOffer": true,
+    "specs": [
+      {
+        "label": "Capacidad máxima",
+        "value": "5 kg"
+      },
+      {
+        "label": "Precisión",
+        "value": "1 g"
+      },
+      {
+        "label": "Unidades",
+        "value": "g / ml / lb:oz"
+      },
+      {
+        "label": "Alimentación",
+        "value": "2 pilas AAA (incluidas)"
+      }
+    ],
+    "relatedIds": [
+      "prod-01",
+      "prod-09",
+      "prod-32"
+    ],
+    "imageUrl": "/src/assets/images/products/prod-31-1.webp",
+    "gallery": [
+      "/src/assets/images/products/prod-31-2.webp"
+    ]
+  },
+  {
+    "id": "prod-32",
+    "sku": "CV-HOG-032",
+    "name": "Procesador de alimentos multifunción",
+    "brand": "Casavera",
+    "model": "CV-FP12",
+    "categoryId": "cocina",
+    "shortDescription": "Robot de cocina 850 W con bol de 2,1 L, cuchilla picadora, disco rallador y batidor para masas ligeras.",
+    "longDescription": "Pica, ralla, rebana, amasa y bate con dos velocidades y función pulso. Bol graduado de 2,1 litros con tapa de seguridad y compartimento para guardar accesorios. Base antideslizante y piezas aptas para lavavajillas.",
+    "price": 89,
+    "previousPrice": 119,
+    "stock": 14,
+    "weightKg": 3.8,
+    "dimensions": "22 × 21 × 38 cm",
+    "availability": "en_stock",
+    "published": true,
+    "featured": true,
+    "isNew": true,
+    "isOffer": true,
+    "specs": [
+      {
+        "label": "Potencia",
+        "value": "850 W"
+      },
+      {
+        "label": "Capacidad del bol",
+        "value": "2,1 litros"
+      },
+      {
+        "label": "Velocidades",
+        "value": "2 + pulso"
+      },
+      {
+        "label": "Accesorios",
+        "value": "Cuchilla, disco rallador, batidor"
+      }
+    ],
+    "relatedIds": [
+      "prod-05",
+      "prod-09",
+      "prod-01"
+    ],
+    "imageUrl": "/src/assets/images/products/prod-32-1.webp",
+    "gallery": [
+      "/src/assets/images/products/prod-32-2.webp"
+    ]
+  }
 ];

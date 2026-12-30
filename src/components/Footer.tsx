@@ -11,16 +11,21 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
     <footer className="bg-[#141413] text-white/85">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
         <div>
-          <p className="font-serif-display text-2xl tracking-[0.14em] text-white">CASAVERA</p>
+          <p className="font-serif-display text-[28px] tracking-[0.14em] text-white">CASAVERA<span className="text-[#A6894E]" aria-hidden="true">.</span></p>
           <p className="mt-3 text-xs text-white/65 leading-relaxed">
             Electrodomésticos, climatización, cuidado personal y organización para hogares en España. Periodo comercial {settings.campaignPeriod || 'Enero – Abril 2027'}.
           </p>
           <p className="mt-4 text-xs font-mono text-[#D2BA84]">{settings.supportPhone}</p>
           <p className="mt-1 text-xs text-white/65">{settings.supportEmail}</p>
+          {settings.companyAddress && (
+            <p className="mt-3 text-[11px] text-white/55 leading-relaxed">
+              Almacén central: {settings.companyAddress}
+            </p>
+          )}
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-white mb-4">Tienda</h3>
+          <h3 className="text-xs font-semibold text-white mb-4"><span className="mr-2 text-[#A6894E]">01</span>Tienda</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
             <li><button type="button" onClick={() => onNavigate('catalog')} className="hover:text-white cursor-pointer">Catálogo completo</button></li>
             <li><button type="button" onClick={() => onNavigate('offers')} className="hover:text-white cursor-pointer">Ofertas especiales</button></li>
@@ -31,7 +36,7 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-white mb-4">Información legal</h3>
+          <h3 className="text-xs font-semibold text-white mb-4"><span className="mr-2 text-[#A6894E]">02</span>Información legal</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
             <li><button type="button" onClick={() => onOpenLegal('aviso-legal')} className="hover:text-white cursor-pointer">Aviso legal</button></li>
             <li><button type="button" onClick={() => onOpenLegal('privacidad')} className="hover:text-white cursor-pointer">Política de privacidad (RGPD)</button></li>
@@ -41,7 +46,7 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-white mb-4">Atención y garantías</h3>
+          <h3 className="text-xs font-semibold text-white mb-4"><span className="mr-2 text-[#A6894E]">03</span>Atención y garantías</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
             <li><button type="button" onClick={() => onOpenLegal('envios')} className="hover:text-white cursor-pointer">Información de envíos</button></li>
             <li><button type="button" onClick={() => onOpenLegal('devoluciones')} className="hover:text-white cursor-pointer">Política de devoluciones</button></li>

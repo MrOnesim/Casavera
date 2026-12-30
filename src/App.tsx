@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
-import { onAuthStateChanged, type User } from 'firebase/auth';
-import { AdminPanel } from './components/AdminPanel';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+const AdminPanel = lazy(() =>
+  import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel }))
+);
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogView } from './components/CatalogView';
 import { CheckoutView } from './components/CheckoutView';
@@ -13,7 +15,7 @@ import { ProductDetailView } from './components/ProductDetailView';
 import { TrackingView } from './components/TrackingView';
 import { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } from './data/catalog';
 import { calculateCartTotals, DEFAULT_GENERAL_SETTINGS } from './lib/commerce';
-import { auth, testConnection } from './lib/firebase';
+import { supabase, testConnection } from './lib/supabase';
 import {
   fetchBankSettings,
   fetchCategories,
@@ -70,11 +72,13 @@ export default function App() {
 
   useEffect(() => {
     void testConnection();
-    const unsub = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
       setAuthReady(true);
     });
-    return unsub;
+    return () => subscription.unsubscribe();
   }, []);
 
   const loadStorefrontData = useCallback(async () => {
@@ -291,15 +295,23 @@ export default function App() {
 
           {view === 'contact' && <ContactView settings={generalSettings} />}
 
-          {view === 'legal' && <LegalView pageKey={legalPage} />}
+          {view === 'legal' && <LegalView pageKey={legalPage} settings={generalSettings} />}
 
           {view === 'admin' && (
-            <AdminPanel
-              user={user}
-              authReady={authReady}
-              generalSettings={generalSettings}
-              onStoreDataChanged={loadStorefrontData}
-            />
+            <Suspense
+              fallback={
+                <main className="mx-auto flex min-h-[50vh] max-w-[1280px] items-center justify-center px-5 py-20 text-sm text-[#5A5A56]">
+                  Cargando panel administrativo…
+                </main>
+              }
+            >
+              <AdminPanel
+                user={user}
+                authReady={authReady}
+                generalSettings={generalSettings}
+                onStoreDataChanged={loadStorefrontData}
+              />
+            </Suspense>
           )}
         </div>
 

@@ -1,6 +1,0 @@
-{
-  "name": "CASAVERA",
-  "description": "Tienda online española de electrodomésticos, climatización, cuidado personal y organización del hogar con pago por transferencia bancaria verificada.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

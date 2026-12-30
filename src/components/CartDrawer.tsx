@@ -55,9 +55,12 @@ export function CartDrawer({
     >
       <div className="bg-white w-full max-w-md h-full flex flex-col border-l border-[#E5E5E0]">
         <div className="px-6 py-5 border-b border-[#E5E5E0] flex items-center justify-between">
-          <h2 className="font-serif-display text-2xl text-[#141413]">
-            Tu carrito <span className="text-sm font-sans text-[#5A5A56] tabular-nums">({totals.itemCount})</span>
-          </h2>
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Cesta</p>
+            <h2 className="font-serif-display text-[28px] leading-tight text-[#141413]">
+              Tu carrito <span className="font-sans text-sm text-[#5A5A56] tabular-nums">({totals.itemCount})</span>
+            </h2>
+          </div>
           <button
             type="button"
             onClick={onClose}

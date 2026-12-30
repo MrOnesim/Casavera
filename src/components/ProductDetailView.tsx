@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { ArrowLeft, Minus, Plus, Star } from 'lucide-react';
 import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews, submitReview } from '../lib/storeService';
@@ -23,6 +23,7 @@ export function ProductDetailView({
   onAddToCart,
 }: ProductDetailViewProps) {
   const [qty, setQty] = useState(1);
+  const [mainImage, setMainImage] = useState(product.imageUrl);
   const [reviews, setReviews] = useState<ReviewRecord[]>([]);
   const [authorName, setAuthorName] = useState('');
   const [rating, setRating] = useState(5);
@@ -37,12 +38,45 @@ export function ProductDetailView({
 
   useEffect(() => {
     setQty(1);
+    setMainImage(product.imageUrl);
     setReviewSubmitted(false);
     setReviewError('');
     fetchApprovedReviews(product.id)
       .then(setReviews)
       .catch(() => setReviews([]));
-  }, [product.id]);
+  }, [product.id, product.imageUrl]);
+
+  // Structured data (SEO): Product JSON-LD injected for crawlers.
+  useEffect(() => {
+    const data = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      image: product.imageUrl,
+      description: product.shortDescription || product.longDescription || '',
+      sku: product.sku,
+      ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
+      offers: {
+        '@type': 'Offer',
+        priceCurrency: 'EUR',
+        price: product.price.toFixed(2),
+        availability:
+          product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      },
+    };
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(data);
+    document.head.appendChild(script);
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, [product]);
+
+  const galleryImages = useMemo(() => {
+    const extra = (product.gallery || []).filter((g) => g && g !== product.imageUrl);
+    return [product.imageUrl, ...extra].filter(Boolean);
+  }, [product.imageUrl, product.gallery]);
 
   const handleReview = async (e: FormEvent) => {
     e.preventDefault();
@@ -75,13 +109,43 @@ export function ProductDetailView({
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Gallery */}
-        <div className="lg:col-span-7 bg-[#F6F6F4] aspect-[4/3] overflow-hidden">
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            referrerPolicy="no-referrer"
-            className="w-full h-full object-cover"
-          />
+        <div className="lg:col-span-7 space-y-3">
+          <div className="bg-[#F6F6F4] aspect-[4/3] overflow-hidden">
+            <img
+              src={mainImage}
+              alt={product.name}
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          {galleryImages.length > 1 && (
+            <div
+              className="grid gap-3"
+              style={{ gridTemplateColumns: `repeat(${Math.min(galleryImages.length, 4)}, minmax(0, 1fr))` }}
+              role="group"
+              aria-label="Galería de imágenes del producto"
+            >
+              {galleryImages.map((img, idx) => (
+                <button
+                  key={img + idx}
+                  type="button"
+                  onClick={() => setMainImage(img)}
+                  aria-label={`Ver imagen ${idx + 1} de ${product.name}`}
+                  aria-current={mainImage === img}
+                  className={`aspect-[4/3] overflow-hidden bg-[#F6F6F4] border transition-colors cursor-pointer ${
+                    mainImage === img ? 'border-[#141413]' : 'border-transparent hover:border-[#E5E5E0]'
+                  }`}
+                >
+                  <img
+                    src={img}
+                    alt={`${product.name} — vista ${idx + 1}`}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Contiguous Purchase Module */}
@@ -92,7 +156,7 @@ export function ProductDetailView({
               <span aria-hidden="true">·</span>
               <span className="font-mono">{product.sku}</span>
             </div>
-            <h1 className="font-serif-display text-3xl md:text-4xl font-medium text-[#141413] leading-tight">
+            <h1 className="font-serif-display text-[clamp(2.1rem,4vw,3.1rem)] font-medium leading-[1.05] text-[#141413]">
               {product.name}
             </h1>
             {(product.brand || product.model) && (
@@ -187,7 +251,7 @@ export function ProductDetailView({
       {/* Reviews section */}
       <section className="mt-16 pt-12 border-t border-[#E5E5E0] grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-7 space-y-6">
-          <h2 className="font-serif-display text-2xl text-[#141413]">Opiniones verificadas</h2>
+          <h2 className="font-serif-display text-[clamp(1.7rem,3vw,2.3rem)] font-medium text-[#141413]">Opiniones <em className="italic text-[#876E3A]">verificadas</em></h2>
           {reviews.length === 0 ? (
             <p className="text-sm text-[#5A5A56]">Aún no hay reseñas publicadas para este producto.</p>
           ) : (
@@ -267,7 +331,10 @@ export function ProductDetailView({
       {/* Related products */}
       {related.length > 0 && (
         <section className="mt-16 pt-12 border-t border-[#E5E5E0]">
-          <h2 className="font-serif-display text-3xl text-[#141413] mb-8">Productos relacionados</h2>
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+            <span className="text-[#A6894E]">—</span> Seguir explorando
+          </p>
+          <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-8">Productos <em className="italic text-[#876E3A]">relacionados</em></h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
             {related.map((item) => (
               <ProductCard
