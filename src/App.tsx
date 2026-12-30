@@ -1,0 +1,349 @@
+import { useCallback, useEffect, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { AdminPanel } from './components/AdminPanel';
+import { CartDrawer } from './components/CartDrawer';
+import { CatalogView } from './components/CatalogView';
+import { CheckoutView } from './components/CheckoutView';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { HomeView } from './components/HomeView';
+import { ContactView, LegalView } from './components/LegalContactView';
+import { ProductDetailView } from './components/ProductDetailView';
+import { TrackingView } from './components/TrackingView';
+import { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } from './data/catalog';
+import { calculateCartTotals, DEFAULT_GENERAL_SETTINGS } from './lib/commerce';
+import { auth, testConnection } from './lib/firebase';
+import {
+  fetchBankSettings,
+  fetchCategories,
+  fetchGeneralSettings,
+  fetchProducts,
+  fetchPromotionByCode,
+} from './lib/storeService';
+import type {
+  AppView,
+  BankSettings,
+  CartItem,
+  Category,
+  GeneralSettings,
+  LegalPageKey,
+  Product,
+  Promotion,
+} from './types';
+
+const CART_STORAGE_KEY = 'casavera_cart_v1';
+
+function loadSavedCart(): CartItem[] {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as CartItem[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export default function App() {
+  const [view, setView] = useState<AppView>('home');
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [trackingCode, setTrackingCode] = useState('');
+  const [legalPage, setLegalPage] = useState<LegalPageKey>('aviso-legal');
+
+  const [categories, setCategories] = useState<Category[]>(INITIAL_CATEGORIES);
+  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [generalSettings, setGeneralSettings] = useState<GeneralSettings>(DEFAULT_GENERAL_SETTINGS);
+  const [bankSettings, setBankSettings] = useState<BankSettings | null>(null);
+  const [catalogSeededInDb, setCatalogSeededInDb] = useState(false);
+
+  const [cart, setCart] = useState<CartItem[]>(loadSavedCart);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [appliedPromo, setAppliedPromo] = useState<Promotion | null>(null);
+  const [promoError, setPromoError] = useState('');
+  const [toast, setToast] = useState('');
+
+  const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  useEffect(() => {
+    void testConnection();
+    const unsub = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      setAuthReady(true);
+    });
+    return unsub;
+  }, []);
+
+  const loadStorefrontData = useCallback(async () => {
+    try {
+      const [dbCats, dbProds, dbGeneral, dbBank] = await Promise.all([
+        fetchCategories(false).catch(() => []),
+        fetchProducts(false).catch(() => []),
+        fetchGeneralSettings().catch(() => DEFAULT_GENERAL_SETTINGS),
+        fetchBankSettings().catch(() => null),
+      ]);
+
+      if (dbCats.length > 0) setCategories(dbCats);
+      if (dbProds.length > 0) {
+        setProducts(dbProds);
+        setCatalogSeededInDb(true);
+      }
+      setGeneralSettings(dbGeneral);
+      setBankSettings(dbBank);
+    } catch {
+      // Keep local catalog view available if Firestore is temporarily unreachable
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadStorefrontData();
+  }, [loadStorefrontData]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [cart]);
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 2600);
+  };
+
+  const navigate = (next: AppView) => {
+    setView(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleAddToCart = (product: Product, quantity = 1) => {
+    if (product.stock <= 0) return;
+    setCart((prev) => {
+      const existing = prev.find((item) => item.productId === product.id);
+      if (existing) {
+        const nextQty = Math.min(product.stock, existing.quantity + quantity);
+        return prev.map((item) =>
+          item.productId === product.id ? { ...item, quantity: nextQty, maxStock: product.stock } : item
+        );
+      }
+      return [
+        ...prev,
+        {
+          productId: product.id,
+          sku: product.sku,
+          name: product.name,
+          price: product.price,
+          quantity: Math.min(product.stock, quantity),
+          imageUrl: product.imageUrl,
+          maxStock: product.stock,
+        },
+      ];
+    });
+    showToast(`Añadido: ${product.name}`);
+  };
+
+  const handleUpdateQty = (productId: string, quantity: number) => {
+    if (quantity <= 0) {
+      setCart((prev) => prev.filter((item) => item.productId !== productId));
+      return;
+    }
+    setCart((prev) =>
+      prev.map((item) => (item.productId === productId ? { ...item, quantity: Math.min(item.maxStock, quantity) } : item))
+    );
+  };
+
+  const handleRemoveItem = (productId: string) => {
+    setCart((prev) => prev.filter((item) => item.productId !== productId));
+  };
+
+  const handleApplyPromo = async (code: string) => {
+    setPromoError('');
+    const totals = calculateCartTotals(cart, generalSettings, null);
+    let promo = await fetchPromotionByCode(code);
+    if (!promo && !catalogSeededInDb) {
+      promo = INITIAL_PROMOTIONS.find((p) => p.code === code && p.active) || null;
+    }
+    if (!promo) {
+      setPromoError('Código no válido o caducado.');
+      return;
+    }
+    if (totals.subtotal < promo.minSubtotal) {
+      setPromoError(`Importe mínimo requerido: ${promo.minSubtotal} €.`);
+      return;
+    }
+    setAppliedPromo(promo);
+    showToast(`Código ${promo.code} aplicado`);
+  };
+
+  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+  return (
+    <ErrorBoundary>
+      <div className="min-h-screen flex flex-col bg-white text-[#141413]">
+        <Header
+          currentView={view}
+          cartCount={totalItems}
+          onNavigate={(v) => {
+            if (v === 'catalog') {
+              setSelectedCategoryId('all');
+              setSearchQuery('');
+            }
+            navigate(v);
+          }}
+          onOpenCart={() => setCartOpen(true)}
+        />
+
+        <div className="flex-1">
+          {view === 'home' && (
+            <HomeView
+              categories={categories}
+              products={products}
+              settings={generalSettings}
+              onSelectCategory={(catId) => {
+                setSelectedCategoryId(catId);
+                setSearchQuery('');
+                navigate('catalog');
+              }}
+              onSelectProduct={(prod) => {
+                setSelectedProduct(prod);
+                navigate('product');
+              }}
+              onAddToCart={(prod) => handleAddToCart(prod, 1)}
+              onNavigate={navigate}
+              onSearchSubmit={(q) => {
+                setSelectedCategoryId('all');
+                setSearchQuery(q);
+                navigate('catalog');
+              }}
+            />
+          )}
+
+          {view === 'catalog' && (
+            <CatalogView
+              key={`cat-${selectedCategoryId}-${searchQuery}`}
+              categories={categories}
+              products={products}
+              initialCategoryId={selectedCategoryId}
+              initialQuery={searchQuery}
+              onSelectProduct={(prod) => {
+                setSelectedProduct(prod);
+                navigate('product');
+              }}
+              onAddToCart={(prod) => handleAddToCart(prod, 1)}
+            />
+          )}
+
+          {view === 'offers' && (
+            <CatalogView
+              key="offers"
+              categories={categories}
+              products={products}
+              onlyOffers
+              onSelectProduct={(prod) => {
+                setSelectedProduct(prod);
+                navigate('product');
+              }}
+              onAddToCart={(prod) => handleAddToCart(prod, 1)}
+            />
+          )}
+
+          {view === 'product' && selectedProduct && (
+            <ProductDetailView
+              product={selectedProduct}
+              allProducts={products}
+              categories={categories}
+              onBack={() => navigate('catalog')}
+              onSelectProduct={(prod) => {
+                setSelectedProduct(prod);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onAddToCart={handleAddToCart}
+            />
+          )}
+
+          {view === 'checkout' && (
+            <CheckoutView
+              items={cart}
+              settings={generalSettings}
+              bankSettings={bankSettings}
+              appliedPromo={appliedPromo}
+              onOrderCreated={(code) => {
+                setTrackingCode(code);
+                showToast(`Pedido ${code} creado`);
+              }}
+              onClearCart={() => {
+                setCart([]);
+                setAppliedPromo(null);
+              }}
+              onGoTracking={(code) => {
+                setTrackingCode(code);
+                navigate('tracking');
+              }}
+              onBackToCatalog={() => navigate('catalog')}
+            />
+          )}
+
+          {view === 'tracking' && <TrackingView initialCode={trackingCode} />}
+
+          {view === 'contact' && <ContactView settings={generalSettings} />}
+
+          {view === 'legal' && <LegalView pageKey={legalPage} />}
+
+          {view === 'admin' && (
+            <AdminPanel
+              user={user}
+              authReady={authReady}
+              generalSettings={generalSettings}
+              onStoreDataChanged={loadStorefrontData}
+            />
+          )}
+        </div>
+
+        {view !== 'admin' && (
+          <Footer
+            settings={generalSettings}
+            onNavigate={navigate}
+            onOpenLegal={(key) => {
+              setLegalPage(key);
+              navigate('legal');
+            }}
+          />
+        )}
+
+        <CartDrawer
+          open={cartOpen}
+          items={cart}
+          settings={generalSettings}
+          appliedPromo={appliedPromo}
+          promoError={promoError}
+          onClose={() => setCartOpen(false)}
+          onUpdateQuantity={handleUpdateQty}
+          onRemoveItem={handleRemoveItem}
+          onApplyPromo={handleApplyPromo}
+          onRemovePromo={() => {
+            setAppliedPromo(null);
+            setPromoError('');
+          }}
+          onCheckout={() => {
+            setCartOpen(false);
+            navigate('checkout');
+          }}
+        />
+
+        {toast && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="fixed bottom-6 left-6 z-[60] bg-[#141413] text-white px-5 py-3 text-xs tracking-wide shadow-lg border border-white/10"
+          >
+            {toast}
+          </div>
+        )}
+      </div>
+    </ErrorBoundary>
+  );
+}

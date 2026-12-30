@@ -1,0 +1,311 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Categoría de productos del catálogo CASAVERA.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "slug", "sortOrder", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Referencia de producto del catálogo de 30 electrodomésticos y hogar.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "model": { "type": "string", "maxLength": 80 },
+        "categoryId": { "type": "string", "maxLength": 60, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "shortDescription": { "type": "string", "maxLength": 260 },
+        "longDescription": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "previousPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "dimensions": { "type": "string", "maxLength": 100 },
+        "availability": { "type": "string", "enum": ["en_stock", "pocas_unidades", "agotado"] },
+        "published": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isOffer": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 400 },
+        "gallery": { "type": "array" },
+        "specs": { "type": "array" },
+        "relatedIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "categoryId", "price", "stock", "availability", "published", "imageUrl"]
+    },
+    "Promotion": {
+      "title": "Promotion",
+      "description": "Código promocional configurable por el administrador.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9-]+$" },
+        "description": { "type": "string", "maxLength": 200 },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "discountValue": { "type": "number" },
+        "minSubtotal": { "type": "number" },
+        "active": { "type": "boolean" },
+        "expiresAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["code", "discountType", "discountValue", "minSubtotal", "active"]
+    },
+    "BankSettings": {
+      "title": "BankSettings",
+      "description": "Datos bancarios configurables desde el panel administrativo.",
+      "type": "object",
+      "properties": {
+        "accountHolder": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "iban": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "conceptPrefix": { "type": "string", "maxLength": 40 },
+        "instructions": { "type": "string", "maxLength": 1500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["accountHolder", "iban", "bankName", "instructions"]
+    },
+    "GeneralSettings": {
+      "title": "GeneralSettings",
+      "description": "Configuración general de la tienda CASAVERA.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 80 },
+        "supportPhone": { "type": "string", "maxLength": 32 },
+        "supportEmail": { "type": "string", "maxLength": 120 },
+        "maxReceiptSizeMb": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "freeShippingThreshold": { "type": "number" },
+        "vatRate": { "type": "number" },
+        "campaignPeriod": { "type": "string", "maxLength": 80 },
+        "companyAddress": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "supportPhone", "supportEmail", "maxReceiptSizeMb", "shippingFee", "freeShippingThreshold", "vatRate"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedido completo con datos personales del cliente (PII restringido).",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^CV-[0-9A-Z-]+$" },
+        "idempotencyKey": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerEmail": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 40 },
+        "shippingCountry": { "type": "string", "maxLength": 60 },
+        "shippingProvince": { "type": "string", "maxLength": 80 },
+        "shippingCity": { "type": "string", "maxLength": 80 },
+        "shippingPostalCode": { "type": "string", "maxLength": 20 },
+        "shippingAddress": { "type": "string", "maxLength": 240 },
+        "shippingNotes": { "type": "string", "maxLength": 400 },
+        "promoCode": { "type": "string", "maxLength": 32 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["transferencia_bancaria"] },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "pendiente_de_pago",
+            "justificante_recibido",
+            "pago_en_revision",
+            "pago_confirmado",
+            "pago_rechazado",
+            "reembolso_pendiente",
+            "reembolsado"
+          ]
+        },
+        "shippingStatus": {
+          "type": "string",
+          "enum": ["pendiente", "preparando", "enviado", "entregado", "cancelado"]
+        },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "internalNotes": { "type": "string", "maxLength": 1000 },
+        "receiptUploaded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode",
+        "idempotencyKey",
+        "customerName",
+        "customerEmail",
+        "customerPhone",
+        "shippingCountry",
+        "shippingProvince",
+        "shippingCity",
+        "shippingPostalCode",
+        "shippingAddress",
+        "items",
+        "subtotal",
+        "shippingFee",
+        "discount",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "shippingStatus",
+        "receiptUploaded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Proyección pública sin PII para seguimiento de pedido por código único.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^CV-[0-9A-Z-]+$" },
+        "orderId": { "type": "string", "maxLength": 128 },
+        "itemsSummary": { "type": "array" },
+        "total": { "type": "number" },
+        "paymentStatus": {
+          "type": "string",
+          "enum": [
+            "pendiente_de_pago",
+            "justificante_recibido",
+            "pago_en_revision",
+            "pago_confirmado",
+            "pago_rechazado",
+            "reembolso_pendiente",
+            "reembolsado"
+          ]
+        },
+        "shippingStatus": {
+          "type": "string",
+          "enum": ["pendiente", "preparando", "enviado", "entregado", "cancelado"]
+        },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "receiptUploaded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "orderId", "itemsSummary", "total", "paymentStatus", "shippingStatus", "receiptUploaded", "createdAt", "updatedAt"]
+    },
+    "ReceiptSubmission": {
+      "title": "ReceiptSubmission",
+      "description": "Justificante de transferencia enviado por el cliente (nunca auto-confirma pago).",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "orderCode": { "type": "string", "maxLength": 32, "pattern": "^CV-[0-9A-Z-]+$" },
+        "storageKey": { "type": "string", "maxLength": 180 },
+        "originalFileName": { "type": "string", "maxLength": 200 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "application/pdf"] },
+        "fileSize": { "type": "number" },
+        "transferDate": { "type": "string", "maxLength": 32 },
+        "transferAmount": { "type": "number" },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "transferReference": { "type": "string", "maxLength": 120 },
+        "reviewStatus": { "type": "string", "enum": ["justificante_recibido", "pago_en_revision", "pago_confirmado", "pago_rechazado"] },
+        "adminComment": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "storageKey", "originalFileName", "mimeType", "fileSize", "transferDate", "transferAmount", "transferReference", "reviewStatus", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Reseña de cliente sobre un producto.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 800 },
+        "approved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "authorName", "rating", "comment", "approved", "createdAt"]
+    },
+    "NewsletterSub": {
+      "title": "NewsletterSub",
+      "description": "Suscripción al boletín de novedades CASAVERA.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "consent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "consent", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Administrador autorizado del panel CASAVERA.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["superadmin", "admin", "operaciones"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "active"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Registro inmutable de operaciones administrativas.",
+      "type": "object",
+      "properties": {
+        "actorEmail": { "type": "string", "maxLength": 160 },
+        "action": { "type": "string", "maxLength": 120 },
+        "entityType": { "type": "string", "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorEmail", "action", "entityType", "entityId", "details", "createdAt"]
+    },
+    "EmailNotification": {
+      "title": "EmailNotification",
+      "description": "Registro de notificaciones de correo electrónico por evento de pedido.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 32 },
+        "event": {
+          "type": "string",
+          "enum": [
+            "pedido_creado",
+            "instrucciones_pago_enviadas",
+            "justificante_recibido",
+            "pago_confirmado",
+            "pago_rechazado",
+            "pedido_preparado",
+            "pedido_enviado",
+            "pedido_entregado",
+            "pedido_cancelado"
+          ]
+        },
+        "recipientEmail": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["enviado", "registrado", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "event", "recipientEmail", "subject", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Registro de administradores autorizados." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Categorías del catálogo." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Catálogo de productos." },
+    "/promotions/{promoId}": { "schema": { "$ref": "#/entities/Promotion" }, "description": "Códigos promocionales." },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/BankSettings" }, "description": "Configuración bancaria y general." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Pedidos con datos personales protegidos." },
+    "/orderTracking/{orderCode}": { "schema": { "$ref": "#/entities/OrderTracking" }, "description": "Estado público sin PII para seguimiento por código." },
+    "/receiptSubmissions/{receiptId}": { "schema": { "$ref": "#/entities/ReceiptSubmission" }, "description": "Justificantes de transferencia pendientes de verificación manual." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Reseñas moderadas de productos." },
+    "/newsletter/{subId}": { "schema": { "$ref": "#/entities/NewsletterSub" }, "description": "Suscripciones al boletín." },
+    "/auditLogs/{logId}": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Registro de auditoría administrativa." },
+    "/emailNotifications/{notifId}": { "schema": { "$ref": "#/entities/EmailNotification" }, "description": "Registro de correos enviados o en cola." }
+  }
+}

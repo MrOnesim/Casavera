@@ -1,0 +1,118 @@
+import { useState } from 'react';
+import { ArrowLeftRight, Plus } from 'lucide-react';
+import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
+import type { Product } from '../types';
+
+interface ProductCardProps {
+  product: Product;
+  categoryName?: string;
+  isCompared?: boolean;
+  onSelect: (product: Product) => void;
+  onAddToCart: (product: Product) => void;
+  onToggleCompare?: (product: Product) => void;
+}
+
+export function ProductCard({
+  product,
+  categoryName,
+  isCompared = false,
+  onSelect,
+  onAddToCart,
+  onToggleCompare,
+}: ProductCardProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  return (
+    <article className="group flex flex-col bg-white transition-transform duration-200 hover:-translate-y-0.5">
+      <button
+        type="button"
+        onClick={() => onSelect(product)}
+        className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F6F4] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+      >
+        {!imgFailed ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center bg-[#F6F6F4] px-6 text-center">
+            <span className="font-serif-display text-xl text-[#141413]">{product.name}</span>
+            <span className="text-[11px] font-mono text-[#5A5A56] mt-1">{product.sku}</span>
+          </div>
+        )}
+      </button>
+
+      <div className="pt-4 flex flex-col flex-1">
+        <div className="flex items-center gap-2 text-[11px] text-[#5A5A56] tracking-wide mb-1.5">
+          <span className="truncate">{categoryName || product.brand || 'CASAVERA'}</span>
+          <span aria-hidden="true">·</span>
+          <span className="font-mono">{product.sku}</span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onSelect(product)}
+          className="text-left text-[15px] font-semibold text-[#141413] leading-snug hover:text-[#876E3A] transition-colors cursor-pointer"
+        >
+          {product.name}
+        </button>
+
+        {product.shortDescription && (
+          <p className="mt-1.5 text-[13px] text-[#5A5A56] leading-relaxed line-clamp-2">
+            {product.shortDescription}
+          </p>
+        )}
+
+        <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-b border-[#E5E5E0] pb-4">
+          <div className="flex flex-col">
+            <div className="flex items-baseline gap-2">
+              <span className="text-[15px] font-semibold text-[#141413] tabular-nums">
+                {formatEUR(product.price)}
+              </span>
+              {product.previousPrice && product.previousPrice > product.price && (
+                <span className="text-xs text-[#5A5A56] line-through tabular-nums">
+                  {formatEUR(product.previousPrice)}
+                </span>
+              )}
+            </div>
+            <span className="text-[11px] text-[#5A5A56] mt-0.5">
+              {AVAILABILITY_LABELS[product.availability]} · IVA incluido
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5 shrink-0">
+            {onToggleCompare && (
+              <button
+                type="button"
+                onClick={() => onToggleCompare(product)}
+                aria-label={`${isCompared ? 'Quitar de' : 'Añadir a'} comparador: ${product.name}`}
+                aria-pressed={isCompared}
+                className={`p-2 border transition-colors cursor-pointer ${
+                  isCompared
+                    ? 'border-[#A6894E] bg-[#A6894E]/10 text-[#876E3A]'
+                    : 'border-[#E5E5E0] text-[#5A5A56] hover:border-[#141413] hover:text-[#141413]'
+                }`}
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
+            <button
+              type="button"
+              disabled={product.stock <= 0}
+              onClick={() => onAddToCart(product)}
+              aria-label={`Añadir al carrito: ${product.name}`}
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#141413] text-white text-xs font-medium hover:bg-[#2a2a27] disabled:bg-[#E5E5E0] disabled:text-[#5A5A56] disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{product.stock <= 0 ? 'Agotado' : 'Añadir'}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
