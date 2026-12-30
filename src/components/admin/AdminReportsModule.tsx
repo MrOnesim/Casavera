@@ -44,7 +44,7 @@ export function AdminReportsModule({
     <div className="space-y-8">
       <div>
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">{mode === 'dashboard' ? 'N°01' : 'N°15'}</span> — {mode === 'dashboard' ? 'Dashboard' : 'Informes'}
+          <span className="text-[#A6894E]">{mode === 'dashboard' ? 'N°01' : 'N°14'}</span> — {mode === 'dashboard' ? 'Dashboard' : 'Informes'}
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">
           {mode === 'dashboard' ? 'Resumen ejecutivo' : 'Informes y estadísticas'}

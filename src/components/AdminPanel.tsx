@@ -68,10 +68,13 @@ const SIDEBAR_ITEMS: Array<{ id: AdminTab; label: string }> = [
   { id: 'resenas', label: 'Reseñas' },
   { id: 'banco', label: 'Configuración bancaria' },
   { id: 'general', label: 'Configuración general' },
-  { id: 'administradores', label: 'Administradores' },
   { id: 'informes', label: 'Informes y estadísticas' },
   { id: 'auditoria', label: 'Auditoría y correos' },
 ];
+
+// Single trusted administrator identity (the only account that exists in
+// Supabase Auth; public sign-ups must stay disabled in the dashboard).
+const ADMIN_IDENTIFIER = 'gracaonesim@gmail.com';
 
 interface AdminPanelProps {
   user: User | null;
@@ -88,7 +91,6 @@ export function AdminPanel({
 }: AdminPanelProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
   const [authError, setAuthError] = useState('');
-  const [adminEmail, setAdminEmail] = useState('');
   const [adminPassword, setAdminPassword] = useState('');
   const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(false);
@@ -198,7 +200,7 @@ export function AdminPanel({
     e.preventDefault();
     setAuthError('');
     const { error } = await supabase.auth.signInWithPassword({
-      email: adminEmail.trim(),
+      email: ADMIN_IDENTIFIER,
       password: adminPassword,
     });
     if (error) {
@@ -233,25 +235,17 @@ export function AdminPanel({
             </div>
           )}
           <form onSubmit={handleEmailSignIn} className="space-y-3 text-left">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Acceso con correo</p>
-            <div>
-              <label htmlFor="admin-email" className="mb-1 block text-xs font-medium text-[#141413]">
-                Correo de administrador
-              </label>
-              <input
-                id="admin-email"
-                type="email"
-                required
-                autoComplete="email"
-                value={adminEmail}
-                onChange={(e) => setAdminEmail(e.target.value)}
-                placeholder="gracaonesim@gmail.com"
-                className="w-full border border-[#E5E5E0] bg-white px-3 py-2.5 text-sm focus:border-[#141413] focus:outline-none"
-              />
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Acceso de administrador</p>
+            <div className="flex items-center gap-2.5 border border-dashed border-[#A6894E]/60 bg-[#F6F6F4] px-3 py-2.5">
+              <Shield className="h-4 w-4 shrink-0 text-[#876E3A]" aria-hidden="true" />
+              <div className="min-w-0">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A5A56]">Identificador único</p>
+                <p className="truncate text-sm font-medium text-[#141413]">{ADMIN_IDENTIFIER}</p>
+              </div>
             </div>
             <div>
               <label htmlFor="admin-password" className="mb-1 block text-xs font-medium text-[#141413]">
-                Contraseña
+                Contraseña de administrador
               </label>
               <input
                 id="admin-password"
@@ -260,7 +254,7 @@ export function AdminPanel({
                 autoComplete="current-password"
                 value={adminPassword}
                 onChange={(e) => setAdminPassword(e.target.value)}
-                placeholder="••••••••"
+                placeholder="••••••••••••••••"
                 className="w-full border border-[#E5E5E0] bg-white px-3 py-2.5 text-sm focus:border-[#141413] focus:outline-none"
               />
             </div>
@@ -270,6 +264,9 @@ export function AdminPanel({
             >
               Entrar al panel
             </button>
+            <p className="text-[11px] leading-relaxed text-[#5A5A56]">
+              Un único acceso autorizado. La contraseña se verifica en el servidor — nunca en el navegador.
+            </p>
           </form>
 
           {user && (

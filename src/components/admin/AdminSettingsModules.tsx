@@ -448,7 +448,7 @@ export function AdminSettingsModules({
     <div className="space-y-8">
       <div className="space-y-3">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°16</span> — Auditoría
+          <span className="text-[#A6894E]">N°15</span> — Auditoría
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Registro de auditoría</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs max-h-72 overflow-y-auto">
