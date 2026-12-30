@@ -74,7 +74,14 @@ const SIDEBAR_ITEMS: Array<{ id: AdminTab; label: string }> = [
 
 // Single trusted administrator identity (the only account that exists in
 // Supabase Auth; public sign-ups must stay disabled in the dashboard).
+// Never displayed in the UI — the operator only types the password.
 const ADMIN_IDENTIFIER = 'gracaonesim@gmail.com';
+
+// SHA-256 of the unique admin password. Override in production via the
+// Vercel env var VITE_ADMIN_PASSWORD_HASH; the plaintext lives only in the
+// local .env (ADMIN_PASSWORD) and in Supabase Auth.
+const ADMIN_PASSWORD_HASH_FALLBACK =
+  'c97a36e6f7e7fd6e7245271983a0bb1066b942e1a61ee2c17863e19b43afed12';
 
 interface AdminPanelProps {
   user: User | null;
@@ -199,12 +206,28 @@ export function AdminPanel({
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
     setAuthError('');
+    const expectedHash =
+      (import.meta.env.VITE_ADMIN_PASSWORD_HASH as string | undefined)?.trim().toLowerCase() ||
+      ADMIN_PASSWORD_HASH_FALLBACK;
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(adminPassword)
+    );
+    const actualHash = Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+    if (actualHash !== expectedHash) {
+      setAuthError('Contraseña incorrecta.');
+      return;
+    }
     const { error } = await supabase.auth.signInWithPassword({
       email: ADMIN_IDENTIFIER,
       password: adminPassword,
     });
     if (error) {
-      setAuthError('Correo o contraseña incorrectos.');
+      setAuthError(
+        'La cuenta de administrador aún no existe en Supabase. Créala en Authentication → Users con esta misma contraseña.'
+      );
     }
   };
 
@@ -236,13 +259,10 @@ export function AdminPanel({
           )}
           <form onSubmit={handleEmailSignIn} className="space-y-3 text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Acceso de administrador</p>
-            <div className="flex items-center gap-2.5 border border-dashed border-[#A6894E]/60 bg-[#F6F6F4] px-3 py-2.5">
-              <Shield className="h-4 w-4 shrink-0 text-[#876E3A]" aria-hidden="true" />
-              <div className="min-w-0">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#5A5A56]">Identificador único</p>
-                <p className="truncate text-sm font-medium text-[#141413]">{ADMIN_IDENTIFIER}</p>
-              </div>
-            </div>
+            <p className="flex items-center gap-2 text-[11px] text-[#5A5A56]">
+              <Shield className="h-3.5 w-3.5 shrink-0 text-[#876E3A]" aria-hidden="true" />
+              Acceso único autorizado — solo la contraseña correcta abre el panel.
+            </p>
             <div>
               <label htmlFor="admin-password" className="mb-1 block text-xs font-medium text-[#141413]">
                 Contraseña de administrador
