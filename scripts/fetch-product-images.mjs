@@ -36,43 +36,88 @@ const PRODUCTS = [
   // cocina (9)
   { id: 'prod-01', terms: ['air fryer', 'airfryer basket'] },
   { id: 'prod-02', terms: ['espresso machine', 'coffee machine espresso'] },
-  { id: 'prod-03', terms: ['toaster slot', 'toaster bread'] },
-  { id: 'prod-04', terms: ['electric kettle', 'kettle stainless steel'] },
-  { id: 'prod-05', terms: ['immersion blender', 'hand blender'] },
+  {
+    id: 'prod-03',
+    titles: [
+      'File:Close-up of espresso machine with two brown coffee cups.jpg',
+      'File:Making coffee with a coffee machine in a kitchen.jpg',
+    ],
+    terms: ['fully automatic espresso machine'],
+  },
+  {
+    id: 'prod-04',
+    titles: [
+      'File:Food Processor 2.jpg',
+      'File:Elektrische keukenrobot van het merk Electrostar - INDUS V09862.JPG',
+    ],
+    terms: ['multifunction food processor'],
+  },
+  {
+    id: 'prod-05',
+    titles: ['File:Frullatore Disney Ariete Smoothie Maker.jpg'],
+    terms: ['blender smoothie fruit', 'electric blender kitchen'],
+  },
   { id: 'prod-06', terms: ['panini press', 'sandwich maker grill'] },
-  { id: 'prod-07', terms: ['rice cooker', 'rice cooker open'] },
+  { id: 'prod-07', terms: ['electric kettle boiling water', 'stainless steel electric kettle', 'kitchen electric kettle'] },
   { id: 'prod-08', terms: ['centrifugal juicer', 'fruit juicer appliance', 'juicer making juice kitchen', 'electric juicer oranges'] },
   { id: 'prod-09', terms: ['stand mixer kitchen', 'KitchenAid stand mixer', 'stand mixer bowl dough'] },
   // limpieza (5)
   { id: 'prod-10', terms: ['robot vacuum', 'robot vacuum cleaner floor'] },
   { id: 'prod-11', terms: ['cordless vacuum cleaner', 'stick vacuum'] },
   { id: 'prod-12', terms: ['garment steamer', 'clothing steamer vertical'] },
+  { id: 'prod-13', terms: ['window cleaning robot', 'robotic window cleaner', 'glass cleaning robot machine'] },
   {
-    id: 'prod-13',
-    titles: ['File:Steam cleaner01.jpg', 'File:Polti steam mop or portable.jpg'],
-    terms: ['steam mop cleaner', 'handheld steam mop', 'steam cleaner floor'],
+    id: 'prod-14',
+    titles: [
+      'File:Panasonic MCE8013 vacuum cleaner close.jpg',
+      'File:2007-09-02 Small vacuum cleaner.jpg',
+    ],
+    terms: ['carpet shampooer machine', 'wet vacuum home cleaner'],
   },
-  { id: 'prod-14', terms: ['steam iron clothes', 'ironing clothes steam', 'electric steam iron pressing'] },
   // climatizacion (5)
-  { id: 'prod-15', terms: ['air purifier', 'hepa air purifier'] },
-  { id: 'prod-16', terms: ['dehumidifier', 'dehumidifier room'] },
-  { id: 'prod-17', terms: ['tower fan', 'pedestal fan'] },
+  { id: 'prod-15', terms: ['ceramic space heater', 'ceramic fan heater room'] },
+  {
+    id: 'prod-16',
+    titles: ['File:Oil Heater 5293.jpg', 'File:Oil heater2.jpg'],
+    terms: ['oil filled radiator'],
+  },
+  {
+    id: 'prod-17',
+    titles: [
+      'File:Air dehumidifier with a European plug.jpg',
+      'File:SHARP DEHUMIDIFIER DW-CE15F-W CONTROL PANEL.jpg',
+    ],
+    terms: ['dehumidifier'],
+  },
   {
     id: 'prod-18',
     titles: [
-      'File:Electric Ceramic Space Heater (32569563908).jpg',
-      'File:Termoventilatore DeLonghi.JPG',
-      'File:Ceramic tower heater.jpg',
+      'File:Rectangular air purifier HEPA filter & activated carbon filter.jpg',
+      'File:Air Purifier (Levoit LV-H133) (49318569197).jpg',
     ],
-    terms: ['electric space heater', 'ceramic heater room', 'electric fan heater'],
+    terms: ['HEPA air purifier'],
   },
-  { id: 'prod-19', terms: ['portable air conditioner', 'mobile air conditioner'] },
+  { id: 'prod-19', terms: ['ultrasonic humidifier', 'cool mist humidifier bedroom'] },
   // cuidado-personal (6)
-  { id: 'prod-20', terms: ['hair dryer', 'hairdryer'] },
-  { id: 'prod-21', terms: ['hair straightener', 'hair straighteners'] },
-  { id: 'prod-22', terms: ['electric toothbrush', 'toothbrush electric charging'] },
+  { id: 'prod-20', terms: ['pedestal standing fan', 'electric standing fan'] },
+  {
+    id: 'prod-21',
+    titles: [
+      'File:Hair Dryer (8622935150).jpg',
+      'File:DSC 7671 A hairstylist dries a clients hair inside a cozy salon surrounded by mirrors supplies and a tidy cart of tools.jpg',
+    ],
+    terms: ['hair dryer salon'],
+  },
+  { id: 'prod-22', terms: ['ceramic hair straightener', 'hair straightening iron'] },
   { id: 'prod-23', terms: ['electric shaver', 'rotary shaver men'] },
-  { id: 'prod-24', terms: ['electric beard trimmer', 'hair trimmer clipper', 'beard trimmer men'] },
+  {
+    id: 'prod-24',
+    titles: [
+      'File:Olivia Wein steaming Isla Lune cotton pajamas 2026.jpg',
+      'File:Ruhagőzölő.jpg',
+    ],
+    terms: ['garment steamer steam clothes'],
+  },
   { id: 'prod-25', terms: ['curling iron hair styling', 'electric hair curler', 'curling wand hair', 'hair rollers curler'] },
   // almacenamiento (4)
   { id: 'prod-26', terms: ['shoe cabinet hallway', 'wooden shoe rack', 'shoe storage furniture'] },
@@ -87,21 +132,19 @@ const PRODUCTS = [
   },
   {
     id: 'prod-28',
-    titles: ['File:Clothes rack.jpg', 'File:Kledingruil kledingrek.jpg'],
-    terms: ['rolling garment rack', 'clothes rack hangers home', 'garment rack metal frame'],
-  },
-  {
-    id: 'prod-29',
-    // Curated exact Commons files (vacuum storage bags on sale / in use).
     titles: [
-      'File:Vaccum seal bag.jpg',
-      'File:HK CWB 銅鑼灣 Causeway Bay 柏寧酒店 Park Lane Hotel basement 宜家家居 IKEA shop September 2022 Px3 真空袋 01.jpg',
-      'File:HK CWB 銅鑼灣 Causeway Bay 柏寧酒店 Park Lane Hotel basement 宜家家居 IKEA shop September 2022 Px3 真空袋 02.jpg',
+      'File:Samla, IKEA Delft (2020) 02.jpg',
+      'File:Blue plastic storage organizer boxes for screws.jpg',
     ],
-    terms: ['vacuum sealed bag', 'vacuum storage bag', 'compression bag', 'vacuum bag'],
+    terms: ['IKEA SAMLA storage box', 'plastic storage boxes stack'],
   },
+  { id: 'prod-29', terms: ['sewing machine', 'domestic sewing machine'] },
   // otros-hogar (3)
-  { id: 'prod-30', terms: ['sewing machine', 'sewing machine domestic'] },
+  {
+    id: 'prod-30',
+    titles: ['File:Heated Towel Rail.jpg', 'File:Towel rails radiator with hanger.jpg'],
+    terms: ['heated towel rail'],
+  },
   { id: 'prod-31', terms: ['digital kitchen scale', 'kitchen weighing scale', 'electronic kitchen scale'] },
   { id: 'prod-32', terms: ['food processor appliance', 'food processor bowl blade', 'cuisinart food processor'] },
 ];

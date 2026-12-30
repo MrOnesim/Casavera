@@ -81,7 +81,7 @@ export function TrackingView({ initialCode = '' }: TrackingViewProps) {
           value={codeInput}
           onChange={(e) => setCodeInput(e.target.value)}
           placeholder="CV-2027-XXXXXX"
-          className="flex-1 px-4 py-3 text-sm font-mono uppercase focus:outline-none"
+          className="min-w-0 flex-1 px-4 py-3 text-sm font-mono uppercase focus:outline-none"
         />
         <button
           type="submit"

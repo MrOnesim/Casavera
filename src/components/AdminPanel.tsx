@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { LogOut, RefreshCw, Shield } from 'lucide-react';
 import { supabase } from '../lib/supabase';
@@ -88,6 +88,8 @@ export function AdminPanel({
 }: AdminPanelProps) {
   const [activeTab, setActiveTab] = useState<AdminTab>('dashboard');
   const [authError, setAuthError] = useState('');
+  const [adminEmail, setAdminEmail] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
   const [toast, setToast] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -205,6 +207,18 @@ export function AdminPanel({
     }
   };
 
+  const handleEmailSignIn = async (e: FormEvent) => {
+    e.preventDefault();
+    setAuthError('');
+    const { error } = await supabase.auth.signInWithPassword({
+      email: adminEmail.trim(),
+      password: adminPassword,
+    });
+    if (error) {
+      setAuthError('Correo o contraseña incorrectos.');
+    }
+  };
+
   if (!authReady) {
     return (
       <main className="min-h-[60vh] flex items-center justify-center text-sm text-[#5A5A56]">
@@ -249,6 +263,46 @@ export function AdminPanel({
               </button>
             )}
           </div>
+
+          <form onSubmit={handleEmailSignIn} className="space-y-3 border-t border-[#E5E5E0] pt-5 text-left">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Acceso con correo</p>
+            <div>
+              <label htmlFor="admin-email" className="mb-1 block text-xs font-medium text-[#141413]">
+                Correo de administrador
+              </label>
+              <input
+                id="admin-email"
+                type="email"
+                required
+                autoComplete="email"
+                value={adminEmail}
+                onChange={(e) => setAdminEmail(e.target.value)}
+                placeholder="gracaonesim@gmail.com"
+                className="w-full border border-[#E5E5E0] bg-white px-3 py-2.5 text-sm focus:border-[#141413] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label htmlFor="admin-password" className="mb-1 block text-xs font-medium text-[#141413]">
+                Contraseña
+              </label>
+              <input
+                id="admin-password"
+                type="password"
+                required
+                autoComplete="current-password"
+                value={adminPassword}
+                onChange={(e) => setAdminPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full border border-[#E5E5E0] bg-white px-3 py-2.5 text-sm focus:border-[#141413] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="w-full cursor-pointer border border-[#141413] bg-white py-2.5 text-xs font-medium tracking-wide text-[#141413] transition-colors hover:bg-[#141413] hover:text-white"
+            >
+              Entrar al panel
+            </button>
+          </form>
         </div>
       </main>
     );

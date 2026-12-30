@@ -71,30 +71,41 @@ export function HomeView({
 
   return (
     <main>
-      {/* Hero section — 2-column balanced split */}
-      <section className="bg-[#F6F6F4] border-b border-[#E5E5E0]">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-12 md:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-5 flex flex-col justify-between gap-8 animate-rise">
+      {/* Hero — full-bleed background image, editorial overlay */}
+      <section className="relative overflow-hidden border-b border-[#E5E5E0] bg-[#141413]">
+        <div className="absolute inset-0" aria-hidden="true">
+          <img
+            src={HERO_IMAGE_URL}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141413]/85 via-[#141413]/60 to-[#141413]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/50 via-transparent to-transparent" />
+        </div>
+
+        <div className="relative mx-auto max-w-[1280px] px-5 py-20 md:px-10 md:py-28 lg:py-36">
+          <div className="max-w-2xl animate-rise">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E7CF9B] mb-5">
                 N°01 — Colección {settings.campaignPeriod || 'Enero – Abril 2027'} · España
               </p>
-              <h1 className="font-serif-display text-[clamp(2.7rem,6vw,4.5rem)] font-medium leading-[1.02] text-[#141413]">
+              <h1 className="font-serif-display text-[clamp(2.7rem,6vw,4.5rem)] font-medium leading-[1.02] text-white">
                 Electrodomésticos sobrios para un{' '}
                 {heroPill && (
                   <span className="mx-1 inline-block h-[0.68em] w-[1.85em] overflow-hidden rounded-full align-[-0.1em]" aria-hidden="true">
                     <img src={heroPill} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                   </span>
                 )}{' '}
-                <em className="italic text-[#876E3A]">hogar en orden</em>
+                <em className="italic text-[#E7CF9B]">hogar en orden</em>
               </h1>
-              <p className="mt-6 text-base text-[#5A5A56] leading-relaxed max-w-[46ch]">
+              <p className="mt-6 text-base text-white/85 leading-relaxed max-w-[46ch]">
                 {publishedCount} referencias de cocina, limpieza y cuidado personal. IVA incluido. Pago por transferencia verificada.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <form onSubmit={handleSearch} className="flex border border-[#141413] bg-white">
+            <div className="mt-10 space-y-5">
+              <form onSubmit={handleSearch} className="flex max-w-xl border border-white/40 bg-white shadow-xl">
                 <label htmlFor="hero-search" className="sr-only">
                   Buscar productos por nombre, marca o SKU
                 </label>
@@ -104,12 +115,12 @@ export function HomeView({
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
                   placeholder="Buscar freidora, espresso, purificador..."
-                  className="flex-1 px-4 py-3 text-sm bg-transparent text-[#141413] placeholder:text-[#5A5A56]/70 focus:outline-none"
+                  className="min-w-0 flex-1 px-4 py-3.5 text-sm bg-transparent text-[#141413] placeholder:text-[#5A5A56]/70 focus:outline-none"
                 />
                 <button
                   type="submit"
                   aria-label="Buscar en catálogo"
-                  className="px-4 py-3 text-[#141413] hover:text-[#876E3A] transition-colors cursor-pointer"
+                  className="shrink-0 cursor-pointer px-4 py-3.5 text-[#141413] transition-colors hover:text-[#876E3A]"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -119,7 +130,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('catalog')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2c2c29] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#141413] text-xs font-medium tracking-wide hover:bg-[#ECECE8] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <span>Explorar catálogo ({publishedCount})</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -127,7 +138,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('offers')}
-                  className="text-xs font-medium text-[#141413] underline underline-offset-4 decoration-[#A6894E] hover:text-[#876E3A] transition-colors cursor-pointer whitespace-nowrap"
+                  className="text-xs font-medium text-white underline underline-offset-4 decoration-[#E7CF9B] hover:text-[#E7CF9B] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Ver ofertas de temporada
                 </button>
@@ -135,18 +146,11 @@ export function HomeView({
             </div>
           </div>
 
-          <Reveal className="lg:col-span-7 relative overflow-hidden bg-[#ECECE8] min-h-[300px] lg:min-h-[460px]">
-            <img
-              src={HERO_IMAGE_URL}
-              alt="Cocina luminosa equipada con cafetera espresso, freidora de aire digital y hervidor cerámico CASAVERA"
-              referrerPolicy="no-referrer"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          </Reveal>
+          {/* hero image now rendered as full-bleed section background */}
         </div>
 
         {/* Editorial stats band */}
-        <div className="border-t border-[#E5E5E0] bg-white">
+        <div className="relative border-t border-white/20 bg-[#141413]/45 backdrop-blur-md">
           <Reveal className="max-w-[1280px] mx-auto px-5 md:px-10 py-8 md:py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
             {[
               { value: `${publishedCount}`, label: 'Referencias seleccionadas' },
@@ -155,8 +159,8 @@ export function HomeView({
               { value: settings.supportPhone, label: 'Atención directa' },
             ].map((s) => (
               <div key={s.label}>
-                <p className="font-serif-display text-2xl md:text-4xl font-medium text-[#141413] tabular-nums">{s.value}</p>
-                <p className="mt-1 text-xs text-[#5A5A56]">{s.label}</p>
+                <p className="font-serif-display text-2xl md:text-4xl font-medium text-white tabular-nums">{s.value}</p>
+                <p className="mt-1 text-xs text-white/70">{s.label}</p>
               </div>
             ))}
           </Reveal>

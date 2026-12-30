@@ -32,7 +32,7 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="font-serif-display text-2xl font-semibold tracking-[0.14em] text-[#141413] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E]"
+          className="font-serif-display text-[22px] font-semibold tracking-[0.14em] text-[#141413] whitespace-nowrap shrink-0 cursor-pointer sm:text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E]"
         >
           CASAVERA<span className="text-[#A6894E]" aria-hidden="true">.</span>
         </button>
@@ -71,7 +71,7 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
             className="flex items-center gap-2 px-4 py-2 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
-            <span className="tabular-nums">Carrito ({cartCount})</span>
+            <span className="hidden tabular-nums min-[420px]:inline">Carrito ({cartCount})</span>
           </button>
 
           <button

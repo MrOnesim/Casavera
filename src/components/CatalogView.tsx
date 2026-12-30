@@ -220,7 +220,7 @@ export function CatalogView({
 
       {/* Floating compare bar */}
       {comparedProducts.length > 0 && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 bg-[#141413] text-white px-5 py-3 shadow-xl flex items-center gap-5 max-w-[92vw]">
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex max-w-[92vw] flex-wrap items-center justify-center gap-x-5 gap-y-2 bg-[#141413] px-5 py-3 text-white shadow-xl">
           <div className="flex items-center gap-2 text-xs">
             <ArrowLeftRight className="w-4 h-4 text-[#A6894E]" aria-hidden="true" />
             <span className="whitespace-nowrap">
