@@ -1,3 +1,4 @@
+import { ShieldCheck } from 'lucide-react';
 import type { AppView, GeneralSettings, LegalPageKey } from '../types';
 
 interface FooterProps {
@@ -61,6 +62,10 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
       <div className="border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-5 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-white/50">
           <span>© 2027 CASAVERA. Todos los derechos reservados.</span>
+          <span className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#E7CF9B]" aria-hidden="true" />
+            Pago por transferencia bancaria verificada · Sin cargos automáticos
+          </span>
           <span>España · EUR</span>
         </div>
       </div>

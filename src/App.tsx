@@ -191,6 +191,7 @@ export default function App() {
         <Header
           currentView={view}
           cartCount={totalItems}
+          settings={generalSettings}
           onNavigate={(v) => {
             if (v === 'catalog') {
               setSelectedCategoryId('all');

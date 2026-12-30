@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, Minus, Plus, Star } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck } from 'lucide-react';
 import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews, submitReview } from '../lib/storeService';
 import type { Category, Product, ReviewRecord } from '../types';
@@ -215,6 +215,22 @@ export function ProductDetailView({
             >
               {product.stock <= 0 ? 'Sin stock disponible' : 'Añadir al carrito'}
             </button>
+          </div>
+
+          {/* Trust reassurance */}
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#E5E5E0] py-3.5 text-[11px] font-medium text-[#5A5A56]">
+            <span className="inline-flex items-center gap-1.5">
+              <Truck className="h-3.5 w-3.5 text-[#876E3A]" aria-hidden="true" />
+              Envío asegurado en España
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#876E3A]" aria-hidden="true" />
+              Garantía legal · 3 años
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <RotateCcw className="h-3.5 w-3.5 text-[#876E3A]" aria-hidden="true" />
+              Devolución en 14 días
+            </span>
           </div>
 
           {/* Technical specifications */}

@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
-import type { AppView } from '../types';
+import { Menu, Phone, ShieldCheck, ShoppingBag, Truck, X } from 'lucide-react';
+import type { AppView, GeneralSettings } from '../types';
 
 interface HeaderProps {
   currentView: AppView;
   cartCount: number;
+  settings: GeneralSettings;
   onNavigate: (view: AppView) => void;
   onOpenCart: () => void;
 }
@@ -17,7 +18,7 @@ const NAV_ITEMS: Array<{ view: AppView; label: string }> = [
   { view: 'admin', label: 'Admin' },
 ];
 
-export function Header({ currentView, cartCount, onNavigate, onOpenCart }: HeaderProps) {
+export function Header({ currentView, cartCount, settings, onNavigate, onOpenCart }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNav = (view: AppView) => {
@@ -26,7 +27,29 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E0]">
+    <>
+      {/* Trust strip — shipping / guarantee / phone always visible */}
+      <div className="bg-[#141413] text-white/85">
+        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-center gap-x-6 gap-y-1 px-5 py-1.5 text-[11px] md:px-10">
+          <span className="inline-flex items-center gap-1.5">
+            <Truck className="h-3.5 w-3.5 text-[#E7CF9B]" aria-hidden="true" />
+            Envío gratis desde {settings.freeShippingThreshold} €
+          </span>
+          <span className="hidden items-center gap-1.5 sm:inline-flex">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#E7CF9B]" aria-hidden="true" />
+            Garantía legal · 3 años
+          </span>
+          <a
+            href={`tel:${settings.supportPhone.replace(/\s+/g, '')}`}
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+          >
+            <Phone className="h-3.5 w-3.5 text-[#E7CF9B]" aria-hidden="true" />
+            {settings.supportPhone}
+          </a>
+        </div>
+      </div>
+
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E0]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
@@ -107,6 +130,7 @@ export function Header({ currentView, cartCount, onNavigate, onOpenCart }: Heade
           ))}
         </nav>
       )}
-    </header>
+      </header>
+    </>
   );
 }

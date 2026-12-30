@@ -146,6 +146,44 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
           <p className="leading-relaxed">Horario de atención: lunes a viernes de 09:00 a 18:00 (CET).</p>
         </div>
       </div>
+
+      {/* Trust FAQ — answers drawn from the store's real policies */}
+      <section className="mt-14 border-t border-[#E5E5E0] pt-10">
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-[#A6894E]">N°02</span> — Preguntas frecuentes
+        </p>
+        <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-8">
+          Comprar con <em className="italic text-[#876E3A]">tranquilidad</em>
+        </h2>
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {[
+            {
+              q: '¿Cómo pago mi pedido?',
+              a: 'Por transferencia bancaria indicando tu código de pedido (CV-…) en el concepto. Sin comisiones ni pasarelas externas: verificamos el abono real en nuestra cuenta y preparamos tu envío.',
+            },
+            {
+              q: '¿Cuánto tarda el envío?',
+              a: 'La preparación comienza tras confirmar el pago. Enviamos a toda España peninsular y Baleares; el envío es gratuito desde 120 € y el plazo habitual de transporte es de 24–48 h adicionales.',
+            },
+            {
+              q: '¿Puedo devolver un producto?',
+              a: 'Sí: dispones de 14 días naturales desde la recepción para devolver el artículo en perfecto estado y con su embalaje original. Los reembolsos aprobados se abonan por transferencia bancaria.',
+            },
+            {
+              q: '¿Qué garantía tienen los productos?',
+              a: 'Todos los artículos incluyen la garantía legal de conformidad de 3 años para consumidores particulares en España, con el soporte directo de nuestro equipo.',
+            },
+          ].map((f, i) => (
+            <div key={f.q}>
+              <h3 className="text-sm font-semibold text-[#141413]">
+                <span className="mr-2 text-xs font-semibold tracking-wide text-[#A6894E]">0{i + 1}</span>
+                {f.q}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{f.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

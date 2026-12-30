@@ -200,10 +200,10 @@ export function AdminPanel({
         options: { redirectTo: window.location.origin },
       });
       if (error) {
-        setAuthError('No se pudo completar el inicio de sesión con Google.');
+        setAuthError('Google no está configurado en este proyecto todavía. Utiliza el acceso con correo de arriba.');
       }
     } catch {
-      setAuthError('No se pudo completar el inicio de sesión con Google.');
+      setAuthError('Google no está configurado en este proyecto todavía. Utiliza el acceso con correo de arriba.');
     }
   };
 
@@ -245,26 +245,7 @@ export function AdminPanel({
               La sesión actual ({user.email}) no tiene permisos de administrador.
             </div>
           )}
-          <div className="flex flex-col gap-2">
-            <button
-              type="button"
-              onClick={handleSignIn}
-              className="w-full py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] cursor-pointer"
-            >
-              Iniciar sesión con Google
-            </button>
-            {user && (
-              <button
-                type="button"
-                onClick={() => void supabase.auth.signOut()}
-                className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer"
-              >
-                Cerrar sesión
-              </button>
-            )}
-          </div>
-
-          <form onSubmit={handleEmailSignIn} className="space-y-3 border-t border-[#E5E5E0] pt-5 text-left">
+          <form onSubmit={handleEmailSignIn} className="space-y-3 text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Acceso con correo</p>
             <div>
               <label htmlFor="admin-email" className="mb-1 block text-xs font-medium text-[#141413]">
@@ -298,11 +279,38 @@ export function AdminPanel({
             </div>
             <button
               type="submit"
-              className="w-full cursor-pointer border border-[#141413] bg-white py-2.5 text-xs font-medium tracking-wide text-[#141413] transition-colors hover:bg-[#141413] hover:text-white"
+              className="w-full cursor-pointer bg-[#141413] py-3 text-xs font-medium tracking-wide text-white transition-colors hover:bg-[#2a2a27]"
             >
               Entrar al panel
             </button>
           </form>
+
+          <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#5A5A56]" aria-hidden="true">
+            <span className="h-px flex-1 bg-[#E5E5E0]" />
+            o
+            <span className="h-px flex-1 bg-[#E5E5E0]" />
+          </p>
+
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              onClick={handleSignIn}
+              className="w-full py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] cursor-pointer"
+            >
+              Iniciar sesión con Google
+            </button>
+            {user && (
+              <button
+                type="button"
+                onClick={() => void supabase.auth.signOut()}
+                className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer"
+              >
+                Cerrar sesión
+              </button>
+            )}
+          </div>
+
+          {/* email form moved above (primary access) */}
         </div>
       </main>
     );
