@@ -192,20 +192,7 @@ export function AdminPanel({
     }
   }, [authReady, isAuthorizedAdmin, loadAll]);
 
-  const handleSignIn = async () => {
-    setAuthError('');
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: window.location.origin },
-      });
-      if (error) {
-        setAuthError('Google no está configurado en este proyecto todavía. Utiliza el acceso con correo de arriba.');
-      }
-    } catch {
-      setAuthError('Google no está configurado en este proyecto todavía. Utiliza el acceso con correo de arriba.');
-    }
-  };
+  // Email/password access only (no external providers).
 
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
@@ -285,32 +272,16 @@ export function AdminPanel({
             </button>
           </form>
 
-          <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-[#5A5A56]" aria-hidden="true">
-            <span className="h-px flex-1 bg-[#E5E5E0]" />
-            o
-            <span className="h-px flex-1 bg-[#E5E5E0]" />
-          </p>
-
-          <div className="flex flex-col gap-2">
+          {user && (
             <button
               type="button"
-              onClick={handleSignIn}
-              className="w-full py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] cursor-pointer"
+              onClick={() => void supabase.auth.signOut()}
+              className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer"
             >
-              Iniciar sesión con Google
+              Cerrar sesión
             </button>
-            {user && (
-              <button
-                type="button"
-                onClick={() => void supabase.auth.signOut()}
-                className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer"
-              >
-                Cerrar sesión
-              </button>
-            )}
-          </div>
+          )}
 
-          {/* email form moved above (primary access) */}
         </div>
       </main>
     );
