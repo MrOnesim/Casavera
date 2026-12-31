@@ -32,14 +32,15 @@ export function LazyImage({
   const [isInView, setIsInView] = useState(priority);
   const [hasError, setHasError] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
-  // IntersectionObserver for lazy loading
+  // IntersectionObserver for lazy loading - observe the container, not the img
   useEffect(() => {
     if (priority || isInView) return;
 
-    const imgElement = imgRef.current;
-    if (!imgElement) return;
+    const container = containerRef.current;
+    if (!container) return;
 
     observerRef.current = new IntersectionObserver(
       (entries) => {
@@ -56,7 +57,7 @@ export function LazyImage({
       }
     );
 
-    observerRef.current.observe(imgElement);
+    observerRef.current.observe(container);
 
     return () => {
       observerRef.current?.disconnect();
@@ -78,7 +79,7 @@ export function LazyImage({
   const placeholderSrc = placeholder || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"%3E%3Crect fill="%23F6F6F4" width="20" height="20"/%3E%3C/svg%3E';
 
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ position: 'relative' }}>
+    <div ref={containerRef} className={`relative overflow-hidden ${className}`} style={{ position: 'relative' }}>
       {/* Blur-up placeholder - shows a tiny base64 SVG stretched and blurred */}
       {!isLoaded && !hasError && (
         <img
@@ -146,13 +147,14 @@ export function ResponsiveImage({
   const [isInView, setIsInView] = useState(priority);
   const [hasError, setHasError] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
     if (priority || isInView) return;
 
-    const imgElement = imgRef.current;
-    if (!imgElement) return;
+    const container = containerRef.current;
+    if (!container) return;
 
     observerRef.current = new IntersectionObserver(
       (entries) => {
@@ -169,7 +171,7 @@ export function ResponsiveImage({
       }
     );
 
-    observerRef.current.observe(imgElement);
+    observerRef.current.observe(container);
 
     return () => {
       observerRef.current?.disconnect();
@@ -180,7 +182,7 @@ export function ResponsiveImage({
   const handleError = () => setHasError(true);
 
   return (
-    <div className={`relative overflow-hidden ${className}`} style={{ position: 'relative' }}>
+    <div ref={containerRef} className={`relative overflow-hidden ${className}`} style={{ position: 'relative' }}>
       {/* Placeholder - solid color with blur, no image loading */}
       {!isLoaded && !hasError && (
         <div
