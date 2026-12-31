@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShieldCheck, CheckCircle2, Truck, RotateCcw, Award, Users } from 'lucide-react';
+import { ShieldCheck, Truck, RotateCcw, Award, Users, CreditCard, Banknote, MapPin, Headphones, CheckCircle2 } from 'lucide-react';
 import type { AppView, GeneralSettings, LegalPageKey } from '../types';
 
 interface FooterProps {
@@ -9,14 +9,22 @@ interface FooterProps {
 }
 
 const TRUST_BADGES = [
-  { icon: ShieldCheck, label: 'Garantía legal 3 años', description: 'Conforme a legislación española' },
-  { icon: Truck, label: 'Envío asegurado', description: 'Península y Baleares' },
-  { icon: RotateCcw, label: 'Devolución 14 días', description: 'Sin preguntas' },
-  { icon: Award, label: 'Pago verificado', description: 'Transferencia bancaria manual' },
+  { icon: ShieldCheck, label: 'Garantía 3 años', description: 'Legal en España' },
+  { icon: RotateCcw, label: 'Devoluciones 14 días', description: 'Sin preguntas, gratis' },
+  { icon: Truck, label: 'Envío gratis desde 120€', description: 'Península y Baleares' },
+  { icon: Headphones, label: 'Atención al cliente en España', description: 'Lunes a viernes 9-18h' },
 ];
 
-const PAYMENT_METHODS = [
-  { label: 'Transferencia', description: 'Bancaria verificada', icon: '🏦' },
+const PAYMENT_ICONS = [
+  { name: 'Visa', icon: CreditCard, color: '#1A1F71' },
+  { name: 'Mastercard', icon: CreditCard, color: '#EB001B' },
+  { name: 'Transferencia', icon: Banknote, color: '#006D77' },
+];
+
+const SECURITY_BADGES = [
+  { icon: CheckCircle2, label: 'Pago 100% seguro', description: 'Transferencia verificada manualmente' },
+  { icon: ShieldCheck, label: 'Sin cargos automáticos', description: 'Tú controlas el pago' },
+  { icon: MapPin, label: 'Almacén en España', description: 'Envío nacional rápido' },
 ];
 
 export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
@@ -95,6 +103,40 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
       </div>
 
+      {/* Payment Methods Icons */}
+      <div className="border-t border-white/10 py-6">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
+            <span className="text-white/60 text-[11px] font-semibold">Pago seguro con</span>
+            <div className="flex items-center gap-3 flex-wrap justify-center">
+              {PAYMENT_ICONS.map((method, idx) => (
+                <div key={idx} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/5 rounded-lg border border-white/10" style={{ borderColor: `${method.color}40` }}>
+                  <method.icon className="w-4 h-4" style={{ color: method.color }} aria-hidden="true" />
+                  <span className="text-[11px] text-white/80 font-medium" style={{ color: method.color }}>{method.name}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Security & Trust Badges */}
+      <div className="border-t border-white/10 py-8">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+            {SECURITY_BADGES.map((badge, idx) => (
+              <div key={idx} className="group p-4 rounded-xl bg-white/3 hover:bg-white/5 transition-colors">
+                <div className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-[#E7CF9B] mb-3 group-hover:border-[#A6894E] group-hover:text-[#A6894E] transition-colors mx-auto">
+                  <badge.icon className="w-4.5 h-4.5" aria-hidden="true" />
+                </div>
+                <p className="text-xs font-medium text-white">{badge.label}</p>
+                <p className="text-[10px] text-white/50 mt-0.5">{badge.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Social Proof */}
       <div className="border-t border-white/10 py-6">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 text-center">
@@ -120,10 +162,11 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
           <div className="flex items-center gap-3 text-center sm:text-right">
             <span className="text-white/60 text-[10px] font-semibold">Métodos de pago</span>
             <div className="flex items-center gap-2">
-              {PAYMENT_METHODS.map((method, idx) => (
-                <span key={idx} className="text-[10px] text-white/70 px-2 py-0.5 bg-white/5 rounded border border-white/10">
-                  {method.label}
-                </span>
+              {PAYMENT_ICONS.map((method, idx) => (
+                <div key={idx} className="inline-flex items-center gap-1 px-2 py-1 bg-white/5 rounded border border-white/10" style={{ borderColor: `${method.color}40` }}>
+                  <method.icon className="w-3.5 h-3.5" style={{ color: method.color }} aria-hidden="true" />
+                  <span className="text-[10px] text-white/70" style={{ color: method.color }}>{method.name}</span>
+                </div>
               ))}
             </div>
           </div>
