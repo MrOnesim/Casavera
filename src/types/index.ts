@@ -65,6 +65,8 @@ export interface Product {
   gallery?: string[];
   specs?: ProductSpec[];
   relatedIds?: string[];
+  rating?: number;
+  reviewCount?: number;
   updatedAt?: unknown;
 }
 
@@ -239,7 +241,8 @@ export type AppView =
   | 'auth'
   | 'account'
   | 'admin'
-  | 'not-found';
+  | 'not-found'
+  | 'about';
 
 export type LegalPageKey =
   | 'aviso-legal'

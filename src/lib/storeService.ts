@@ -133,6 +133,8 @@ function toProduct(row: Row): Product {
     gallery: asArray<string>(row.gallery),
     specs: asArray<ProductSpec>(row.specs),
     relatedIds: asArray<string>(row.related_ids),
+    rating: row.rating != null ? Number(row.rating) : undefined,
+    reviewCount: row.review_count != null ? Number(row.review_count) : undefined,
     updatedAt: row.updated_at,
   };
 }
@@ -166,6 +168,8 @@ function productToRow(product: Product, id: string): Row {
     gallery: product.gallery ?? [],
     specs: product.specs ?? [],
     related_ids: product.relatedIds ?? [],
+    rating: product.rating ?? null,
+    review_count: product.reviewCount ?? null,
   };
 }
 

@@ -1,13 +1,14 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar, Shield, RotateCcw as RotateIcon, Truck as TruckIcon } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar } from 'lucide-react';
 import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
-import { fetchApprovedReviews, submitReview } from '../lib/storeService';
+import { fetchApprovedReviews } from '../lib/storeService';
 import type { Category, Product, ReviewRecord } from '../types';
 import { ProductCard } from './ProductCard';
 import { ImageZoom } from './ImageZoom';
 import { Breadcrumbs, buildProductBreadcrumbs } from './Breadcrumbs';
 import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 import { SEOHead } from './SEOHead';
+import { ReviewList } from './ReviewList';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -29,11 +30,6 @@ export function ProductDetailView({
   const [qty, setQty] = useState(1);
   const [mainImage, setMainImage] = useState(product.imageUrl);
   const [reviews, setReviews] = useState<ReviewRecord[]>([]);
-  const [authorName, setAuthorName] = useState('');
-  const [rating, setRating] = useState(5);
-  const [comment, setComment] = useState('');
-  const [reviewSubmitted, setReviewSubmitted] = useState(false);
-  const [reviewError, setReviewError] = useState('');
 
   // FAQ accordion state
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
@@ -83,8 +79,6 @@ export function ProductDetailView({
   useEffect(() => {
     setQty(1);
     setMainImage(product.imageUrl);
-    setReviewSubmitted(false);
-    setReviewError('');
     fetchApprovedReviews(product.id)
       .then(setReviews)
       .catch(() => setReviews([]));
@@ -121,24 +115,6 @@ export function ProductDetailView({
     const extra = (product.gallery || []).filter((g) => g && g !== product.imageUrl);
     return [product.imageUrl, ...extra].filter(Boolean);
   }, [product.imageUrl, product.gallery]);
-
-  const handleReview = async (e: FormEvent) => {
-    e.preventDefault();
-    setReviewError('');
-    if (authorName.trim().length < 2 || comment.trim().length < 4) {
-      setReviewError('Completa tu nombre y tu opinión (mínimo 4 caracteres).');
-      return;
-    }
-    try {
-      await submitReview({ productId: product.id, authorName, rating, comment });
-      setReviewSubmitted(true);
-      setAuthorName('');
-      setComment('');
-      setRating(5);
-    } catch {
-      setReviewError('No se pudo enviar la reseña en este momento.');
-    }
-  };
 
   // Build breadcrumbs for structured data
   const breadcrumbItems = buildProductBreadcrumbs(product, categories).map(item => ({
@@ -357,84 +333,7 @@ export function ProductDetailView({
       </div>
 
       {/* Reviews section */}
-      <section className="mt-16 pt-12 border-t border-[#E5E5E0] grid grid-cols-1 lg:grid-cols-12 gap-10">
-        <div className="lg:col-span-7 space-y-6">
-          <h2 className="font-serif-display text-[clamp(1.7rem,3vw,2.3rem)] font-medium text-[#141413]">Opiniones <em className="italic text-[#876E3A]">verificadas</em></h2>
-          {reviews.length === 0 ? (
-            <p className="text-sm text-[#5A5A56]">Aún no hay reseñas publicadas para este producto.</p>
-          ) : (
-            <div className="divide-y divide-[#E5E5E0]">
-              {reviews.map((rev) => (
-                <div key={rev.id} className="py-4">
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="text-sm font-semibold text-[#141413]">{rev.authorName}</span>
-                    <div className="flex items-center gap-0.5 text-[#A6894E]" aria-label={`${rev.rating} de 5 estrellas`}>
-                      {Array.from({ length: rev.rating }).map((_, i) => (
-                        <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="text-sm text-[#5A5A56] leading-relaxed">{rev.comment}</p>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="lg:col-span-5 bg-[#F6F6F4] p-6 border border-[#E5E5E0]">
-          <h3 className="text-sm font-semibold text-[#141413] mb-3">Escribir una reseña</h3>
-          {reviewSubmitted ? (
-            <p className="text-xs text-[#141413] leading-relaxed">
-              Gracias por tu valoración. Será revisada por nuestro equipo antes de su publicación.
-            </p>
-          ) : (
-            <form onSubmit={handleReview} className="space-y-3">
-              <div>
-                <label htmlFor="rev-name" className="block text-xs text-[#5A5A56] mb-1">Tu nombre</label>
-                <input
-                  id="rev-name"
-                  type="text"
-                  value={authorName}
-                  onChange={(e) => setAuthorName(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-sm"
-                />
-              </div>
-              <div>
-                <label htmlFor="rev-rating" className="block text-xs text-[#5A5A56] mb-1">Valoración</label>
-                <select
-                  id="rev-rating"
-                  value={rating}
-                  onChange={(e) => setRating(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-sm"
-                >
-                  <option value={5}>5 estrellas</option>
-                  <option value={4}>4 estrellas</option>
-                  <option value={3}>3 estrellas</option>
-                  <option value={2}>2 estrellas</option>
-                  <option value={1}>1 estrella</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="rev-comment" className="block text-xs text-[#5A5A56] mb-1">Comentario</label>
-                <textarea
-                  id="rev-comment"
-                  rows={3}
-                  value={comment}
-                  onChange={(e) => setComment(e.target.value)}
-                  className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-sm"
-                />
-              </div>
-              {reviewError && <p className="text-xs text-[#B91C1C]" role="alert">{reviewError}</p>}
-              <button
-                type="submit"
-                className="w-full py-2.5 bg-[#141413] text-white text-xs font-medium cursor-pointer hover:bg-[#2a2a27]"
-              >
-                Enviar reseña
-              </button>
-            </form>
-          )}
-        </div>
-      </section>
+      <ReviewList reviews={reviews} productId={product.id} />
 
       {/* FAQ Accordion */}
       <section className="mt-16 pt-12 border-t border-[#E5E5E0]">

@@ -115,6 +115,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "featured": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-01-1.webp",
+    "rating": 4.7,
+    "reviewCount": 124,
     "specs": [
       {
         "label": "Capacidad",
@@ -161,6 +163,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "featured": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-02-1.webp",
+    "rating": 4.8,
+    "reviewCount": 89,
     "specs": [
       {
         "label": "Presión",
@@ -206,6 +210,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "featured": true,
     "isNew": true,
     "imageUrl": "/src/assets/images/products/prod-03-1.webp",
+    "rating": 4.6,
+    "reviewCount": 42,
     "specs": [
       {
         "label": "Molinillo",
@@ -251,6 +257,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-04-1.webp",
+    "rating": 4.5,
+    "reviewCount": 67,
     "specs": [
       {
         "label": "Capacidad jarra",
@@ -294,6 +302,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-05-1.webp",
+    "rating": 4.4,
+    "reviewCount": 53,
     "specs": [
       {
         "label": "Potencia",
@@ -337,6 +347,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-06-1.webp",
+    "rating": 4.2,
+    "reviewCount": 38,
     "specs": [
       {
         "label": "Potencia",
@@ -381,6 +393,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isNew": true,
     "imageUrl": "/src/assets/images/products/prod-07-1.webp",
+    "rating": 4.8,
+    "reviewCount": 91,
     "specs": [
       {
         "label": "Capacidad",
@@ -424,6 +438,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-08-1.webp",
+    "rating": 4.6,
+    "reviewCount": 58,
     "specs": [
       {
         "label": "Capacidad bol",
@@ -470,6 +486,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "featured": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-09-1.webp",
+    "rating": 4.7,
+    "reviewCount": 156,
     "specs": [
       {
         "label": "Succión",
@@ -514,6 +532,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isNew": true,
     "imageUrl": "/src/assets/images/products/prod-10-1.webp",
+    "rating": 4.5,
+    "reviewCount": 87,
     "specs": [
       {
         "label": "Potencia",
@@ -557,6 +577,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-11-1.webp",
+    "rating": 4.3,
+    "reviewCount": 42,
     "specs": [
       {
         "label": "Succión",
@@ -600,6 +622,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-12-1.webp",
+    "rating": 4.4,
+    "reviewCount": 35,
     "specs": [
       {
         "label": "Potencia",
@@ -643,6 +667,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "pocas_unidades",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-13-1.webp",
+    "rating": 4.2,
+    "reviewCount": 28,
     "specs": [
       {
         "label": "Adherencia",
@@ -688,6 +714,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-14-1.webp",
+    "rating": 4.5,
+    "reviewCount": 52,
     "specs": [
       {
         "label": "Potencia",
@@ -731,6 +759,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-15-1.webp",
+    "rating": 4.3,
+    "reviewCount": 44,
     "specs": [
       {
         "label": "Potencia",
@@ -774,6 +804,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-16-1.webp",
+    "rating": 4.6,
+    "reviewCount": 78,
     "specs": [
       {
         "label": "Potencia",
@@ -818,6 +850,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isNew": true,
     "imageUrl": "/src/assets/images/products/prod-17-1.webp",
+    "rating": 4.4,
+    "reviewCount": 61,
     "specs": [
       {
         "label": "Capacidad extracción",
@@ -864,6 +898,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "featured": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-18-1.webp",
+    "rating": 4.7,
+    "reviewCount": 93,
     "specs": [
       {
         "label": "CADR",
@@ -907,6 +943,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-19-1.webp",
+    "rating": 4.5,
+    "reviewCount": 57,
     "specs": [
       {
         "label": "Depósito",
@@ -950,6 +988,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-20-1.webp",
+    "rating": 4.4,
+    "reviewCount": 49,
     "specs": [
       {
         "label": "Motor",
@@ -996,6 +1036,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "featured": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-21-1.webp",
+    "rating": 4.8,
+    "reviewCount": 112,
     "specs": [
       {
         "label": "Potencia",
@@ -1039,6 +1081,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-22-1.webp",
+    "rating": 4.6,
+    "reviewCount": 73,
     "specs": [
       {
         "label": "Temperatura",
@@ -1083,6 +1127,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isNew": true,
     "imageUrl": "/src/assets/images/products/prod-23-1.webp",
+    "rating": 4.5,
+    "reviewCount": 64,
     "specs": [
       {
         "label": "Autonomía",
@@ -1126,6 +1172,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-24-1.webp",
+    "rating": 4.3,
+    "reviewCount": 41,
     "specs": [
       {
         "label": "Potencia",
@@ -1169,6 +1217,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-25-1.webp",
+    "rating": 4.4,
+    "reviewCount": 58,
     "specs": [
       {
         "label": "Contenido",
@@ -1213,6 +1263,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "imageUrl": "/src/assets/images/products/prod-26-1.webp",
+    "rating": 4.7,
+    "reviewCount": 84,
     "specs": [
       {
         "label": "Capacidad",
@@ -1256,6 +1308,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-27-1.webp",
+    "rating": 4.5,
+    "reviewCount": 52,
     "specs": [
       {
         "label": "Contenido",
@@ -1299,6 +1353,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-28-1.webp",
+    "rating": 4.4,
+    "reviewCount": 37,
     "specs": [
       {
         "label": "Contenido",
@@ -1342,6 +1398,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "imageUrl": "/src/assets/images/products/prod-29-1.webp",
+    "rating": 4.2,
+    "reviewCount": 29,
     "specs": [
       {
         "label": "Puntadas",
@@ -1387,6 +1445,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "isOffer": true,
     "imageUrl": "/src/assets/images/products/prod-30-1.webp",
+    "rating": 4.6,
+    "reviewCount": 71,
     "specs": [
       {
         "label": "Potencia",
@@ -1457,6 +1517,8 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-32"
     ],
     "imageUrl": "/src/assets/images/products/prod-31-1.webp",
+    "rating": 4.8,
+    "reviewCount": 96,
     "gallery": [
       "/src/assets/images/products/prod-31-2.webp"
     ]
@@ -1504,6 +1566,8 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-01"
     ],
     "imageUrl": "/src/assets/images/products/prod-32-1.webp",
+    "rating": 4.7,
+    "reviewCount": 83,
     "gallery": [
       "/src/assets/images/products/prod-32-2.webp"
     ]

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeftRight, Plus } from 'lucide-react';
+import { ArrowLeftRight, Plus, Star } from 'lucide-react';
 import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
 import type { Product } from '../types';
 
@@ -77,6 +77,24 @@ export function ProductCard({
           <p className="mt-1.5 text-[13px] text-[#5A5A56] leading-relaxed line-clamp-2">
             {product.shortDescription}
           </p>
+        )}
+
+        {(product.rating !== undefined && product.reviewCount !== undefined) && (
+          <div className="mt-2 flex items-center gap-1.5 text-xs text-[#5A5A56]">
+            <div className="flex items-center gap-0.5 text-[#A6894E]" aria-label={`${product.rating} de 5 estrellas`}>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star
+                  key={i}
+                  className="w-3 h-3"
+                  fill={i < Math.round(product.rating!) ? 'currentColor' : 'none'}
+                  stroke="currentColor"
+                />
+              ))}
+            </div>
+            <span className="font-medium text-[#141413]">{product.rating.toFixed(1)}</span>
+            <span aria-hidden="true">·</span>
+            <span>({product.reviewCount} reseñas)</span>
+          </div>
         )}
 
         <div className="mt-auto pt-4 flex items-end justify-between gap-3 border-b border-[#E5E5E0] pb-4">
