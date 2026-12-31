@@ -116,7 +116,7 @@ export function AuthView({
         <button
           type="button"
           onClick={onNavigateToHome}
-          className="mt-4 text-xs font-medium text-[#A6894E] underline underline-offset-4 hover:text-[#876E3A] cursor-pointer"
+          className="mt-4 text-xs font-medium text-gold-text underline underline-offset-4 hover:text-gold-dark cursor-pointer"
         >
           Volver al catálogo
         </button>
@@ -170,7 +170,7 @@ export function AuthView({
           {!isLogin && (
             <div>
               <label htmlFor="auth-full-name" className="block text-xs font-medium text-[#141413] mb-1.5">
-                Nombre completo <span className="text-[#A6894E]" aria-hidden="true">*</span>
+                Nombre completo <span className="text-gold-text" aria-hidden="true">*</span>
               </label>
               <input
                 id="auth-full-name"
@@ -185,7 +185,7 @@ export function AuthView({
           )}
           <div>
             <label htmlFor="auth-email" className="block text-xs font-medium text-[#141413] mb-1.5">
-              Correo electrónico <span className="text-[#A6894E]" aria-hidden="true">*</span>
+              Correo electrónico <span className="text-gold-text" aria-hidden="true">*</span>
             </label>
             <input
               id="auth-email"
@@ -199,7 +199,7 @@ export function AuthView({
           </div>
           <div>
             <label htmlFor="auth-password" className="block text-xs font-medium text-[#141413] mb-1.5">
-              Contraseña <span className="text-[#A6894E]" aria-hidden="true">*</span>
+              Contraseña <span className="text-gold-text" aria-hidden="true">*</span>
             </label>
             <input
               id="auth-password"
@@ -215,7 +215,7 @@ export function AuthView({
           {isRegister && (
             <div>
               <label htmlFor="auth-confirm-password" className="block text-xs font-medium text-[#141413] mb-1.5">
-                Confirmar contraseña <span className="text-[#A6894E]" aria-hidden="true">*</span>
+                Confirmar contraseña <span className="text-gold-text" aria-hidden="true">*</span>
               </label>
               <input
                 id="auth-confirm-password"
@@ -247,7 +247,7 @@ export function AuthView({
               <button
                 type="button"
                 onClick={() => setMode('forgot')}
-                className="text-[#A6894E] font-medium underline underline-offset-2 hover:text-[#876E3A] cursor-pointer"
+                className="text-gold-text font-medium underline underline-offset-2 hover:text-gold-dark cursor-pointer"
               >
                 ¿Olvidaste tu contraseña?
               </button>

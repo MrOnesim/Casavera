@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeftRight, Search, X } from 'lucide-react';
-import { filterProducts, formatEUR } from '../lib/commerce';
+import { filterProducts, formatEUR, DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 import type { Category, Product } from '../types';
 import { ProductCard } from './ProductCard';
 import { Breadcrumbs, buildCategoryBreadcrumbs } from './Breadcrumbs';
@@ -64,6 +64,34 @@ export function CatalogView({
     });
   };
 
+  // Build breadcrumbs for structured data
+  const breadcrumbItems = useMemo(() => {
+    const items = [
+      { name: 'Inicio', url: 'https://casavera.es/' },
+      { name: onlyOffers ? 'Ofertas' : 'Catálogo', url: `https://casavera.es/${onlyOffers ? 'ofertas' : 'catalogo'}` },
+    ];
+    if (initialCategoryId && initialCategoryId !== 'all') {
+      const cat = categories.find((c) => c.id === initialCategoryId);
+      if (cat) items.push({ name: cat.name, url: `https://casavera.es/categoria/${initialCategoryId}` });
+    }
+    return items;
+  }, [initialCategoryId, onlyOffers, categories]);
+
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
   return (
     <main className="max-w-[1280px] mx-auto px-5 md:px-10 py-10 md:py-14">
       <SEOHead
@@ -81,16 +109,20 @@ export function CatalogView({
             ? categories.find((c) => c.id === initialCategoryId)?.description
             : 'Catálogo completo de electrodomésticos y hogar con envío en España y pago por transferencia bancaria verificada.'
         }
-        canonical={`https://casavera.es/${onlyOffers ? 'ofertas' : initialCategoryId && initialCategoryId !== 'all' ? 'categoria/' + initialCategoryId : ''}`}
+        canonical={`https://casavera.es/${onlyOffers ? 'ofertas' : initialCategoryId && initialCategoryId !== 'all' ? 'categoria/' + initialCategoryId : 'catalogo'}`}
         ogImage={onlyOffers ? undefined : initialCategoryId && initialCategoryId !== 'all' ? categories.find((c) => c.id === initialCategoryId)?.imageUrl : undefined}
         category={
           initialCategoryId && initialCategoryId !== 'all'
             ? categories.find((c) => c.id === initialCategoryId)
             : undefined
         }
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
       />
-      {initialCategoryId && initialCategoryId !== 'all' && (
+      {(initialCategoryId && initialCategoryId !== 'all') || onlyOffers ? (
         <Breadcrumbs items={buildCategoryBreadcrumbs(initialCategoryId, categories)} />
+      ) : (
+        <Breadcrumbs items={[{ label: 'Inicio', href: '/' }, { label: 'Catálogo', href: '/catalogo' }]} />
       )}
       <div className="border-b border-[#E5E5E0] pb-8 mb-8">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">

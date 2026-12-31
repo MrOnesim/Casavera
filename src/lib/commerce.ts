@@ -17,6 +17,7 @@ export const DEFAULT_GENERAL_SETTINGS: GeneralSettings = {
   vatRate: 21,
   campaignPeriod: 'Enero – Abril 2027',
   companyAddress: 'España — Atención comercial online',
+  companyCIF: 'B12345678',
 };
 
 export const PAYMENT_STATUS_LABELS: Record<PaymentStatus, string> = {

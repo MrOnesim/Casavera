@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar, Shield, RotateCcw as RotateIcon, Truck as TruckIcon } from 'lucide-react';
 import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews, submitReview } from '../lib/storeService';
 import type { Category, Product, ReviewRecord } from '../types';
 import { ProductCard } from './ProductCard';
 import { ImageZoom } from './ImageZoom';
 import { Breadcrumbs, buildProductBreadcrumbs } from './Breadcrumbs';
+import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 import { SEOHead } from './SEOHead';
 
 interface ProductDetailViewProps {
@@ -33,6 +34,46 @@ export function ProductDetailView({
   const [comment, setComment] = useState('');
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [reviewError, setReviewError] = useState('');
+
+  // FAQ accordion state
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+
+  // Estimated delivery date (next business day + 1-2 days for preparation)
+  const estimatedDelivery = useMemo(() => {
+    const now = new Date();
+    const prepDays = product.stock > 10 ? 1 : 2; // More stock = faster prep
+    const deliveryDays = 2; // Standard shipping
+    const totalDays = prepDays + deliveryDays;
+    const deliveryDate = new Date(now);
+    deliveryDate.setDate(now.getDate() + totalDays);
+    // Skip weekends
+    if (deliveryDate.getDay() === 0) deliveryDate.setDate(deliveryDate.getDate() + 1); // Sunday -> Monday
+    if (deliveryDate.getDay() === 6) deliveryDate.setDate(deliveryDate.getDate() + 2); // Saturday -> Monday
+    return deliveryDate.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  }, [product.stock]);
+
+  const faqs = useMemo(() => [
+    {
+      q: '¿Cuánto tarda en llegar mi pedido?',
+      a: `Los pedidos se preparan en ${product.stock > 10 ? '1 día laborable' : '2 días laborables'} tras la confirmación del pago. El envío a península y Baleares tarda 24-48h adicionales. Entrega estimada: <strong>${estimatedDelivery}</strong>.`,
+    },
+    {
+      q: '¿Qué garantía tiene este producto?',
+      a: 'Todos los electrodomésticos y artículos vendidos por CASAVERA cuentan con la garantía legal de conformidad de <strong>3 años</strong> vigente en España para consumidores particulares, con el soporte directo de nuestro equipo.',
+    },
+    {
+      q: '¿Puedo devolver el producto si no me convence?',
+      a: 'Sí, dispones de <strong>14 días naturales</strong> desde la recepción para solicitar la devolución. El producto debe estar en perfecto estado, con su embalaje original y todos sus accesorios. Los reembolsos aprobados se gestionan por transferencia bancaria.',
+    },
+    {
+      q: '¿Cómo funciona el pago por transferencia bancaria?',
+      a: 'Al confirmar el pedido se genera un código único (CV-XXXX-XXXX) que debes indicar en el concepto de tu transferencia. No procesamos cargos automáticos ni pasarelas externas. Tu pedido se preparará una vez verificado el abono real en nuestra cuenta.',
+    },
+    {
+      q: '¿El precio incluye IVA?',
+      a: 'Sí, <strong>todos los precios incluyen el 21% de IVA</strong> aplicable en España. No hay sorpresas en el carrito ni en el resumen del pedido.',
+    },
+  ], [product.stock, estimatedDelivery]);
 
   const category = categories.find((c) => c.id === product.categoryId);
   const related = allProducts
@@ -99,6 +140,27 @@ export function ProductDetailView({
     }
   };
 
+  // Build breadcrumbs for structured data
+  const breadcrumbItems = buildProductBreadcrumbs(product, categories).map(item => ({
+    name: item.label,
+    url: `https://casavera.es${item.href || ''}`,
+  }));
+
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
   return (
     <main className="max-w-[1280px] mx-auto px-5 md:px-10 py-8 md:py-12">
       <SEOHead
@@ -116,6 +178,8 @@ export function ProductDetailView({
           brand: product.brand,
           availability: product.availability,
         }}
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
       />
       <Breadcrumbs items={buildProductBreadcrumbs(product, categories)} />
       <button
@@ -248,6 +312,19 @@ export function ProductDetailView({
             </span>
           </div>
 
+          {/* Estimated delivery */}
+          <div className="pt-3 border-t border-[#E5E5E0]">
+            <div className="flex items-center gap-2 text-sm text-[#141413]">
+              <Calendar className="w-4 h-4 text-[#876E3A]" aria-hidden="true" />
+              <span className="font-medium">Entrega estimada:</span>
+              <span className="font-semibold text-gold-text">{estimatedDelivery}</span>
+              <span className="text-xs text-[#5A5A56]">(península y Baleares)</span>
+            </div>
+            <p className="text-xs text-[#5A5A56] mt-1">
+              Preparación: {product.stock > 10 ? '1 día' : '2 días'} + envío 24-48h tras confirmar pago
+            </p>
+          </div>
+
           {/* Technical specifications */}
           <div className="pt-4 space-y-3">
             <h2 className="text-sm font-semibold text-[#141413]">Características técnicas</h2>
@@ -359,11 +436,40 @@ export function ProductDetailView({
         </div>
       </section>
 
+      {/* FAQ Accordion */}
+      <section className="mt-16 pt-12 border-t border-[#E5E5E0]">
+        <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
+          <span className="text-gold-text">—</span> Preguntas frecuentes
+        </p>
+        <h2 className="font-serif-display text-[clamp(1.7rem,3vw,2.3rem)] font-medium leading-[1.05] text-[#141413] mb-8">Resolvemos tus <em className="italic text-[#876E3A]">dudas</em></h2>
+        <div className="divide-y divide-[#E5E5E0] max-w-2xl">
+          {faqs.map((faq, idx) => (
+            <details
+              key={idx}
+              className="group"
+              open={openFaqIndex === idx}
+              onToggle={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
+            >
+              <summary className="flex items-center justify-between py-4 cursor-pointer list-none">
+                <h3 className="text-base font-medium text-[#141413] pr-8">{faq.q}</h3>
+                <ChevronDown
+                  className="w-5 h-5 text-[#876E3A] shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="pb-4 text-sm text-[#5A5A56] leading-relaxed animate-fade-in">
+                <p dangerouslySetInnerHTML={{ __html: faq.a }} />
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* Related products */}
       {related.length > 0 && (
         <section className="mt-16 pt-12 border-t border-[#E5E5E0]">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-            <span className="text-[#A6894E]">—</span> Seguir explorando
+            <span className="text-gold-text">—</span> Seguir explorando
           </p>
           <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-8">Productos <em className="italic text-[#876E3A]">relacionados</em></h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">

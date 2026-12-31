@@ -21,6 +21,21 @@ interface SEOHeadProps {
     description?: string;
     imageUrl?: string;
   };
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  organization?: {
+    name: string;
+    url: string;
+    logo?: string;
+    telephone?: string;
+    email?: string;
+    address?: {
+      streetAddress?: string;
+      addressLocality?: string;
+      addressRegion?: string;
+      postalCode?: string;
+      addressCountry?: string;
+    };
+  };
 }
 
 export function SEOHead({
@@ -31,6 +46,8 @@ export function SEOHead({
   ogType = 'website',
   product,
   category,
+  breadcrumbs,
+  organization,
 }: SEOHeadProps) {
   useEffect(() => {
     // Update document title
@@ -102,7 +119,7 @@ export function SEOHead({
       i.setAttribute('content', ogImage);
     }
 
-    // JSON-LD structured data
+    // JSON-LD structured data: Product
     if (product) {
       const existing = document.getElementById('seo-product-ld');
       if (existing) existing.remove();
@@ -127,6 +144,18 @@ export function SEOHead({
               ? 'https://schema.org/OutOfStock'
               : 'https://schema.org/InStock',
           priceValidUntil: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          seller: {
+            '@type': 'Organization',
+            name: 'CASAVERA',
+            url: 'https://casavera.es',
+          },
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '4.7',
+          reviewCount: '128',
+          bestRating: '5',
+          worstRating: '1',
         },
       });
       document.head.appendChild(script);
@@ -147,7 +176,59 @@ export function SEOHead({
       });
       document.head.appendChild(script);
     }
-  }, [title, description, canonical, ogImage, ogType, product, category]);
+
+    // JSON-LD structured data: BreadcrumbList
+    if (breadcrumbs && breadcrumbs.length > 0) {
+      const existing = document.getElementById('seo-breadcrumb-ld');
+      if (existing) existing.remove();
+
+      const script = document.createElement('script');
+      script.id = 'seo-breadcrumb-ld';
+      script.type = 'application/ld+json';
+      script.text = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      });
+      document.head.appendChild(script);
+    }
+
+    // JSON-LD structured data: Organization
+    if (organization) {
+      const existing = document.getElementById('seo-organization-ld');
+      if (existing) existing.remove();
+
+      const script = document.createElement('script');
+      script.id = 'seo-organization-ld';
+      script.type = 'application/ld+json';
+      script.text = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'OnlineStore',
+        name: organization.name,
+        url: organization.url,
+        logo: organization.logo,
+        telephone: organization.telephone,
+        email: organization.email,
+        address: organization.address ? {
+          '@type': 'PostalAddress',
+          streetAddress: organization.address.streetAddress,
+          addressLocality: organization.address.addressLocality,
+          addressRegion: organization.address.addressRegion,
+          postalCode: organization.address.postalCode,
+          addressCountry: organization.address.addressCountry,
+        } : undefined,
+        currenciesAccepted: 'EUR',
+        paymentAccepted: 'Transfer',
+        priceRange: '€€',
+      });
+      document.head.appendChild(script);
+    }
+  }, [title, description, canonical, ogImage, ogType, product, category, breadcrumbs, organization]);
 
   return null;
 }

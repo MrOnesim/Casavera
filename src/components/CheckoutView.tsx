@@ -1,5 +1,5 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Check, Copy, Upload } from 'lucide-react';
+import { Check, Copy, Upload, ShieldCheck, Truck, RotateCcw, UserCheck } from 'lucide-react';
 import {
   calculateCartTotals,
   formatEUR,
@@ -265,6 +265,15 @@ export function CheckoutView({
     );
   }
 
+  const steps = [
+    { n: 1, label: 'Datos', short: 'Personales', icon: null },
+    { n: 2, label: 'Dirección', short: 'Entrega', icon: null },
+    { n: 3, label: 'Resumen', short: 'Pedido', icon: null },
+    { n: 4, label: 'Pago', short: 'Método', icon: null },
+    { n: 5, label: 'Justificante', short: 'Pago', icon: null },
+    { n: 6, label: 'Confirmado', short: 'Pedido', icon: null },
+  ];
+
   return (
     <main className="max-w-[1040px] mx-auto px-5 md:px-10 py-10 md:py-14">
       <div className="border-b border-[#E5E5E0] pb-6 mb-10">
@@ -275,28 +284,63 @@ export function CheckoutView({
           {step <= 4 ? 'Finalizar pedido' : step === 5 ? 'Transferencia y justificante' : 'Justificante recibido'}
         </h1>
 
-        {step <= 4 && (
-          <ol className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            {[
-              { n: 1, label: '01. Datos personales' },
-              { n: 2, label: '02. Dirección de entrega' },
-              { n: 3, label: '03. Resumen del pedido' },
-              { n: 4, label: '04. Método de pago' },
-            ].map((s) => (
-              <li
-                key={s.n}
-                className={`py-2.5 border-b-2 ${
+        {/* Enhanced Progress Indicator */}
+        <div className="mt-6 relative">
+          {/* Connector line */}
+          <div className="absolute top-4 left-0 right-0 h-0.5 bg-[#E5E5E0] z-0" />
+          <div className="absolute top-4 left-0 h-0.5 bg-[#A6894E] z-0" style={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }} />
+
+          <ol className="relative z-10 flex items-start justify-between">
+            {steps.map((s) => (
+              <li key={s.n} className="flex flex-col items-center w-full">
+                <div className={`relative w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold transition-all ${
                   step === s.n
-                    ? 'border-[#A6894E] text-[#141413] font-semibold'
+                    ? 'border-[#A6894E] bg-[#A6894E] text-white'
                     : step > s.n
-                    ? 'border-[#141413] text-[#141413]'
-                    : 'border-[#E5E5E0] text-[#5A5A56]'
-                }`}
-              >
-                {s.label}
+                    ? 'border-[#141413] bg-[#141413] text-white'
+                    : 'border-[#E5E5E0] bg-white text-[#5A5A56]'
+                }`}>
+                  {step > s.n && <Check className="w-4 h-4" />}
+                  {step === s.n && step <= 4 && <span>{s.n}</span>}
+                  {step === s.n && step > 4 && <Check className="w-4 h-4" />}
+                </div>
+                <div className="mt-2 text-center text-[10px] leading-tight">
+                  <span className={`block font-medium ${step <= s.n ? 'text-[#141413]' : 'text-[#5A5A56]'}`}>
+                    {s.label}
+                  </span>
+                  <span className="text-[#5A5A56]">{s.short}</span>
+                </div>
               </li>
             ))}
           </ol>
+        </div>
+
+        {/* Security reassurance for payment steps */}
+        {(step === 4 || step === 5) && (
+          <div className="mt-6 p-4 bg-[#F6F6F4] border border-[#E5E5E0] rounded-lg">
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[#A6894E]/10 flex items-center justify-center">
+                <ShieldCheck className="w-4 h-4 text-[#876E3A]" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="font-medium text-[#141413] text-sm">Compra segura y verificada</p>
+                <p className="text-xs text-[#5A5A56] mt-1 leading-relaxed">
+                  Tu transferencia es verificada manualmente por nuestro equipo. No procesamos cargos automáticos ni usamos pasarelas externas.
+                  <strong>Garantía legal 3 años</strong> · <strong>Devolución 14 días</strong> · <strong>Envío asegurado</strong>
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Guest checkout notice */}
+        {step === 1 && (
+          <div className="mt-4 p-3 bg-white border border-[#E5E5E0] rounded-lg">
+            <div className="flex items-center gap-2 text-xs text-[#5A5A56]">
+              <UserCheck className="w-3.5 h-3.5 text-[#876E3A]" aria-hidden="true" />
+              <span>Compra como invitado: no es necesario crear una cuenta. Solo necesitamos tus datos para el envío y la factura.</span>
+            </div>
+          </div>
         )}
       </div>
 

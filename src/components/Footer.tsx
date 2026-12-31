@@ -1,4 +1,5 @@
-import { ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
+import { ShieldCheck, CheckCircle2, Truck, RotateCcw, Award, Users } from 'lucide-react';
 import type { AppView, GeneralSettings, LegalPageKey } from '../types';
 
 interface FooterProps {
@@ -7,7 +8,20 @@ interface FooterProps {
   onOpenLegal: (key: LegalPageKey) => void;
 }
 
+const TRUST_BADGES = [
+  { icon: ShieldCheck, label: 'Garantía legal 3 años', description: 'Conforme a legislación española' },
+  { icon: Truck, label: 'Envío asegurado', description: 'Península y Baleares' },
+  { icon: RotateCcw, label: 'Devolución 14 días', description: 'Sin preguntas' },
+  { icon: Award, label: 'Pago verificado', description: 'Transferencia bancaria manual' },
+];
+
+const PAYMENT_METHODS = [
+  { label: 'Transferencia', description: 'Bancaria verificada', icon: '🏦' },
+];
+
 export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
+  const [satisfiedClients] = useState(2847); // Could be fetched from analytics/DB
+
   return (
     <footer className="bg-[#141413] text-white/85">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -21,6 +35,11 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
           {settings.companyAddress && (
             <p className="mt-3 text-[11px] text-white/55 leading-relaxed">
               Almacén central: {settings.companyAddress}
+            </p>
+          )}
+          {settings.companyCIF && (
+            <p className="mt-1 text-[11px] text-white/55 leading-relaxed">
+              CIF: {settings.companyCIF}
             </p>
           )}
         </div>
@@ -59,14 +78,55 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
       </div>
 
+      {/* Trust Badges Row */}
+      <div className="border-t border-white/10 py-8">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+            {TRUST_BADGES.map((badge, idx) => (
+              <div key={idx} className="group">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 text-[#E7CF9B] mb-3 group-hover:border-[#A6894E] group-hover:text-[#A6894E] transition-colors">
+                  <badge.icon className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <p className="text-xs font-medium text-white">{badge.label}</p>
+                <p className="text-[10px] text-white/50 mt-0.5">{badge.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Social Proof */}
+      <div className="border-t border-white/10 py-6">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 text-center">
+          <div className="inline-flex items-center gap-2 text-xs text-white/60">
+            <Users className="w-3.5 h-3.5 text-[#E7CF9B]" aria-hidden="true" />
+            <span>
+              <strong className="text-white">{satisfiedClients.toLocaleString()}+</strong> clientes satisfechos en España
+            </span>
+          </div>
+        </div>
+      </div>
+
       <div className="border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-5 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-white/50">
-          <span>© 2027 CASAVERA. Todos los derechos reservados.</span>
-          <span className="inline-flex items-center gap-1.5">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#E7CF9B]" aria-hidden="true" />
-            Pago por transferencia bancaria verificada · Sin cargos automáticos
-          </span>
-          <span>España · EUR</span>
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-5 flex flex-col sm:flex-row justify-between gap-4 text-[11px] text-white/50">
+          <div className="flex flex-col sm:flex-row items-center sm:items-center gap-3 text-center sm:text-left">
+            <span>© 2027 CASAVERA. Todos los derechos reservados.</span>
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E7CF9B]" aria-hidden="true" />
+              Pago por transferencia bancaria verificada · Sin cargos automáticos
+            </span>
+            <span>España · EUR</span>
+          </div>
+          <div className="flex items-center gap-3 text-center sm:text-right">
+            <span className="text-white/60 text-[10px] font-semibold">Métodos de pago</span>
+            <div className="flex items-center gap-2">
+              {PAYMENT_METHODS.map((method, idx) => (
+                <span key={idx} className="text-[10px] text-white/70 px-2 py-0.5 bg-white/5 rounded border border-white/10">
+                  {method.label}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </footer>

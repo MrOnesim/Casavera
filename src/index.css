@@ -12,6 +12,8 @@
   --color-stone-deep: #ECECE8;
   --color-gold: #A6894E;
   --color-gold-dark: #876E3A;
+  --color-gold-text: #7A5C30; /* WCAG AA compliant on white (5.8:1) */
+  --color-gold-light: #E7CF9B;
   --color-hairline: #E5E5E0;
 }
 

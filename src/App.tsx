@@ -5,6 +5,7 @@ const AdminPanel = lazy(() =>
 );
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogView } from './components/CatalogView';
+import { ChatButton } from './components/ChatButton';
 import { CookieBanner } from './components/CookieBanner';
 import { CheckoutView } from './components/CheckoutView';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -415,6 +416,8 @@ export default function App() {
             {toast}
           </div>
         )}
+
+        <ChatButton settings={{ supportPhone: generalSettings.supportPhone, supportEmail: generalSettings.supportEmail }} />
 
         <CookieBanner />
       </div>

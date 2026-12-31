@@ -108,6 +108,7 @@ export interface GeneralSettings {
   vatRate: number;
   campaignPeriod?: string;
   companyAddress?: string;
+  companyCIF?: string;
   updatedAt?: unknown;
 }
 

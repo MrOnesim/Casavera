@@ -6,6 +6,8 @@ import { subscribeNewsletter } from '../lib/storeService';
 import type { AppView, Category, GeneralSettings, Product } from '../types';
 import { ProductCard } from './ProductCard';
 import { Reveal } from './Reveal';
+import { SEOHead } from './SEOHead';
+import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 
 interface HomeViewProps {
   categories: Category[];
@@ -69,8 +71,36 @@ export function HomeView({
     }
   };
 
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: settings.supportPhone || DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: settings.supportEmail || DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: settings.companyAddress || DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
+  const breadcrumbItems = [
+    { name: 'Inicio', url: 'https://casavera.es/' },
+  ];
+
   return (
     <main>
+      <SEOHead
+        title="CASAVERA — Electrodomésticos y Hogar en España"
+        description="Tienda online española especializada en electrodomésticos, pequeños aparatos de cocina, climatización, cuidado personal y soluciones de almacenamiento con IVA incluido."
+        canonical="https://casavera.es/"
+        ogImage={HERO_IMAGE_URL}
+        ogType="website"
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
+      />
       {/* Hero — full-bleed background image, editorial overlay */}
       <section className="relative overflow-hidden border-b border-[#E5E5E0] bg-[#141413]">
         <div className="absolute inset-0" aria-hidden="true">
