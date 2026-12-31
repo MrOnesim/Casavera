@@ -4,6 +4,9 @@ import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews, submitReview } from '../lib/storeService';
 import type { Category, Product, ReviewRecord } from '../types';
 import { ProductCard } from './ProductCard';
+import { ImageZoom } from './ImageZoom';
+import { Breadcrumbs, buildProductBreadcrumbs } from './Breadcrumbs';
+import { SEOHead } from './SEOHead';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -98,6 +101,23 @@ export function ProductDetailView({
 
   return (
     <main className="max-w-[1280px] mx-auto px-5 md:px-10 py-8 md:py-12">
+      <SEOHead
+        title={`${product.name} | CASAVERA`}
+        description={product.shortDescription || product.longDescription || `Compra ${product.name} al mejor precio en CASAVERA. Envío en España y pago por transferencia bancaria verificada.`}
+        canonical={`https://casavera.es/producto/${product.id}`}
+        ogImage={product.imageUrl}
+        ogType="product"
+        product={{
+          name: product.name,
+          sku: product.sku,
+          price: product.price,
+          imageUrl: product.imageUrl,
+          shortDescription: product.shortDescription,
+          brand: product.brand,
+          availability: product.availability,
+        }}
+      />
+      <Breadcrumbs items={buildProductBreadcrumbs(product, categories)} />
       <button
         type="button"
         onClick={onBack}
@@ -111,12 +131,7 @@ export function ProductDetailView({
         {/* Gallery */}
         <div className="lg:col-span-7 space-y-3">
           <div className="bg-[#F6F6F4] aspect-[4/3] overflow-hidden">
-            <img
-              src={mainImage}
-              alt={product.name}
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
+            <ImageZoom src={mainImage} alt={product.name} />
           </div>
           {galleryImages.length > 1 && (
             <div

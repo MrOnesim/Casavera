@@ -3,6 +3,8 @@ import { ArrowLeftRight, Search, X } from 'lucide-react';
 import { filterProducts, formatEUR } from '../lib/commerce';
 import type { Category, Product } from '../types';
 import { ProductCard } from './ProductCard';
+import { Breadcrumbs, buildCategoryBreadcrumbs } from './Breadcrumbs';
+import { SEOHead } from './SEOHead';
 
 interface CatalogViewProps {
   categories: Category[];
@@ -64,6 +66,32 @@ export function CatalogView({
 
   return (
     <main className="max-w-[1280px] mx-auto px-5 md:px-10 py-10 md:py-14">
+      <SEOHead
+        title={
+          onlyOffers
+            ? 'Ofertas especiales | CASAVERA'
+            : initialCategoryId && initialCategoryId !== 'all'
+            ? `${categories.find((c) => c.id === initialCategoryId)?.name} | CASAVERA`
+            : 'Catálogo CASAVERA | Electrodomésticos y Hogar'
+        }
+        description={
+          onlyOffers
+            ? 'Descubre nuestra selección de productos con descuento. Envío en España y pago por transferencia bancaria verificada.'
+            : initialCategoryId && initialCategoryId !== 'all'
+            ? categories.find((c) => c.id === initialCategoryId)?.description
+            : 'Catálogo completo de electrodomésticos y hogar con envío en España y pago por transferencia bancaria verificada.'
+        }
+        canonical={`https://casavera.es/${onlyOffers ? 'ofertas' : initialCategoryId && initialCategoryId !== 'all' ? 'categoria/' + initialCategoryId : ''}`}
+        ogImage={onlyOffers ? undefined : initialCategoryId && initialCategoryId !== 'all' ? categories.find((c) => c.id === initialCategoryId)?.imageUrl : undefined}
+        category={
+          initialCategoryId && initialCategoryId !== 'all'
+            ? categories.find((c) => c.id === initialCategoryId)
+            : undefined
+        }
+      />
+      {initialCategoryId && initialCategoryId !== 'all' && (
+        <Breadcrumbs items={buildCategoryBreadcrumbs(initialCategoryId, categories)} />
+      )}
       <div className="border-b border-[#E5E5E0] pb-8 mb-8">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
           <span className="text-[#A6894E]">N°01</span> — {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}

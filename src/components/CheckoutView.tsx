@@ -10,12 +10,14 @@ import {
 } from '../lib/commerce';
 import { createOrderWithTracking, submitPaymentReceipt } from '../lib/storeService';
 import type { BankSettings, CartItem, GeneralSettings, Promotion } from '../types';
+import type { User } from '@supabase/supabase-js';
 
 interface CheckoutViewProps {
   items: CartItem[];
   settings: GeneralSettings;
   bankSettings: BankSettings | null;
   appliedPromo: Promotion | null;
+  user?: User | null;
   onOrderCreated: (orderCode: string) => void;
   onClearCart: () => void;
   onGoTracking: (orderCode: string) => void;
@@ -37,6 +39,7 @@ export function CheckoutView({
   settings,
   bankSettings,
   appliedPromo,
+  user,
   onOrderCreated,
   onClearCart,
   onGoTracking,
@@ -46,8 +49,8 @@ export function CheckoutView({
   const [idempotencyKey] = useState(() => `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
 
   // Step 1: Personal
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
+  const [fullName, setFullName] = useState(user?.user_metadata?.full_name ?? '');
+  const [email, setEmail] = useState(user?.email ?? '');
   const [phone, setPhone] = useState('');
 
   // Step 2: Address

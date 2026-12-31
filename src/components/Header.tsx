@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, Phone, ShieldCheck, ShoppingBag, Truck, X } from 'lucide-react';
+import { Menu, Phone, ShieldCheck, ShoppingBag, Truck, X, User, LogOut } from 'lucide-react';
 import type { AppView, GeneralSettings } from '../types';
 
 interface HeaderProps {
@@ -8,6 +8,10 @@ interface HeaderProps {
   settings: GeneralSettings;
   onNavigate: (view: AppView) => void;
   onOpenCart: () => void;
+  user?: { email?: string | null } | null;
+  authReady?: boolean;
+  onLogin: () => void;
+  onLogout: () => void;
 }
 
 const NAV_ITEMS: Array<{ view: AppView; label: string }> = [
@@ -18,7 +22,17 @@ const NAV_ITEMS: Array<{ view: AppView; label: string }> = [
   { view: 'admin', label: 'Admin' },
 ];
 
-export function Header({ currentView, cartCount, settings, onNavigate, onOpenCart }: HeaderProps) {
+export function Header({
+  currentView,
+  cartCount,
+  settings,
+  onNavigate,
+  onOpenCart,
+  user,
+  authReady,
+  onLogin,
+  onLogout,
+}: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNav = (view: AppView) => {
@@ -83,6 +97,66 @@ export function Header({ currentView, cartCount, settings, onNavigate, onOpenCar
               </button>
             );
           })}
+          {!authReady && (
+            <span className="text-[10px] text-[#5A5A56]">Cargando…</span>
+          )}
+          {authReady && !user ? (
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('auth');
+                setMobileOpen(false);
+              }}
+              className="relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E] hover:text-[#141413]"
+            >
+              <span className="mr-1 align-super text-[9px] font-semibold tracking-wide text-[#A6894E]">06</span>
+              Iniciar sesión
+            </button>
+          ) : null}
+          {user ? (
+            <div className="relative group">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate('account');
+                  setMobileOpen(false);
+                }}
+                className="relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E] hover:text-[#141413] flex items-center gap-2"
+              >
+                <span className="mr-1 align-super text-[9px] font-semibold tracking-wide text-[#A6894E]">06</span>
+                <span className="hidden md:inline">Mi cuenta</span>
+                <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] bg-[#A6894E]/10 text-[#876E3A]">
+                  <User className="h-3 w-3" aria-hidden="true" />
+                </span>
+              </button>
+              <nav
+                aria-label="Menú de cuenta"
+                className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E5E0] rounded-lg shadow-lg py-2 hidden group-hover:block z-50"
+              >
+                <a
+                  href="#"
+                  className="block px-4 py-2 text-xs text-[#141413] hover:bg-[#F6F6F4] cursor-pointer"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('account');
+                    setMobileOpen(false);
+                  }}
+                >
+                  Mi perfil
+                </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onLogout();
+                    setMobileOpen(false);
+                  }}
+                  className="w-full text-left px-4 py-2 text-xs text-[#141413] hover:bg-[#F6F6F4] cursor-pointer"
+                >
+                  Cerrar sesión
+                </button>
+              </nav>
+            </div>
+          ) : null}
         </nav>
 
         {/* Zone 3: 1 primary action (Shopping Bag) + mobile menu toggle */}
@@ -128,6 +202,50 @@ export function Header({ currentView, cartCount, settings, onNavigate, onOpenCar
               <span className="font-serif-display text-xl">{item.label}</span>
             </button>
           ))}
+          {!authReady && (
+            <div className="py-3 px-2 text-[10px] text-[#5A5A56] border-b border-[#F1F1EE]">
+              Cargando sesión…
+            </div>
+          )}
+          {authReady && !user && (
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate('auth');
+                setMobileOpen(false);
+              }}
+              className="flex items-baseline gap-3 text-left py-3 px-2 border-b border-[#F1F1EE] last:border-b-0 cursor-pointer text-[#141413]"
+            >
+              <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">06</span>
+              <span className="font-serif-display text-xl">Iniciar sesión</span>
+            </button>
+          )}
+          {user && (
+            <div className="py-3 px-2 border-b border-[#F1F1EE]">
+              <button
+                type="button"
+                onClick={() => {
+                  onNavigate('account');
+                  setMobileOpen(false);
+                }}
+                className="flex items-baseline gap-3 text-left py-3 px-2 border-b border-[#F1F1EE] last:border-b-0 cursor-pointer text-[#141413]"
+              >
+                <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">06</span>
+                <span className="font-serif-display text-xl">Mi cuenta</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onLogout();
+                  setMobileOpen(false);
+                }}
+                className="flex items-baseline gap-3 text-left py-3 px-2 cursor-pointer text-[#141413]"
+              >
+                <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">07</span>
+                <span className="font-serif-display text-xl">Cerrar sesión</span>
+              </button>
+            </div>
+          )}
         </nav>
       )}
       </header>

@@ -5,13 +5,17 @@ const AdminPanel = lazy(() =>
 );
 import { CartDrawer } from './components/CartDrawer';
 import { CatalogView } from './components/CatalogView';
+import { CookieBanner } from './components/CookieBanner';
 import { CheckoutView } from './components/CheckoutView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HomeView } from './components/HomeView';
+import { AuthView } from './components/AuthView';
 import { ContactView, LegalView } from './components/LegalContactView';
+import { NotFoundView } from './components/NotFoundView';
 import { ProductDetailView } from './components/ProductDetailView';
+import { SkeletonCatalogHeader, SkeletonProductCard } from './components/SkeletonLoader';
 import { TrackingView } from './components/TrackingView';
 import { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } from './data/catalog';
 import { calculateCartTotals, DEFAULT_GENERAL_SETTINGS } from './lib/commerce';
@@ -54,6 +58,7 @@ export default function App() {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [trackingCode, setTrackingCode] = useState('');
   const [legalPage, setLegalPage] = useState<LegalPageKey>('aviso-legal');
+  const [isLoading, setIsLoading] = useState(true);
 
   const [categories, setCategories] = useState<Category[]>(INITIAL_CATEGORIES);
   const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
@@ -188,6 +193,13 @@ export default function App() {
   return (
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col bg-white text-[#141413]">
+        {/* Skip to content link for accessibility */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#A6894E] focus:text-white focus:rounded"
+        >
+          Saltar al contenido principal
+        </a>
         <Header
           currentView={view}
           cartCount={totalItems}
@@ -200,10 +212,23 @@ export default function App() {
             navigate(v);
           }}
           onOpenCart={() => setCartOpen(true)}
+          user={user}
+          authReady={authReady}
+          onLogin={() => navigate('home')}
+          onLogout={() => {
+            navigate('home');
+            showToast('Sesión cerrada');
+          }}
         />
 
-        <div className="flex-1">
-          {view === 'home' && (
+        <div className="flex-1" id="main-content">
+          {isLoading && (
+            <>
+              <SkeletonCatalogHeader />
+              <SkeletonProductCard count={6} />
+            </>
+          )}
+          {!isLoading && view === 'home' && (
             <HomeView
               categories={categories}
               products={products}
@@ -276,6 +301,7 @@ export default function App() {
               settings={generalSettings}
               bankSettings={bankSettings}
               appliedPromo={appliedPromo}
+              user={user}
               onOrderCreated={(code) => {
                 setTrackingCode(code);
                 showToast(`Pedido ${code} creado`);
@@ -293,6 +319,39 @@ export default function App() {
           )}
 
           {view === 'tracking' && <TrackingView initialCode={trackingCode} />}
+
+          {view === 'auth' && (
+            <AuthView
+              user={user}
+              authReady={authReady}
+              onLogin={() => navigate('home')}
+              onLogout={() => {
+                navigate('home');
+                showToast('Sesión cerrada');
+              }}
+              onNavigateToHome={() => navigate('home')}
+            />
+          )}
+
+          {view === 'account' && (
+            <AuthView
+              user={user}
+              authReady={authReady}
+              onLogin={() => navigate('home')}
+              onLogout={() => {
+                navigate('home');
+                showToast('Sesión cerrada');
+              }}
+              onNavigateToHome={() => navigate('home')}
+            />
+          )}
+
+          {view === 'not-found' && (
+            <NotFoundView
+              settings={generalSettings}
+              onNavigate={navigate}
+            />
+          )}
 
           {view === 'contact' && <ContactView settings={generalSettings} />}
 
@@ -356,6 +415,8 @@ export default function App() {
             {toast}
           </div>
         )}
+
+        <CookieBanner />
       </div>
     </ErrorBoundary>
   );

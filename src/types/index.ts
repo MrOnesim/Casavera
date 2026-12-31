@@ -235,7 +235,10 @@ export type AppView =
   | 'tracking'
   | 'contact'
   | 'legal'
-  | 'admin';
+  | 'auth'
+  | 'account'
+  | 'admin'
+  | 'not-found';
 
 export type LegalPageKey =
   | 'aviso-legal'
