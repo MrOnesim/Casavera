@@ -27,9 +27,12 @@ interface CountUpProps {
 
 const defaultFormat = (value: number) => value.toLocaleString();
 
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
 /**
- * CountUp component that animates a number from start to end when it enters the viewport.
- * Uses IntersectionObserver for scroll-triggered animation with reduced-motion support.
+ * Animates a number from `start` to `end` once it enters the viewport.
+ * The final value is always shown: it is never reset to `start` after the
+ * animation, and it re-animates only when `end` or `start` changes.
  */
 export function CountUp({
   end,
@@ -44,108 +47,64 @@ export function CountUp({
   rootMargin = '0px 0px -10% 0px',
   threshold = 0.1,
 }: CountUpProps) {
-  const [count, setCount] = useState(start);
+  const [count, setCount] = useState(end);
   const [isVisible, setIsVisible] = useState(!animateOnScroll);
-  const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef<HTMLSpanElement>(null);
-  const animationFrameRef = useRef<number | null>(null);
 
-  // Easing function for smooth animation (ease-out cubic)
-  const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
-
+  // Step 1: detect when the element is on screen (one-shot).
   useEffect(() => {
-    if (!animateOnScroll) {
-      setIsVisible(true);
-      return;
-    }
-
+    if (!animateOnScroll || isVisible) return;
     const el = elementRef.current;
     if (!el) return;
 
-    // Check for reduced motion preference
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
-
-    if (!('IntersectionObserver' in window)) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
       setIsVisible(true);
       return;
     }
 
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setIsVisible(true);
-            setHasAnimated(true);
-            io.disconnect();
-          }
-        });
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          io.disconnect();
+        }
       },
       { rootMargin, threshold }
     );
-
     io.observe(el);
     return () => io.disconnect();
-  }, [animateOnScroll, hasAnimated, rootMargin, threshold]);
+  }, [animateOnScroll, isVisible, rootMargin, threshold]);
 
+  // Step 2: run the animation once visible; always end on the exact target value.
   useEffect(() => {
-    if (!isVisible || hasAnimated) return;
+    if (!isVisible) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setCount(end);
+      return;
+    }
+
+    let frame: number | null = null;
     const startTime = performance.now() + delay;
+    setCount(start);
 
-    const animate = (currentTime: number) => {
-      const elapsed = currentTime - startTime;
-
-      if (elapsed < 0) {
-        animationFrameRef.current = requestAnimationFrame(animate);
-        return;
-      }
-
-      const progress = Math.min(elapsed / duration, 1);
-      const easedProgress = easeOutCubic(progress);
-      const currentValue = start + (end - start) * easedProgress;
-
-      setCount(Math.floor(currentValue));
-
-      if (progress < 1) {
-        animationFrameRef.current = requestAnimationFrame(animate);
-      } else {
-        setCount(end);
-        setHasAnimated(true);
-      }
+    const tick = (now: number) => {
+      const progress = Math.min(Math.max(now - startTime, 0) / duration, 1);
+      setCount(progress >= 1 ? end : Math.floor(start + (end - start) * easeOutCubic(progress)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
     };
-
-    animationFrameRef.current = requestAnimationFrame(animate);
+    frame = requestAnimationFrame(tick);
 
     return () => {
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-      }
+      if (frame !== null) cancelAnimationFrame(frame);
     };
-  }, [isVisible, start, end, duration, delay, hasAnimated]);
-
-  // Reset animation if end value changes (for dynamic data)
-  useEffect(() => {
-    if (hasAnimated) {
-      setHasAnimated(false);
-      setCount(start);
-      setIsVisible(false);
-      // Trigger re-animation
-      setTimeout(() => setIsVisible(true), 0);
-    }
-  }, [end, start, hasAnimated]);
+  }, [isVisible, start, end, duration, delay]);
 
   return (
-    <span
-      ref={elementRef}
-      className={`count-up ${className}`}
-      aria-live="polite"
-      aria-atomic="true"
-    >
-      {prefix}{format(count)}{suffix}
+    <span ref={elementRef} className={`count-up ${className}`} aria-live="polite" aria-atomic="true">
+      {prefix}
+      {format(count)}
+      {suffix}
     </span>
   );
 }
