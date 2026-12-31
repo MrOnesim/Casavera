@@ -14,7 +14,7 @@ interface LazyImageProps {
 /**
  * LazyImage component using IntersectionObserver for efficient image loading.
  * - Supports priority loading for above-the-fold images
- * - Provides blur-up placeholder effect
+ * - Provides smooth blur-up placeholder effect using a tiny base64 placeholder
  * - Handles loading states and errors gracefully
  * - Uses native lazy loading as fallback
  */
@@ -73,25 +73,26 @@ export function LazyImage({
     onError?.();
   };
 
-  // Generate a low-quality placeholder if not provided
-  const placeholderSrc = placeholder || src;
+  // Use provided placeholder or a tiny transparent base64 SVG as placeholder
+  // This avoids loading the full image as a blurred placeholder
+  const placeholderSrc = placeholder || 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"%3E%3Crect fill="%23F6F6F4" width="20" height="20"/%3E%3C/svg%3E';
 
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ position: 'relative' }}>
-      {/* Blur-up placeholder */}
+      {/* Blur-up placeholder - shows a tiny base64 SVG stretched and blurred */}
       {!isLoaded && !hasError && (
         <img
           src={placeholderSrc}
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
             isLoaded ? 'opacity-0' : 'opacity-100'
-          } ${isInView ? 'blur-md' : 'blur-[20px]'}`}
-          style={{ filter: isLoaded ? 'none' : 'blur(20px)' }}
+          } blur-[20px]`}
+          style={{ filter: 'blur(20px)' }}
         />
       )}
 
-      {/* Actual image */}
+      {/* Actual image - fades in when loaded */}
       {isInView && (
         <img
           ref={imgRef}
@@ -101,7 +102,7 @@ export function LazyImage({
           sizes={sizes}
           onLoad={handleLoad}
           onError={handleError}
-          className={`w-full h-full object-cover transition-opacity duration-500 ${
+          className={`w-full h-full object-cover transition-opacity duration-700 ease-out ${
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
         />
@@ -180,12 +181,13 @@ export function ResponsiveImage({
 
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ position: 'relative' }}>
+      {/* Placeholder - solid color with blur, no image loading */}
       {!isLoaded && !hasError && (
         <div
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
             isLoaded ? 'opacity-0' : 'opacity-100'
-          } ${isInView ? 'blur-md' : 'blur-[20px]'}`}
-          style={{ filter: isLoaded ? 'none' : 'blur(20px)', backgroundColor: '#F6F6F4' }}
+          } blur-[20px}`}
+          style={{ filter: 'blur(20px)', backgroundColor: '#F6F6F4' }}
         />
       )}
 
@@ -202,7 +204,7 @@ export function ResponsiveImage({
             sizes={sizes}
             onLoad={handleLoad}
             onError={handleError}
-            className={`w-full h-full object-cover transition-opacity duration-500 ${
+            className={`w-full h-full object-cover transition-opacity duration-700 ease-out ${
               isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
