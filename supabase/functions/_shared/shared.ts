@@ -64,35 +64,107 @@ export function matchesMagicBytes(buffer: Uint8Array, mimeType: string): boolean
   return false;
 }
 
-// Verifies the caller's Supabase access token and checks the admins allowlist
-// (same rule as public.is_admin(), applied through the service-role client).
+// ── Single-password admin sessions ──────────────────────────────────────────
+// There is NO admin user account / email anywhere. Access is granted by one
+// password verified server-side (admin-login function) which issues a short
+// HMAC-signed JWT (HS256, keyed with the service-role secret that only exists
+// inside Edge Functions). All admin operations go through admin-api, which
+// re-verifies this token on every call and then uses the service role.
+
+function base64UrlEncode(data: Uint8Array): string {
+  let s = '';
+  for (const b of data) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function base64UrlDecode(s: string): Uint8Array {
+  const b64 = s.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+  const bin = atob(padded);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+async function hmacKey(): Promise<CryptoKey> {
+  const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
+  return crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign', 'verify']
+  );
+}
+
+export async function sha256Hex(input: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+  return Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+
+export async function signAdminToken(): Promise<{ token: string; expiresAt: number }> {
+  const header = base64UrlEncode(
+    new TextEncoder().encode(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))
+  );
+  const exp = Math.floor(Date.now() / 1000) + ADMIN_SESSION_TTL_MS / 1000;
+  const payload = base64UrlEncode(
+    new TextEncoder().encode(
+      JSON.stringify({ sub: 'casavera-admin', role: 'admin', exp })
+    )
+  );
+  const unsigned = `${header}.${payload}`;
+  const sig = await crypto.subtle.sign(
+    'HMAC',
+    await hmacKey(),
+    new TextEncoder().encode(unsigned)
+  );
+  return { token: `${unsigned}.${base64UrlEncode(new Uint8Array(sig))}`, expiresAt: exp * 1000 };
+}
+
+export async function verifyAdminSession(req: Request): Promise<boolean> {
+  const header = req.headers.get('authorization') || '';
+  if (!header.toLowerCase().startsWith('bearer ')) return false;
+  const token = header.slice('Bearer '.length).trim();
+  const parts = token.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    const [h, p, s] = parts;
+    const expected = await crypto.subtle.sign(
+      'HMAC',
+      await hmacKey(),
+      new TextEncoder().encode(`${h}.${p}`)
+    );
+    if (base64UrlEncode(new Uint8Array(expected)) !== s) return false;
+    const payload = JSON.parse(new TextDecoder().decode(base64UrlDecode(p))) as {
+      sub?: string;
+      exp?: number;
+    };
+    return (
+      payload.sub === 'casavera-admin' &&
+      typeof payload.exp === 'number' &&
+      payload.exp * 1000 > Date.now()
+    );
+  } catch {
+    return false;
+  }
+}
+
+// Verifies the caller's admin-session JWT (single-password model).
+// The supabase parameter is kept for signature compatibility with older
+// call sites; authorization no longer depends on Supabase Auth users.
 export async function requireAdmin(
-  supabase: SupabaseClient,
+  _supabase: SupabaseClient,
   req: Request
 ): Promise<{ ok: true; userId: string } | { ok: false; response: Response }> {
-  const header = req.headers.get('authorization') || '';
-  if (!header.toLowerCase().startsWith('bearer ')) {
-    return { ok: false, response: jsonResponse({ error: 'Autenticación requerida.' }, 401) };
+  if (await verifyAdminSession(req)) {
+    return { ok: true, userId: 'casavera-admin' };
   }
-  const token = header.slice('Bearer '.length).trim();
-  if (!token) {
-    return { ok: false, response: jsonResponse({ error: 'Token de sesión inválido.' }, 401) };
-  }
-  const { data, error } = await supabase.auth.getUser(token);
-  if (error || !data?.user) {
-    return { ok: false, response: jsonResponse({ error: 'Sesión expirada o no válida.' }, 401) };
-  }
-  const { data: admin } = await supabase
-    .from('admins')
-    .select('id')
-    .eq('id', data.user.id)
-    .eq('active', true)
-    .maybeSingle();
-  if (!admin) {
-    return {
-      ok: false,
-      response: jsonResponse({ error: 'Permisos insuficientes para acceder a este recurso.' }, 403),
-    };
-  }
-  return { ok: true, userId: data.user.id };
+  return {
+    ok: false,
+    response: jsonResponse({ error: 'Sesión de administrador no válida.' }, 401),
+  };
 }

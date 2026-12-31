@@ -429,10 +429,6 @@ export function AdminSettingsModules({
           </div>
         </form>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
-          <div className="px-4 py-3 flex justify-between">
-            <span><strong>gracaonesim@gmail.com</strong> (Propietario inicial)</span>
-            <span>superadmin</span>
-          </div>
           {admins.map((a) => (
             <div key={a.id} className="px-4 py-3 flex justify-between">
               <span>{a.name} · {a.email}</span>

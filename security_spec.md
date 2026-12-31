@@ -19,11 +19,12 @@ Edge Functions in `supabase/functions/`.
 3. **PII Isolation**: `orders` and `newsletter` have no public read policy.
    Order tracking uses `order_tracking` (zero PII) through the
    `get_order_tracking` RPC (exact validated code, no list/enumeration).
-4. **Admin Identity**: `is_admin()` = active row in `admins` matching
-   `auth.uid()`. The owner account (`gracaonesim@gmail.com`) is bootstrapped
-   automatically by a trigger on `auth.users`. All admin mutations go through
-   RLS (`to authenticated ... is_admin()`) or SECURITY DEFINER RPCs that
-   re-check `is_admin()`.
+4. **Admin Identity**: single-password model — no admin account or email
+   exists anywhere. `admin-login` verifies the unique password against the
+   `ADMIN_PASSWORD_HASH` secret (SHA-256) and issues a short-lived HMAC
+   session JWT; `admin-api` re-verifies it on every call and executes
+   operations with the service role. (The former `admins`-table/Auth-user
+   model and its bootstrap trigger were removed in migration 0003.)
 5. **Configurable Banking**: bank details live in `settings` (key `bank`),
    writable by admins only.
 6. **Immutable Audit Trail**: `audit_logs` has UPDATE/DELETE blocked by a
@@ -43,9 +44,9 @@ Edge Functions in `supabase/functions/`.
    by the database itself, for every role and every path.
 9. **Idempotent Checkout**: `orders.idempotency_key` is UNIQUE; replaying the
    same key returns the existing order instead of duplicating it.
-10. **Atomic Lifecycle Transitions**: `admin_update_order_status` updates
+10. **Atomic Lifecycle Transitions**: the `admin-api` `orders.updateStatus` operation updates
     order + tracking + receipt review + optional stock deduction + audit log
-    inside a single transaction (Firestore batches were not atomic).
+    server-side in one guarded sequence (status enums validated; immutable fields still enforced by database triggers).
 
 ## Dirty Dozen Test Payloads (expected: rejected)
 

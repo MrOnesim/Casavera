@@ -1,9 +1,15 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { LogOut, RefreshCw, Shield } from 'lucide-react';
-import { supabase } from '../lib/supabase';
 import {
-  fetchAdminMe,
+  FUNCTIONS_BASE_URL,
+  SUPABASE_ANON_KEY,
+  clearAdminToken,
+  getAdminToken,
+  setAdminToken,
+  supabase,
+} from '../lib/supabase';
+import {
   fetchAdminNewsletter,
   fetchAdminOrders,
   fetchAdminPromotions,
@@ -72,16 +78,9 @@ const SIDEBAR_ITEMS: Array<{ id: AdminTab; label: string }> = [
   { id: 'auditoria', label: 'Auditoría y correos' },
 ];
 
-// Single trusted administrator identity (the only account that exists in
-// Supabase Auth; public sign-ups must stay disabled in the dashboard).
-// Never displayed in the UI — the operator only types the password.
-const ADMIN_IDENTIFIER = 'gracaonesim@gmail.com';
-
-// SHA-256 of the unique admin password. Override in production via the
-// Vercel env var VITE_ADMIN_PASSWORD_HASH; the plaintext lives only in the
-// local .env (ADMIN_PASSWORD) and in Supabase Auth.
-const ADMIN_PASSWORD_HASH_FALLBACK =
-  'c97a36e6f7e7fd6e7245271983a0bb1066b942e1a61ee2c17863e19b43afed12';
+// Single-password admin session: the operator only types the unique
+// password; verification happens server-side (admin-login Edge Function).
+// No administrator account or email exists anywhere in this system.
 
 interface AdminPanelProps {
   user: User | null;
@@ -114,29 +113,10 @@ export function AdminPanel({
   const [auditLogs, setAuditLogs] = useState<AuditLogRecord[]>([]);
   const [notifications, setNotifications] = useState<EmailNotificationRecord[]>([]);
   const [newsletter, setNewsletter] = useState<NewsletterRecord[]>([]);
-  const [adminRecord, setAdminRecord] = useState<AdminUserRecord | null>(null);
-
-  // Admin identity is enforced by the database (admins table + RLS + RPCs).
-  // The panel only mirrors it for gating the UI.
-  const isAuthorizedAdmin = Boolean(user?.email_confirmed_at) && Boolean(adminRecord?.active);
-
-  useEffect(() => {
-    let cancelled = false;
-    if (!user?.email_confirmed_at) {
-      setAdminRecord(null);
-      return;
-    }
-    void fetchAdminMe()
-      .then((record) => {
-        if (!cancelled) setAdminRecord(record);
-      })
-      .catch(() => {
-        if (!cancelled) setAdminRecord(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+  // Single-password session (token issued by admin-login, verified
+  // server-side on every admin-api call). No user account is involved.
+  const [adminSession, setAdminSession] = useState<boolean>(() => getAdminToken() !== null);
+  const isAuthorizedAdmin = adminSession;
 
   const notify = (msg: string) => {
     setToast(msg);
@@ -206,29 +186,32 @@ export function AdminPanel({
   const handleEmailSignIn = async (e: FormEvent) => {
     e.preventDefault();
     setAuthError('');
-    const expectedHash =
-      (import.meta.env.VITE_ADMIN_PASSWORD_HASH as string | undefined)?.trim().toLowerCase() ||
-      ADMIN_PASSWORD_HASH_FALLBACK;
-    const digest = await crypto.subtle.digest(
-      'SHA-256',
-      new TextEncoder().encode(adminPassword)
-    );
-    const actualHash = Array.from(new Uint8Array(digest))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
-    if (actualHash !== expectedHash) {
-      setAuthError('Contraseña incorrecta.');
-      return;
+    try {
+      const resp = await fetch(`${FUNCTIONS_BASE_URL}/admin-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY },
+        body: JSON.stringify({ password: adminPassword }),
+      });
+      const json = (await resp.json().catch(() => ({}))) as {
+        token?: string;
+        error?: string;
+      };
+      if (!resp.ok || !json.token) {
+        setAuthError(json.error || 'Contraseña incorrecta.');
+        return;
+      }
+      setAdminToken(json.token);
+      setAdminSession(true);
+      setAdminPassword('');
+    } catch {
+      setAuthError('No se pudo contactar con el servidor. Inténtalo de nuevo.');
     }
-    const { error } = await supabase.auth.signInWithPassword({
-      email: ADMIN_IDENTIFIER,
-      password: adminPassword,
-    });
-    if (error) {
-      setAuthError(
-        'La cuenta de administrador aún no existe en Supabase. Créala en Authentication → Users con esta misma contraseña.'
-      );
-    }
+  };
+
+  const handleSignOut = () => {
+    clearAdminToken();
+    setAdminSession(false);
+    setAdminPassword('');
   };
 
   if (!authReady) {
@@ -249,7 +232,7 @@ export function AdminPanel({
             <h1 className="font-serif-display text-4xl font-medium text-[#141413]">Panel <em className="italic text-[#876E3A]">Administrativo</em></h1>
           </div>
           <p className="text-xs text-[#5A5A56] leading-relaxed">
-            Inicia sesión con tu cuenta verificada de administrador para gestionar productos, inventario, justificantes bancarios y configuración de CASAVERA.
+            Escribe la contraseña única de administrador para gestionar productos, inventario, justificantes bancarios y configuración de CASAVERA.
           </p>
           {authError && <p className="text-xs text-[#B91C1C]">{authError}</p>}
           {user && !isAuthorizedAdmin && (
@@ -292,7 +275,7 @@ export function AdminPanel({
           {user && (
             <button
               type="button"
-              onClick={() => void supabase.auth.signOut()}
+              onClick={handleSignOut}
               className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer"
             >
               Cerrar sesión
@@ -310,7 +293,7 @@ export function AdminPanel({
       <aside className="lg:w-64 shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-[#E5E5E0] flex flex-col">
         <div className="px-5 py-5 border-b border-[#E5E5E0]">
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">CASAVERA<span className="text-[#A6894E]">.</span> Admin</p>
-          <p className="mt-1 truncate text-xs text-[#5A5A56]">{user.email}</p>
+          <p className="mt-1 truncate text-xs text-[#5A5A56]">Administrador único</p>
         </div>
 
         <nav aria-label="Módulos administrativos" className="p-3 flex lg:flex-col gap-1 overflow-x-auto">
@@ -336,7 +319,7 @@ export function AdminPanel({
         <div className="mt-auto p-4 border-t border-[#E5E5E0] hidden lg:block">
           <button
             type="button"
-            onClick={() => void supabase.auth.signOut()}
+            onClick={handleSignOut}
             className="inline-flex items-center gap-2 text-xs text-[#5A5A56] hover:text-[#141413] cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" /> Cerrar sesión

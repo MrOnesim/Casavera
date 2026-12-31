@@ -41,3 +41,37 @@ export async function getAccessToken(): Promise<string | null> {
   const { data } = await supabase.auth.getSession();
   return data.session?.access_token ?? null;
 }
+
+// ── Single-password admin session (issued by the admin-login Edge Function) ──
+const ADMIN_TOKEN_KEY = 'casavera_admin_token';
+
+export function getAdminToken(): string | null {
+  try {
+    const token = localStorage.getItem(ADMIN_TOKEN_KEY);
+    if (!token) return null;
+    const payload = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    if (typeof payload.exp !== 'number' || payload.exp * 1000 < Date.now()) {
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+      return null;
+    }
+    return token;
+  } catch {
+    return null;
+  }
+}
+
+export function setAdminToken(token: string): void {
+  try {
+    localStorage.setItem(ADMIN_TOKEN_KEY, token);
+  } catch {
+    // storage unavailable — session simply will not persist
+  }
+}
+
+export function clearAdminToken(): void {
+  try {
+    localStorage.removeItem(ADMIN_TOKEN_KEY);
+  } catch {
+    // ignore
+  }
+}

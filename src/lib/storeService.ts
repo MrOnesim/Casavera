@@ -1,7 +1,9 @@
 import {
   FUNCTIONS_BASE_URL,
   SUPABASE_ANON_KEY,
+  clearAdminToken,
   getAccessToken,
+  getAdminToken,
   supabase,
 } from './supabase';
 import { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } from '../data/catalog';
@@ -47,6 +49,28 @@ export function handleStoreError(error: unknown, operationType: OperationType, p
   const message = error instanceof Error ? error.message : JSON.stringify(error);
   console.error('Supabase Error: ', JSON.stringify({ error: message, operationType, path }));
   throw new Error(message);
+}
+
+// ── Admin operations proxy (single-password session → admin-api Function) ──
+
+async function adminApi<T>(op: string, payload: Record<string, unknown> = {}): Promise<T> {
+  const token = getAdminToken();
+  const resp = await fetch(`${FUNCTIONS_BASE_URL}/admin-api`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      apikey: SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${token ?? SUPABASE_ANON_KEY}`,
+    },
+    body: JSON.stringify({ op, ...payload }),
+  });
+  if (!resp.ok) {
+    if (resp.status === 401) clearAdminToken();
+    const err = (await resp.json().catch(() => ({}))) as { error?: string };
+    throw new Error(err.error || `admin-api ${op}: HTTP ${resp.status}`);
+  }
+  const json = (await resp.json()) as { data: T };
+  return json.data;
 }
 
 type Row = Record<string, unknown>;
@@ -398,7 +422,7 @@ export async function dispatchNotification(params: {
       'Content-Type': 'application/json',
       apikey: SUPABASE_ANON_KEY,
     };
-    const token = await getAccessToken();
+    const token = getAdminToken() ?? (await getAccessToken());
     headers.Authorization = `Bearer ${token ?? SUPABASE_ANON_KEY}`;
     const resp = await fetch(`${FUNCTIONS_BASE_URL}/notify`, {
       method: 'POST',
@@ -549,13 +573,23 @@ export async function uploadProductImage(file: File): Promise<string> {
   const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
   const objectPath = `${makeSafeId('img')}.${ext}`;
 
-  const { error } = await supabase.storage
-    .from('product-images')
-    .upload(objectPath, file, { contentType: file.type, upsert: false });
-  if (error) handleStoreError(error, OperationType.WRITE, `product-images/${objectPath}`);
-
-  const { data } = supabase.storage.from('product-images').getPublicUrl(objectPath);
-  return data.publicUrl;
+  const signed = await adminApi<{ signedUrl: string; publicUrl: string }>(
+    'product-images.signed-url',
+    { path: objectPath }
+  );
+  const uploadResp = await fetch(signed.signedUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type, 'x-upsert': 'false' },
+    body: file,
+  });
+  if (!uploadResp.ok) {
+    handleStoreError(
+      new Error(`signed upload HTTP ${uploadResp.status}`),
+      OperationType.WRITE,
+      `product-images/${objectPath}`
+    );
+  }
+  return signed.publicUrl;
 }
 
 export async function deleteProductImage(publicUrl: string): Promise<void> {
@@ -565,7 +599,7 @@ export async function deleteProductImage(publicUrl: string): Promise<void> {
   const objectPath = decodeURIComponent(publicUrl.slice(idx + marker.length));
   // Best-effort cleanup: an orphan file is harmless, never block the save.
   try {
-    await supabase.storage.from('product-images').remove([objectPath]);
+    await adminApi('product-images.remove', { paths: [objectPath] });
   } catch {
     // ignore
   }
@@ -574,33 +608,31 @@ export async function deleteProductImage(publicUrl: string): Promise<void> {
 // ── Admin session helper ──
 
 export async function fetchAdminMe(): Promise<AdminUserRecord | null> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return null;
-  const { data, error } = await supabase.from('admins').select('*').eq('id', user.id).maybeSingle();
-  if (error || !data) return null;
-  return toAdminUser(data);
+  if (!getAdminToken()) return null;
+  try {
+    await adminApi('session.ping');
+    return {
+      id: 'admin',
+      email: 'admin@casavera.es',
+      name: 'Administrador',
+      role: 'superadmin',
+      active: true,
+    };
+  } catch {
+    return null;
+  }
 }
 
 // ── Admin Operations ──
 
 export async function writeAuditLog(action: string, entityType: string, entityId: string, details: string): Promise<void> {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const actorEmail = user?.email || 'sistema@casavera.es';
-  const id = makeSafeId('aud');
   try {
-    const { error } = await supabase.from('audit_logs').insert({
-      id,
-      actor_email: actorEmail,
+    await adminApi('audit.write', {
       action: action.slice(0, 120),
-      entity_type: entityType.slice(0, 60),
-      entity_id: entityId.slice(0, 128),
+      entityType: entityType.slice(0, 60),
+      entityId: entityId.slice(0, 128),
       details: details.slice(0, 600),
     });
-    if (error) console.error('Audit write error:', error.message);
   } catch {
     // Audit write failures are logged silently without crashing the main mutation
   }
@@ -611,26 +643,16 @@ export async function seedCatalogIfAdmin(): Promise<{ categories: number; produc
   const productRows = INITIAL_PRODUCTS.map((prod) => productToRow(prod, prod.id));
   const promotionRows = INITIAL_PROMOTIONS.map((promo) => promotionToRow(promo, promo.id || promo.code));
 
-  const { error: catError } = await supabase
-    .from('categories')
-    .upsert(categoryRows, { onConflict: 'id' });
-  if (catError) handleStoreError(catError, OperationType.WRITE, 'categories/seed');
-
-  const { error: prodError } = await supabase
-    .from('products')
-    .upsert(productRows, { onConflict: 'id' });
-  if (prodError) handleStoreError(prodError, OperationType.WRITE, 'products/seed');
-
-  const { error: promoError } = await supabase
-    .from('promotions')
-    .upsert(promotionRows, { onConflict: 'id' });
-  if (promoError) handleStoreError(promoError, OperationType.WRITE, 'promotions/seed');
-
-  const { error: settingsError } = await supabase.from('settings').upsert(
-    { key: 'general', data: { ...DEFAULT_GENERAL_SETTINGS } },
-    { onConflict: 'key' }
-  );
-  if (settingsError) handleStoreError(settingsError, OperationType.WRITE, 'settings/general');
+  try {
+    await adminApi('catalog.seed', {
+      categories: categoryRows,
+      products: productRows,
+      promotions: promotionRows,
+      settings: { ...DEFAULT_GENERAL_SETTINGS },
+    });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, 'catalog/seed');
+  }
 
   await writeAuditLog(
     'Inicialización de catálogo',
@@ -647,130 +669,141 @@ export async function seedCatalogIfAdmin(): Promise<{ categories: number; produc
 
 export async function saveProduct(product: Product): Promise<void> {
   const id = product.id || makeSafeId('prod');
-  const { error } = await supabase
-    .from('products')
-    .upsert(productToRow(product, id), { onConflict: 'id' });
-  if (error) handleStoreError(error, OperationType.WRITE, `products/${id}`);
+  try {
+    await adminApi('products.upsert', { row: productToRow(product, id) });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, `products/${id}`);
+  }
   await writeAuditLog('Guardar producto', 'product', id, `${product.sku} — ${product.name} (${product.price} €)`);
 }
 
 export async function deleteProduct(productId: string, label: string): Promise<void> {
-  const { error } = await supabase.from('products').delete().eq('id', productId);
-  if (error) handleStoreError(error, OperationType.DELETE, `products/${productId}`);
+  try {
+    await adminApi('products.delete', { id: productId });
+  } catch (error) {
+    handleStoreError(error, OperationType.DELETE, `products/${productId}`);
+  }
   await writeAuditLog('Eliminar producto', 'product', productId, label);
 }
 
 export async function saveCategory(cat: Category): Promise<void> {
   const id = cat.id || cat.slug;
-  const { error } = await supabase
-    .from('categories')
-    .upsert(categoryToRow(cat, id), { onConflict: 'id' });
-  if (error) handleStoreError(error, OperationType.WRITE, `categories/${id}`);
+  try {
+    await adminApi('categories.upsert', { row: categoryToRow(cat, id) });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, `categories/${id}`);
+  }
   await writeAuditLog('Guardar categoría', 'category', id, cat.name);
 }
 
 export async function savePromotion(promo: Promotion): Promise<void> {
   const code = promo.code.trim().toUpperCase();
   const id = promo.id || code;
-  const { error } = await supabase
-    .from('promotions')
-    .upsert(promotionToRow({ ...promo, code }, id), { onConflict: 'id' });
-  if (error) handleStoreError(error, OperationType.WRITE, `promotions/${code}`);
+  try {
+    await adminApi('promotions.upsert', { row: promotionToRow({ ...promo, code }, id) });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, `promotions/${code}`);
+  }
   await writeAuditLog('Guardar promoción', 'promotion', code, `${promo.discountValue} (${promo.discountType})`);
 }
 
 export async function deletePromotion(code: string): Promise<void> {
-  const { error } = await supabase.from('promotions').delete().eq('code', code);
-  if (error) handleStoreError(error, OperationType.DELETE, `promotions/${code}`);
+  try {
+    await adminApi('promotions.delete', { code });
+  } catch (error) {
+    handleStoreError(error, OperationType.DELETE, `promotions/${code}`);
+  }
   await writeAuditLog('Eliminar promoción', 'promotion', code, code);
 }
 
 export async function saveBankSettings(settings: BankSettings): Promise<void> {
-  const { error } = await supabase
-    .from('settings')
-    .upsert({ key: 'bank', data: settings }, { onConflict: 'key' });
-  if (error) handleStoreError(error, OperationType.WRITE, 'settings/bank');
+  try {
+    await adminApi('settings.upsert', { key: 'bank', data: settings });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, 'settings/bank');
+  }
   await writeAuditLog('Actualizar configuración bancaria', 'settings', 'bank', `Entidad: ${settings.bankName}`);
 }
 
 export async function saveGeneralSettings(settings: GeneralSettings): Promise<void> {
-  const { error } = await supabase
-    .from('settings')
-    .upsert({ key: 'general', data: settings }, { onConflict: 'key' });
-  if (error) handleStoreError(error, OperationType.WRITE, 'settings/general');
+  try {
+    await adminApi('settings.upsert', { key: 'general', data: settings });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, 'settings/general');
+  }
   await writeAuditLog('Actualizar configuración general', 'settings', 'general', `Teléfono: ${settings.supportPhone}`);
 }
 
 export async function fetchAdminOrders(): Promise<OrderRecord[]> {
-  const { data, error } = await supabase
-    .from('orders')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(150);
-  if (error) handleStoreError(error, OperationType.LIST, 'orders');
-  return (data ?? []).map(toOrder);
+  try {
+    const rows = await adminApi<Row[]>('orders.list');
+    return rows.map(toOrder);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'orders');
+  }
 }
 
 export async function fetchAdminReceipts(): Promise<ReceiptSubmissionRecord[]> {
-  const { data, error } = await supabase
-    .from('receipt_submissions')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(150);
-  if (error) handleStoreError(error, OperationType.LIST, 'receiptSubmissions');
-  return (data ?? []).map(toReceipt);
+  try {
+    const rows = await adminApi<Row[]>('receipts.list');
+    return rows.map(toReceipt);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'receiptSubmissions');
+  }
 }
 
 export async function fetchAdminPromotions(): Promise<Promotion[]> {
-  const { data, error } = await supabase.from('promotions').select('*').limit(50);
-  if (error) handleStoreError(error, OperationType.LIST, 'promotions');
-  return (data ?? []).map(toPromotion);
+  try {
+    const rows = await adminApi<Row[]>('promotions.list');
+    return rows.map(toPromotion);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'promotions');
+  }
 }
 
 export async function fetchAdminReviews(): Promise<ReviewRecord[]> {
-  const { data, error } = await supabase
-    .from('reviews')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100);
-  if (error) handleStoreError(error, OperationType.LIST, 'reviews');
-  return (data ?? []).map(toReview);
+  try {
+    const rows = await adminApi<Row[]>('reviews.list');
+    return rows.map(toReview);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'reviews');
+  }
 }
 
 export async function fetchAdminNewsletter(): Promise<NewsletterRecord[]> {
-  const { data, error } = await supabase
-    .from('newsletter')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100);
-  if (error) handleStoreError(error, OperationType.LIST, 'newsletter');
-  return (data ?? []).map(toNewsletter);
+  try {
+    const rows = await adminApi<Row[]>('newsletter.list');
+    return rows.map(toNewsletter);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'newsletter');
+  }
 }
 
 export async function fetchAdminUsers(): Promise<AdminUserRecord[]> {
-  const { data, error } = await supabase.from('admins').select('*').limit(50);
-  if (error) handleStoreError(error, OperationType.LIST, 'admins');
-  return (data ?? []).map(toAdminUser);
+  try {
+    const rows = await adminApi<Row[]>('admins.list');
+    return rows.map(toAdminUser);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'admins');
+  }
 }
 
 export async function fetchAuditLogs(): Promise<AuditLogRecord[]> {
-  const { data, error } = await supabase
-    .from('audit_logs')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100);
-  if (error) handleStoreError(error, OperationType.LIST, 'auditLogs');
-  return (data ?? []).map(toAuditLog);
+  try {
+    const rows = await adminApi<Row[]>('audit.list');
+    return rows.map(toAuditLog);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'auditLogs');
+  }
 }
 
 export async function fetchEmailNotifications(): Promise<EmailNotificationRecord[]> {
-  const { data, error } = await supabase
-    .from('email_notifications')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100);
-  if (error) handleStoreError(error, OperationType.LIST, 'emailNotifications');
-  return (data ?? []).map(toEmailNotification);
+  try {
+    const rows = await adminApi<Row[]>('notifications.list');
+    return rows.map(toEmailNotification);
+  } catch (error) {
+    handleStoreError(error, OperationType.LIST, 'emailNotifications');
+  }
 }
 
 export async function updateOrderStatusAdmin(params: {
@@ -785,19 +818,22 @@ export async function updateOrderStatusAdmin(params: {
 }): Promise<void> {
   const { order, paymentStatus, shippingStatus, trackingNumber, internalNotes, deductStock, receiptId, adminComment } = params;
 
-  // Atomic admin lifecycle transition: order + tracking + receipt review +
-  // optional stock deduction + audit log, all inside one SQL transaction.
-  const { error } = await supabase.rpc('admin_update_order_status', {
-    p_order_id: order.id,
-    p_payment_status: paymentStatus,
-    p_shipping_status: shippingStatus,
-    p_tracking_number: trackingNumber ?? null,
-    p_internal_notes: internalNotes ?? null,
-    p_receipt_id: receiptId ?? null,
-    p_admin_comment: adminComment ?? null,
-    p_deduct_stock: Boolean(deductStock),
-  });
-  if (error) handleStoreError(error, OperationType.UPDATE, `orders/${order.id}`);
+  // Admin lifecycle transition via the admin-api Edge Function
+  // (server-side service role: order + tracking + receipt + stock + audit).
+  try {
+    await adminApi('orders.updateStatus', {
+      orderId: order.id,
+      paymentStatus,
+      shippingStatus,
+      trackingNumber: trackingNumber ?? '',
+      internalNotes: internalNotes ?? '',
+      receiptId: receiptId ?? '',
+      adminComment: adminComment ?? '',
+      deductStock: Boolean(deductStock),
+    });
+  } catch (error) {
+    handleStoreError(error, OperationType.UPDATE, `orders/${order.id}`);
+  }
 
   // Trigger the appropriate lifecycle email notification (the audit entry is
   // written by the RPC itself).
@@ -842,28 +878,36 @@ export async function updateOrderStatusAdmin(params: {
 }
 
 export async function moderateReview(reviewId: string, approved: boolean): Promise<void> {
-  const { error } = await supabase.from('reviews').update({ approved }).eq('id', reviewId);
-  if (error) handleStoreError(error, OperationType.UPDATE, `reviews/${reviewId}`);
+  try {
+    await adminApi('reviews.moderate', { id: reviewId, approved });
+  } catch (error) {
+    handleStoreError(error, OperationType.UPDATE, `reviews/${reviewId}`);
+  }
   await writeAuditLog('Moderar reseña', 'review', reviewId, approved ? 'Aprobada' : 'Ocultada');
 }
 
 export async function deleteReview(reviewId: string): Promise<void> {
-  const { error } = await supabase.from('reviews').delete().eq('id', reviewId);
-  if (error) handleStoreError(error, OperationType.DELETE, `reviews/${reviewId}`);
+  try {
+    await adminApi('reviews.delete', { id: reviewId });
+  } catch (error) {
+    handleStoreError(error, OperationType.DELETE, `reviews/${reviewId}`);
+  }
   await writeAuditLog('Eliminar reseña', 'review', reviewId, reviewId);
 }
 
 export async function saveAdminUser(adminId: string, payload: Omit<AdminUserRecord, 'id'>): Promise<void> {
-  const { error } = await supabase.from('admins').upsert(
-    {
-      id: adminId,
-      email: payload.email.trim().toLowerCase(),
-      name: payload.name.trim(),
-      role: payload.role,
-      active: payload.active,
-    },
-    { onConflict: 'id' }
-  );
-  if (error) handleStoreError(error, OperationType.WRITE, `admins/${adminId}`);
+  try {
+    await adminApi('admins.upsert', {
+      row: {
+        id: adminId,
+        email: payload.email.trim().toLowerCase(),
+        name: payload.name.trim(),
+        role: payload.role,
+        active: payload.active,
+      },
+    });
+  } catch (error) {
+    handleStoreError(error, OperationType.WRITE, `admins/${adminId}`);
+  }
   await writeAuditLog('Guardar administrador', 'admin', adminId, `${payload.email} (${payload.role})`);
 }

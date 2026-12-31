@@ -6,12 +6,15 @@ Migration complète de Firebase/Firestore + Express vers **Supabase**.
 supabase/
 ├── migrations/
 │   ├── 0001_initial_schema.sql          # Tables, contraintes, RLS, RPC, triggers, bucket receipts
-│   └── 0002_product_images_bucket.sql   # Bucket public 'product-images' (lecture publique, écriture admin)
+│   ├── 0002_product_images_bucket.sql   # Bucket public 'product-images' (lecture publique, écriture admin)
+│   └── 0003_remove_email_bootstrap.sql  # Supprime le trigger bootstrap lié à l'ancien modèle email
 ├── functions/
-│   ├── _shared/shared.ts                # CORS, rate limit, magic bytes, vérif admin
+│   ├── _shared/shared.ts                # CORS, rate limit, magic bytes, session admin (JWT HMAC)
 │   ├── receipt-upload/                  # Upload privé des justificants (invité)
 │   ├── receipt-view/                    # Aperçu/téléchargement des justificants (admin)
-│   └── notify/                          # Emails transactionnels + journal email_notifications
+│   ├── notify/                          # Emails transactionnels + journal email_notifications
+│   ├── admin-login/                     # Connexion admin par mot de passe unique (aucun compte)
+│   └── admin-api/                       # Toutes les opérations admin (session vérifiée, service role)
 └── tests/
     ├── local_postgres_stub.sql          # Stubs auth/storage pour PostgreSQL vanilla
     └── smoke_test.sql                   # Invariants sécurité (RLS, RPC, immuabilité)
@@ -22,7 +25,7 @@ supabase/
 | Bucket | Public | Qui écrit | Usage |
 |---|---|---|---|
 | `receipts` | non | Edge Function uniquement (service role) | Justificants de virement (PII) |
-| `product-images` | oui | Admins (via RLS `is_admin()`) | Photos produits uploadées depuis le panel admin |
+| `product-images` | oui | Admin-api (service role, session mot de passe) | Photos produits uploadées depuis le panel admin |
 
 Les photos produits bundled dans `src/assets/images/` (réelles, licences dans
 `CREDITS.md`) sont servies statiquement ; l'upload admin sert les images
@@ -41,27 +44,28 @@ de page, la page Contact et l'Aviso legal.
    `migrations/0001_initial_schema.sql` → Run.
    (Ou via CLI : `supabase link` puis `supabase db push`.)
 
-> ⚠️ Si le compte owner (`gracaonesim@gmail.com`) existait **avant** la
-> migration, le trigger de bootstrap ne s'est pas déclenché. Insérez alors
-> manuellement sa ligne `admins` (voir requête en bas de page).
+> ℹ️ L'accès admin se fait par **mot de passe unique** (§2) — aucun compte utilisateur à créer.
 
-## 2. Auth Google
+## 2. Accès admin — mot de passe unique (aucun compte)
 
-1. Dashboard → **Authentication → Sign In / Providers** → activer **Google**
-   (client ID/secret d'un projet Google Cloud, OAuth consent screen configuré).
-2. **Authentication → URL Configuration** :
-   - Site URL : votre domaine de production (ou `http://localhost:5173` en dev).
-   - Redirect URLs : ajouter votre domaine + `http://localhost:5173`.
+Il n'y a **aucun utilisateur admin** dans Supabase Auth et **aucun email** dans le système. L'accès au panel se fait par un seul mot de passe, vérifié côté serveur :
 
-Le premier utilisateur Google dont l'email correspond au compte owner obtient
-automatiquement le rôle `superadmin` (trigger `on_auth_user_created_admin`).
+1. Choisissez un mot de passe fort et calculez son SHA-256 (hex).
+2. Déposez le hash dans le secret Supabase : `supabase secrets set ADMIN_PASSWORD_HASH=<sha256-hex>`
+   (et/ou la variable Vercel `VITE_ADMIN_PASSWORD_HASH` — le site embarque un hash par défaut).
+3. L'écran admin ne demande que le mot de passe. `admin-login` le vérifie et émet un JWT de session (12 h) ; `admin-api` le re-vérifie à chaque opération et exécute avec le service role.
+4. Aucune inscription publique n'est possible : il n'y a pas de compte à créer.
+5. URL Configuration (pour les liens courriel) : Site URL = votre domaine de production, Redirect URLs = domaine + `http://localhost:5173`.
 
 ## 3. Déployer les Edge Functions
 
 ```bash
-supabase functions deploy receipt-upload
-supabase functions deploy receipt-view
-supabase functions deploy notify
+supabase functions deploy receipt-upload --no-verify-jwt
+supabase functions deploy receipt-view --no-verify-jwt
+supabase functions deploy notify --no-verify-jwt
+supabase functions deploy admin-login --no-verify-jwt
+supabase functions deploy admin-api --no-verify-jwt
+supabase secrets set ADMIN_PASSWORD_HASH=<sha256-hex-du-mot-de-passe-admin>
 ```
 
 Secrets SMTP (optionnels — sans SMTP, les notifications sont journalisées
@@ -121,12 +125,6 @@ docker exec casavera-pgtest psql -U postgres -v ON_ERROR_STOP=0 -f /tmp/smoke.sq
 docker rm -f casavera-pgtest
 ```
 
-## Rattrapage owner (si compte créé avant la migration)
+## Accès admin (rappel)
 
-```sql
-insert into public.admins (id, email, name, role, active)
-select id::text, email, 'Administrador CASAVERA', 'superadmin', true
-from auth.users
-where lower(email) = 'gracaonesim@gmail.com'
-on conflict (id) do nothing;
-```
+Aucun compte `auth.users` n'est utilisé : supprimez tout utilisateur créé par erreur dans Authentication → Users — le panel fonctionne uniquement avec le mot de passe unique (voir §2). La migration `0003` supprime l'ancien trigger de bootstrap lié à l'email.
