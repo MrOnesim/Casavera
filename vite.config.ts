@@ -75,6 +75,9 @@ export default defineConfig(() => {
       chunkSizeWarningLimit: 500,
     },
     server: {
+      host: '0.0.0.0',
+      // Allow the sandbox live-preview host (*.e2b.app) and localhost.
+      allowedHosts: ['.e2b.app', 'localhost'],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
