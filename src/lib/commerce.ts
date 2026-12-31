@@ -201,3 +201,22 @@ export function canTransitionPaymentStatus(
   if (isAdmin) return true;
   return (from === 'pendiente_de_pago' || from === 'pago_rechazado') && to === 'justificante_recibido';
 }
+
+// Every product must show between 3 and 5 photos (main image + gallery).
+export const MIN_PRODUCT_IMAGES = 3;
+export const MAX_PRODUCT_IMAGES = 5;
+
+export function countProductImages(imageUrl: string, gallery: string[] = []): number {
+  return new Set([imageUrl, ...gallery].map((u) => u.trim()).filter(Boolean)).size;
+}
+
+export function productImageCountError(imageUrl: string, gallery: string[] = []): string | null {
+  const count = countProductImages(imageUrl, gallery);
+  if (count < MIN_PRODUCT_IMAGES) {
+    return `Cada producto necesita al menos ${MIN_PRODUCT_IMAGES} imágenes (ahora tiene ${count}).`;
+  }
+  if (count > MAX_PRODUCT_IMAGES) {
+    return `Un producto admite como máximo ${MAX_PRODUCT_IMAGES} imágenes (ahora tiene ${count}).`;
+  }
+  return null;
+}

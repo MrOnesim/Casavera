@@ -22,8 +22,8 @@ const manifest = JSON.parse(
 const catalogUrl = pathToFileURL(path.join(ROOT, 'src', 'data', 'catalog.ts')).href;
 const { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } = await import(catalogUrl);
 
-const prodImg = (file) => `/src/assets/images/products/${file}`;
-const catImg = (file) => `/src/assets/images/categories/${file}`;
+const prodImg = (file) => `/images/products/${file}`;
+const catImg = (file) => `/images/categories/${file}`;
 
 const NEW_PRODUCTS = [
   {
@@ -109,7 +109,7 @@ const categories = INITIAL_CATEGORIES.map((cat) => {
 });
 
 if (!manifest.hero) throw new Error('Missing hero photo in manifest');
-const heroUrl = `/src/assets/images/${manifest.hero}`;
+const heroUrl = `/images/${manifest.hero}`;
 
 // Remove `undefined` valued keys so the emitted JSON stays clean.
 const clean = (v) =>
@@ -122,7 +122,7 @@ const header = `import type { Category, Product, Promotion } from '../types';
 // ─────────────────────────────────────────────────────────────────────────────
 // CATÁLOGO INICIAL — 32 productos con fotografías reales.
 // Las fotos proceden de Wikimedia Commons (ver CREDITS.md en la raíz) y se
-// bundlean localmente en src/assets/images/. Cada producto define su imagen
+// bundlean localmente en public/images/. Cada producto define su imagen
 // principal (imageUrl) y una segunda foto en gallery, visible en la ficha.
 // Se sincroniza en Supabase desde el panel administrativo
 // (Productos → «Sincronizar catálogo»), tras lo cual el administrador puede

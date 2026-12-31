@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { isValidIbanFormat } from '../../lib/commerce';
 import {
+  deleteCategory,
   deletePromotion,
   deleteReview,
   moderateReview,
@@ -277,7 +278,35 @@ export function AdminSettingsModules({
                 <p className="font-medium text-[#141413]">{c.name}</p>
                 <p className="font-mono text-[#5A5A56]">{c.slug}</p>
               </div>
-              <span>{c.active ? 'Activa' : 'Oculta'}</span>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await saveCategory({ ...c, active: !c.active });
+                    await onRefresh();
+                    onNotify(`Categoría ${c.name} ${c.active ? 'ocultada' : 'activada'}.`);
+                  }}
+                  className="underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+                >
+                  {c.active ? 'Ocultar' : 'Activar'}
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    if (!window.confirm(`¿Eliminar la categoría "${c.name}"? Los productos asociados deberán reasignarse.`)) return;
+                    try {
+                      await deleteCategory(c.id, c.name);
+                      await onRefresh();
+                      onNotify(`Categoría ${c.name} eliminada.`);
+                    } catch {
+                      onNotify('No se pudo eliminar la categoría.');
+                    }
+                  }}
+                  className="text-[#B91C1C] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+                >
+                  Eliminar
+                </button>
+              </div>
             </div>
           ))}
         </div>

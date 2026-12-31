@@ -1,6 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { Eye, EyeOff, Plus, Trash2, UploadCloud } from 'lucide-react';
-import { AVAILABILITY_LABELS, computeAvailability, formatEUR } from '../../lib/commerce';
+import {
+  AVAILABILITY_LABELS,
+  MAX_PRODUCT_IMAGES,
+  MIN_PRODUCT_IMAGES,
+  computeAvailability,
+  countProductImages,
+  formatEUR,
+  productImageCountError,
+} from '../../lib/commerce';
 import {
   deleteProduct,
   deleteProductImage,
@@ -116,8 +124,9 @@ export function AdminProductsModule({
       onNotify('Completa SKU, nombre y un precio mayor que 0 €.');
       return;
     }
-    if (!editing.imageUrl.trim()) {
-      onNotify('Sube una imagen principal o pega su URL antes de guardar.');
+    const imageError = productImageCountError(editing.imageUrl, editing.gallery || []);
+    if (imageError) {
+      onNotify(imageError);
       return;
     }
     setSaving(true);
@@ -160,6 +169,10 @@ export function AdminProductsModule({
       onNotify(validationError);
       return;
     }
+    if (target === 'gallery' && editing && countProductImages(editing.imageUrl, editing.gallery || []) >= MAX_PRODUCT_IMAGES) {
+      onNotify(`Máximo ${MAX_PRODUCT_IMAGES} imágenes por producto. Quita una antes de añadir otra.`);
+      return;
+    }
     setUploading(true);
     try {
       const publicUrl = await uploadProductImage(file);
@@ -176,6 +189,17 @@ export function AdminProductsModule({
     } finally {
       setUploading(false);
     }
+  };
+
+  const makeMainImage = (index: number) => {
+    setEditing((prev) => {
+      if (!prev) return prev;
+      const gallery = [...(prev.gallery || [])];
+      const [next] = gallery.splice(index, 1);
+      if (!next) return prev;
+      if (prev.imageUrl) gallery.unshift(prev.imageUrl);
+      return { ...prev, imageUrl: next, gallery };
+    });
   };
 
   const removeGalleryImage = (index: number) => {
@@ -356,14 +380,14 @@ export function AdminProductsModule({
                   <input
                     value={editing.imageUrl}
                     onChange={(e) => setEditing({ ...editing, imageUrl: e.target.value })}
-                    placeholder="https://… o /src/assets/images/…"
+                    placeholder="https://… o /images/…"
                     className="w-full px-3 py-2 bg-white border border-[#E5E5E0]"
                   />
                 </div>
               </div>
 
               <label className="block pt-2 text-[#5A5A56]">
-                Galería — fotos adicionales del producto (mínimo 2 en total; se muestran en la ficha)
+                Galería — de {MIN_PRODUCT_IMAGES} a {MAX_PRODUCT_IMAGES} fotos en total incluida la principal ({countProductImages(editing.imageUrl, editing.gallery || [])} actual{countProductImages(editing.imageUrl, editing.gallery || []) === 1 ? '' : 'es'})
               </label>
               <div className="flex flex-wrap gap-2">
                 {(editing.gallery || []).map((g, i) => (
@@ -376,6 +400,13 @@ export function AdminProductsModule({
                       className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#141413] text-white text-xs leading-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       ×
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => makeMainImage(i)}
+                      className="absolute bottom-0 inset-x-0 bg-[#141413]/75 text-white text-[9px] py-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+                    >
+                      Principal
                     </button>
                   </div>
                 ))}

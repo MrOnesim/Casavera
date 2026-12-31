@@ -700,6 +700,15 @@ export async function saveCategory(cat: Category): Promise<void> {
   await writeAuditLog('Guardar categoría', 'category', id, cat.name);
 }
 
+export async function deleteCategory(categoryId: string, label: string): Promise<void> {
+  try {
+    await adminApi('categories.delete', { id: categoryId });
+  } catch (error) {
+    handleStoreError(error, OperationType.DELETE, `categories/${categoryId}`);
+  }
+  await writeAuditLog('Eliminar categoría', 'category', categoryId, label);
+}
+
 export async function savePromotion(promo: Promotion): Promise<void> {
   const code = promo.code.trim().toUpperCase();
   const id = promo.id || code;
