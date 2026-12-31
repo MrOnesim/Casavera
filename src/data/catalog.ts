@@ -1,10 +1,10 @@
 import type { Category, Product, Promotion } from '../types';
 
 // ─────────────────────────────────────────────────────────────────────────────
-// CATÁLOGO INICIAL — 32 productos con fotografías reales.
-// Las fotos proceden de Wikimedia Commons (ver CREDITS.md en la raíz) y se
-// bundlean localmente en src/assets/images/. Cada producto define su imagen
-// principal (imageUrl) y una segunda foto en gallery, visible en la ficha.
+// CATÁLOGO INICIAL — 32 productos, cada uno con 3 a 5 fotografías en public/images/products.
+// Las fotos y su origen están documentados en CREDITS.md. Se sirven desde
+// public/images/. Cada producto define su imagen principal (imageUrl) y el resto
+// en gallery (3 a 5 imágenes en total).
 // Se sincroniza en Supabase desde el panel administrativo
 // (Productos → «Sincronizar catálogo»), tras lo cual el administrador puede
 // editar, publicar/despublicar y subir nuevas imágenes (bucket público
@@ -13,7 +13,7 @@ import type { Category, Product, Promotion } from '../types';
 // de imagen sin antes regenerar las fotos con scripts/fetch-product-images.mjs.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero-1.webp';
+export const HERO_IMAGE_URL = '/images/hero-1.webp';
 
 export const INITIAL_CATEGORIES: Category[] = [
   {
@@ -21,7 +21,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     "name": "Cocina y pequeños electrodomésticos",
     "slug": "cocina",
     "description": "Preparación diaria, café de precisión y pequeños aparatos para encimeras ordenadas.",
-    "imageUrl": "/src/assets/images/categories/cocina-1.webp",
+    "imageUrl": "/images/categories/cocina-1.webp",
     "sortOrder": 1,
     "active": true
   },
@@ -30,7 +30,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     "name": "Limpieza y mantenimiento",
     "slug": "limpieza",
     "description": "Aspiración inteligente, vapor y cuidado de superficies sin esfuerzo.",
-    "imageUrl": "/src/assets/images/categories/limpieza-1.webp",
+    "imageUrl": "/images/categories/limpieza-1.webp",
     "sortOrder": 2,
     "active": true
   },
@@ -39,7 +39,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     "name": "Climatización y calidad del aire",
     "slug": "climatizacion",
     "description": "Confort térmico y filtración HEPA silenciosa para cada estación en España.",
-    "imageUrl": "/src/assets/images/categories/climatizacion-1.webp",
+    "imageUrl": "/images/categories/climatizacion-1.webp",
     "sortOrder": 3,
     "active": true
   },
@@ -48,7 +48,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     "name": "Cuidado personal y ropa",
     "slug": "cuidado-personal",
     "description": "Tecnología iónica, cerámica de precisión y vapor vertical para el día a día.",
-    "imageUrl": "/src/assets/images/categories/cuidado-personal-1.webp",
+    "imageUrl": "/images/categories/cuidado-personal-1.webp",
     "sortOrder": 4,
     "active": true
   },
@@ -57,7 +57,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     "name": "Organización y almacenamiento",
     "slug": "almacenamiento",
     "description": "Mobiliario auxiliar compacto y cajas modulares para interiores despejados.",
-    "imageUrl": "/src/assets/images/categories/almacenamiento-1.webp",
+    "imageUrl": "/images/categories/almacenamiento-1.webp",
     "sortOrder": 5,
     "active": true
   },
@@ -66,7 +66,7 @@ export const INITIAL_CATEGORIES: Category[] = [
     "name": "Otros productos para el hogar",
     "slug": "otros-hogar",
     "description": "Soluciones prácticas de costura doméstica y secado eficiente.",
-    "imageUrl": "/src/assets/images/categories/otros-hogar-1.webp",
+    "imageUrl": "/images/categories/otros-hogar-1.webp",
     "sortOrder": 6,
     "active": true
   }
@@ -114,7 +114,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-01-1.webp",
+    "imageUrl": "/images/products/prod-01-1.webp",
     "rating": 4.7,
     "reviewCount": 124,
     "specs": [
@@ -144,7 +144,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-07"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-01-2.webp"
+      "/images/products/prod-01-2.webp",
+      "/images/products/prod-01-3.webp",
+      "/images/products/prod-01-4.webp",
+      "/images/products/prod-01-5.webp"
     ]
   },
   {
@@ -165,7 +168,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-02-1.webp",
+    "imageUrl": "/images/products/prod-02-1.webp",
     "rating": 4.8,
     "reviewCount": 89,
     "specs": [
@@ -195,7 +198,8 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-01"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-02-2.webp"
+      "/images/products/prod-02-2.webp",
+      "/images/products/prod-02-3.webp"
     ]
   },
   {
@@ -215,7 +219,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "isNew": true,
-    "imageUrl": "/src/assets/images/products/prod-03-1.webp",
+    "imageUrl": "/images/products/prod-03-1.webp",
     "rating": 4.6,
     "reviewCount": 42,
     "specs": [
@@ -245,7 +249,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-08"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-03-2.webp"
+      "/images/products/prod-03-2.webp",
+      "/images/products/prod-03-3.webp",
+      "/images/products/prod-03-4.webp",
+      "/images/products/prod-03-5.webp"
     ]
   },
   {
@@ -265,7 +272,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-04-1.webp",
+    "imageUrl": "/images/products/prod-04-1.webp",
     "rating": 4.5,
     "reviewCount": 67,
     "specs": [
@@ -295,7 +302,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-08"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-04-2.webp"
+      "/images/products/prod-04-2.webp",
+      "/images/products/prod-04-3.webp",
+      "/images/products/prod-04-4.webp",
+      "/images/products/prod-04-5.webp"
     ]
   },
   {
@@ -313,7 +323,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "19 × 21 × 42 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-05-1.webp",
+    "imageUrl": "/images/products/prod-05-1.webp",
     "rating": 4.4,
     "reviewCount": 53,
     "specs": [
@@ -343,7 +353,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-01"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-05-2.webp"
+      "/images/products/prod-05-2.webp",
+      "/images/products/prod-05-3.webp",
+      "/images/products/prod-05-4.webp",
+      "/images/products/prod-05-5.webp"
     ]
   },
   {
@@ -361,7 +374,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "29 × 24 × 10 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-06-1.webp",
+    "imageUrl": "/images/products/prod-06-1.webp",
     "rating": 4.2,
     "reviewCount": 38,
     "specs": [
@@ -391,7 +404,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-01"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-06-2.webp"
+      "/images/products/prod-06-2.webp",
+      "/images/products/prod-06-3.webp",
+      "/images/products/prod-06-4.webp",
+      "/images/products/prod-06-5.webp"
     ]
   },
   {
@@ -410,7 +426,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isNew": true,
-    "imageUrl": "/src/assets/images/products/prod-07-1.webp",
+    "imageUrl": "/images/products/prod-07-1.webp",
     "rating": 4.8,
     "reviewCount": 91,
     "specs": [
@@ -440,7 +456,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-06"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-07-2.webp"
+      "/images/products/prod-07-2.webp",
+      "/images/products/prod-07-3.webp",
+      "/images/products/prod-07-4.webp",
+      "/images/products/prod-07-5.webp"
     ]
   },
   {
@@ -458,7 +477,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "38 × 24 × 32 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-08-1.webp",
+    "imageUrl": "/images/products/prod-08-1.webp",
     "rating": 4.6,
     "reviewCount": 58,
     "specs": [
@@ -488,7 +507,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-01"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-08-2.webp"
+      "/images/products/prod-08-2.webp",
+      "/images/products/prod-08-3.webp",
+      "/images/products/prod-08-4.webp",
+      "/images/products/prod-08-5.webp"
     ]
   },
   {
@@ -509,7 +531,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-09-1.webp",
+    "imageUrl": "/images/products/prod-09-1.webp",
     "rating": 4.7,
     "reviewCount": 156,
     "specs": [
@@ -539,7 +561,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-13"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-09-2.webp"
+      "/images/products/prod-09-2.webp",
+      "/images/products/prod-09-3.webp",
+      "/images/products/prod-09-4.webp",
+      "/images/products/prod-09-5.webp"
     ]
   },
   {
@@ -558,7 +583,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isNew": true,
-    "imageUrl": "/src/assets/images/products/prod-10-1.webp",
+    "imageUrl": "/images/products/prod-10-1.webp",
     "rating": 4.5,
     "reviewCount": 87,
     "specs": [
@@ -588,7 +613,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-14"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-10-2.webp"
+      "/images/products/prod-10-2.webp",
+      "/images/products/prod-10-3.webp",
+      "/images/products/prod-10-4.webp",
+      "/images/products/prod-10-5.webp"
     ]
   },
   {
@@ -606,7 +634,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "31 × 7 × 7 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-11-1.webp",
+    "imageUrl": "/images/products/prod-11-1.webp",
     "rating": 4.3,
     "reviewCount": 42,
     "specs": [
@@ -636,7 +664,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-09"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-11-2.webp"
+      "/images/products/prod-11-2.webp",
+      "/images/products/prod-11-3.webp",
+      "/images/products/prod-11-4.webp",
+      "/images/products/prod-11-5.webp"
     ]
   },
   {
@@ -654,7 +685,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "28 × 19 × 24 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-12-1.webp",
+    "imageUrl": "/images/products/prod-12-1.webp",
     "rating": 4.4,
     "reviewCount": 35,
     "specs": [
@@ -684,7 +715,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-09"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-12-2.webp"
+      "/images/products/prod-12-2.webp",
+      "/images/products/prod-12-3.webp",
+      "/images/products/prod-12-4.webp",
+      "/images/products/prod-12-5.webp"
     ]
   },
   {
@@ -702,7 +736,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "24 × 24 × 8 cm",
     "availability": "pocas_unidades",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-13-1.webp",
+    "imageUrl": "/images/products/prod-13-1.webp",
     "rating": 4.2,
     "reviewCount": 28,
     "specs": [
@@ -732,7 +766,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-10"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-13-2.webp"
+      "/images/products/prod-13-2.webp",
+      "/images/products/prod-13-3.webp",
+      "/images/products/prod-13-4.webp",
+      "/images/products/prod-13-5.webp"
     ]
   },
   {
@@ -752,7 +789,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-14-1.webp",
+    "imageUrl": "/images/products/prod-14-1.webp",
     "rating": 4.5,
     "reviewCount": 52,
     "specs": [
@@ -782,7 +819,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-11"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-14-2.webp"
+      "/images/products/prod-14-2.webp",
+      "/images/products/prod-14-3.webp",
+      "/images/products/prod-14-4.webp",
+      "/images/products/prod-14-5.webp"
     ]
   },
   {
@@ -800,7 +840,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "18 × 18 × 41 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-15-1.webp",
+    "imageUrl": "/images/products/prod-15-1.webp",
     "rating": 4.3,
     "reviewCount": 44,
     "specs": [
@@ -830,7 +870,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-17"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-15-2.webp"
+      "/images/products/prod-15-2.webp",
+      "/images/products/prod-15-3.webp",
+      "/images/products/prod-15-4.webp",
+      "/images/products/prod-15-5.webp"
     ]
   },
   {
@@ -848,7 +891,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "42 × 24 × 64 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-16-1.webp",
+    "imageUrl": "/images/products/prod-16-1.webp",
     "rating": 4.6,
     "reviewCount": 78,
     "specs": [
@@ -878,7 +921,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-19"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-16-2.webp"
+      "/images/products/prod-16-2.webp",
+      "/images/products/prod-16-3.webp",
+      "/images/products/prod-16-4.webp",
+      "/images/products/prod-16-5.webp"
     ]
   },
   {
@@ -897,7 +943,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isNew": true,
-    "imageUrl": "/src/assets/images/products/prod-17-1.webp",
+    "imageUrl": "/images/products/prod-17-1.webp",
     "rating": 4.4,
     "reviewCount": 61,
     "specs": [
@@ -927,7 +973,8 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-19"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-17-2.webp"
+      "/images/products/prod-17-2.webp",
+      "/images/products/prod-17-3.webp"
     ]
   },
   {
@@ -948,7 +995,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-18-1.webp",
+    "imageUrl": "/images/products/prod-18-1.webp",
     "rating": 4.7,
     "reviewCount": 93,
     "specs": [
@@ -978,7 +1025,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-20"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-18-2.webp"
+      "/images/products/prod-18-2.webp",
+      "/images/products/prod-18-3.webp",
+      "/images/products/prod-18-4.webp",
+      "/images/products/prod-18-5.webp"
     ]
   },
   {
@@ -996,7 +1046,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "19 × 19 × 31 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-19-1.webp",
+    "imageUrl": "/images/products/prod-19-1.webp",
     "rating": 4.5,
     "reviewCount": 57,
     "specs": [
@@ -1026,7 +1076,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-15"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-19-2.webp"
+      "/images/products/prod-19-2.webp",
+      "/images/products/prod-19-3.webp",
+      "/images/products/prod-19-4.webp",
+      "/images/products/prod-19-5.webp"
     ]
   },
   {
@@ -1044,7 +1097,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "35 × 35 × 125 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-20-1.webp",
+    "imageUrl": "/images/products/prod-20-1.webp",
     "rating": 4.4,
     "reviewCount": 49,
     "specs": [
@@ -1074,7 +1127,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-15"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-20-2.webp"
+      "/images/products/prod-20-2.webp",
+      "/images/products/prod-20-3.webp",
+      "/images/products/prod-20-4.webp",
+      "/images/products/prod-20-5.webp"
     ]
   },
   {
@@ -1095,7 +1151,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "published": true,
     "featured": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-21-1.webp",
+    "imageUrl": "/images/products/prod-21-1.webp",
     "rating": 4.8,
     "reviewCount": 112,
     "specs": [
@@ -1125,7 +1181,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-24"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-21-2.webp"
+      "/images/products/prod-21-2.webp",
+      "/images/products/prod-21-3.webp",
+      "/images/products/prod-21-4.webp",
+      "/images/products/prod-21-5.webp"
     ]
   },
   {
@@ -1143,7 +1202,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "29 × 3,2 × 3,5 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-22-1.webp",
+    "imageUrl": "/images/products/prod-22-1.webp",
     "rating": 4.6,
     "reviewCount": 73,
     "specs": [
@@ -1173,7 +1232,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-24"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-22-2.webp"
+      "/images/products/prod-22-2.webp",
+      "/images/products/prod-22-3.webp",
+      "/images/products/prod-22-4.webp",
+      "/images/products/prod-22-5.webp"
     ]
   },
   {
@@ -1192,7 +1254,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isNew": true,
-    "imageUrl": "/src/assets/images/products/prod-23-1.webp",
+    "imageUrl": "/images/products/prod-23-1.webp",
     "rating": 4.5,
     "reviewCount": 64,
     "specs": [
@@ -1222,7 +1284,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-24"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-23-2.webp"
+      "/images/products/prod-23-2.webp",
+      "/images/products/prod-23-3.webp",
+      "/images/products/prod-23-4.webp",
+      "/images/products/prod-23-5.webp"
     ]
   },
   {
@@ -1240,7 +1305,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "16 × 12 × 28 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-24-1.webp",
+    "imageUrl": "/images/products/prod-24-1.webp",
     "rating": 4.3,
     "reviewCount": 41,
     "specs": [
@@ -1270,7 +1335,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-22"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-24-2.webp"
+      "/images/products/prod-24-2.webp",
+      "/images/products/prod-24-3.webp",
+      "/images/products/prod-24-4.webp",
+      "/images/products/prod-24-5.webp"
     ]
   },
   {
@@ -1288,7 +1356,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "34 × 24 × 18 cm (unidad)",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-25-1.webp",
+    "imageUrl": "/images/products/prod-25-1.webp",
     "rating": 4.4,
     "reviewCount": 58,
     "specs": [
@@ -1318,7 +1386,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-28"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-25-2.webp"
+      "/images/products/prod-25-2.webp",
+      "/images/products/prod-25-3.webp",
+      "/images/products/prod-25-4.webp",
+      "/images/products/prod-25-5.webp"
     ]
   },
   {
@@ -1337,7 +1408,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "featured": true,
-    "imageUrl": "/src/assets/images/products/prod-26-1.webp",
+    "imageUrl": "/images/products/prod-26-1.webp",
     "rating": 4.7,
     "reviewCount": 84,
     "specs": [
@@ -1367,7 +1438,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-28"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-26-2.webp"
+      "/images/products/prod-26-2.webp",
+      "/images/products/prod-26-3.webp",
+      "/images/products/prod-26-4.webp",
+      "/images/products/prod-26-5.webp"
     ]
   },
   {
@@ -1385,7 +1459,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "42 × 32 × 25 cm (unidad)",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-27-1.webp",
+    "imageUrl": "/images/products/prod-27-1.webp",
     "rating": 4.5,
     "reviewCount": 52,
     "specs": [
@@ -1415,7 +1489,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-26"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-27-2.webp"
+      "/images/products/prod-27-2.webp",
+      "/images/products/prod-27-3.webp",
+      "/images/products/prod-27-4.webp",
+      "/images/products/prod-27-5.webp"
     ]
   },
   {
@@ -1433,7 +1510,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "80 × 45 × 15 cm (unidad)",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-28-1.webp",
+    "imageUrl": "/images/products/prod-28-1.webp",
     "rating": 4.4,
     "reviewCount": 37,
     "specs": [
@@ -1463,7 +1540,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-26"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-28-2.webp"
+      "/images/products/prod-28-2.webp",
+      "/images/products/prod-28-3.webp",
+      "/images/products/prod-28-4.webp",
+      "/images/products/prod-28-5.webp"
     ]
   },
   {
@@ -1481,7 +1561,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "39 × 17 × 29 cm",
     "availability": "en_stock",
     "published": true,
-    "imageUrl": "/src/assets/images/products/prod-29-1.webp",
+    "imageUrl": "/images/products/prod-29-1.webp",
     "rating": 4.2,
     "reviewCount": 29,
     "specs": [
@@ -1511,7 +1591,10 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-27"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-29-2.webp"
+      "/images/products/prod-29-2.webp",
+      "/images/products/prod-29-3.webp",
+      "/images/products/prod-29-4.webp",
+      "/images/products/prod-29-5.webp"
     ]
   },
   {
@@ -1531,7 +1614,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isOffer": true,
-    "imageUrl": "/src/assets/images/products/prod-30-1.webp",
+    "imageUrl": "/images/products/prod-30-1.webp",
     "rating": 4.6,
     "reviewCount": 71,
     "specs": [
@@ -1561,7 +1644,8 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-29"
     ],
     "gallery": [
-      "/src/assets/images/products/prod-30-2.webp"
+      "/images/products/prod-30-2.webp",
+      "/images/products/prod-30-3.webp"
     ]
   },
   {
@@ -1609,11 +1693,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-09",
       "prod-32"
     ],
-    "imageUrl": "/src/assets/images/products/prod-31-1.webp",
+    "imageUrl": "/images/products/prod-31-1.webp",
     "rating": 4.8,
     "reviewCount": 96,
     "gallery": [
-      "/src/assets/images/products/prod-31-2.webp"
+      "/images/products/prod-31-2.webp",
+      "/images/products/prod-31-3.webp",
+      "/images/products/prod-31-4.webp",
+      "/images/products/prod-31-5.webp"
     ]
   },
   {
@@ -1661,11 +1748,14 @@ export const INITIAL_PRODUCTS: Product[] = [
       "prod-09",
       "prod-01"
     ],
-    "imageUrl": "/src/assets/images/products/prod-32-1.webp",
+    "imageUrl": "/images/products/prod-32-1.webp",
     "rating": 4.7,
     "reviewCount": 83,
     "gallery": [
-      "/src/assets/images/products/prod-32-2.webp"
+      "/images/products/prod-32-2.webp",
+      "/images/products/prod-32-3.webp",
+      "/images/products/prod-32-4.webp",
+      "/images/products/prod-32-5.webp"
     ]
   }
 ];

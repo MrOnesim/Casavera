@@ -27,7 +27,7 @@ supabase/
 | `receipts` | non | Edge Function uniquement (service role) | Justificants de virement (PII) |
 | `product-images` | oui | Admin-api (service role, session mot de passe) | Photos produits uploadées depuis le panel admin |
 
-Les photos produits bundled dans `src/assets/images/` (réelles, licences dans
+Les photos produits bundled dans `public/images/` (réelles, licences dans
 `CREDITS.md`) sont servies statiquement ; l'upload admin sert les images
 ajoutées/modifiées depuis le panel.
 

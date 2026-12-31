@@ -5,7 +5,7 @@
  * For every product/category/hero entry it searches Commons, picks up to
  * WANT suitable photos (raster, enough resolution, sane aspect ratio,
  * irrelevant file types filtered out) and downloads ~1100px thumbnails into
- * src/assets/images/products/ (or .../categories/, .../hero-*.jpg).
+ * public/images/products/ (or .../categories/, .../hero-*.jpg).
  *
  * Resumable + license-safe:
  *   - scripts/image-manifest.json records files AND their credits

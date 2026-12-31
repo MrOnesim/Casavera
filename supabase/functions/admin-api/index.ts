@@ -206,6 +206,14 @@ async function dispatch(op: string, args: Row): Promise<unknown> {
       dbError(error, 'categories upsert');
       return { ok: true };
     }
+    case 'categories.delete': {
+      const { error } = await supabase
+        .from('categories')
+        .delete()
+        .eq('id', String(args.id ?? ''));
+      dbError(error, 'categories delete');
+      return { ok: true };
+    }
     case 'promotions.upsert': {
       const { error } = await supabase
         .from('promotions')

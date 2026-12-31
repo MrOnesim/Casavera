@@ -1,4 +1,4 @@
-import { Building2, Users, Heart, ShieldCheck, Truck, Award, MapPin, Phone, Mail, Sparkles } from 'lucide-react';
+import { Building2, Users, Heart, ShieldCheck, Truck, Award, MapPin, Phone, Mail } from 'lucide-react';
 import type { GeneralSettings } from '../types';
 import { SEOHead } from './SEOHead';
 import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
@@ -131,7 +131,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
             <div className="bg-[#F6F6F4] border border-[#E5E5E0] p-8 rounded-lg h-full">
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-12 h-12 rounded-full bg-[#A6894E]/10 flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-[#A6894E]" aria-hidden="true" />
+                  <ShieldCheck className="w-6 h-6 text-[#A6894E]" aria-hidden="true" />
                 </div>
                 <h3 className="font-serif-display text-xl text-[#141413]">Lo que nos diferencia</h3>
               </div>

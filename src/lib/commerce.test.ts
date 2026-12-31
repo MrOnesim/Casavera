@@ -4,6 +4,8 @@ import {
   calculateCartTotals,
   canTransitionPaymentStatus,
   computeAvailability,
+  countProductImages,
+  productImageCountError,
   filterProducts,
   generateOrderCode,
   isValidIbanFormat,
@@ -112,4 +114,11 @@ test('filterProducts filters by category, query, offers, and sorts correctly', (
 test('generateOrderCode uses CV-YEAR-SUFFIX format', () => {
   const code = generateOrderCode(new Date('2027-02-15T10:00:00Z'), 'AB12CD');
   assert.equal(code, 'CV-2027-AB12CD');
+});
+
+test('product image count must be between 3 and 5', () => {
+  assert.match(productImageCountError('/a.webp', ['/b.webp']) ?? '', /al menos 3/);
+  assert.equal(productImageCountError('/a.webp', ['/b.webp', '/c.webp']), null);
+  assert.match(productImageCountError('/a.webp', ['/b', '/c', '/d', '/e', '/f']) ?? '', /máximo 5/);
+  assert.equal(countProductImages('/a.webp', ['/a.webp', '/b.webp']), 2);
 });
