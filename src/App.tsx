@@ -108,7 +108,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    void loadStorefrontData();
+    void loadStorefrontData().finally(() => setIsLoading(false));
   }, [loadStorefrontData]);
 
   useEffect(() => {
