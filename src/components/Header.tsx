@@ -87,9 +87,6 @@ export function Header({
                   active ? 'text-[#141413]' : 'hover:text-[#141413]'
                 }`}
               >
-                <span className="mr-1 align-super text-[9px] font-semibold tracking-wide text-[#A6894E]">
-                  0{idx + 1}
-                </span>
                 {item.label}
                 {active && (
                   <span className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[#A6894E]" />
@@ -109,7 +106,6 @@ export function Header({
               }}
               className="relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E] hover:text-[#141413]"
             >
-              <span className="mr-1 align-super text-[9px] font-semibold tracking-wide text-[#A6894E]">06</span>
               Iniciar sesión
             </button>
           ) : null}
@@ -123,7 +119,6 @@ export function Header({
                 }}
                 className="relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E] hover:text-[#141413] flex items-center gap-2"
               >
-                <span className="mr-1 align-super text-[9px] font-semibold tracking-wide text-[#A6894E]">06</span>
                 <span className="hidden md:inline">Mi cuenta</span>
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] bg-[#A6894E]/10 text-[#876E3A]">
                   <User className="h-3 w-3" aria-hidden="true" />
@@ -198,7 +193,6 @@ export function Header({
                 currentView === item.view ? 'text-[#141413]' : 'text-[#5A5A56]'
               }`}
             >
-              <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">0{idx + 1}</span>
               <span className="font-serif-display text-xl">{item.label}</span>
             </button>
           ))}
@@ -216,7 +210,6 @@ export function Header({
               }}
               className="flex items-baseline gap-3 text-left py-3 px-2 border-b border-[#F1F1EE] last:border-b-0 cursor-pointer text-[#141413]"
             >
-              <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">06</span>
               <span className="font-serif-display text-xl">Iniciar sesión</span>
             </button>
           )}
@@ -230,7 +223,6 @@ export function Header({
                 }}
                 className="flex items-baseline gap-3 text-left py-3 px-2 border-b border-[#F1F1EE] last:border-b-0 cursor-pointer text-[#141413]"
               >
-                <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">06</span>
                 <span className="font-serif-display text-xl">Mi cuenta</span>
               </button>
               <button
@@ -241,7 +233,6 @@ export function Header({
                 }}
                 className="flex items-baseline gap-3 text-left py-3 px-2 cursor-pointer text-[#141413]"
               >
-                <span className="text-[10px] font-semibold tracking-wide text-[#A6894E]">07</span>
                 <span className="font-serif-display text-xl">Cerrar sesión</span>
               </button>
             </div>
