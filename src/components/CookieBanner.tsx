@@ -78,7 +78,7 @@ export function CookieBanner() {
                 role="switch"
                 aria-checked={consent.analytics}
                 onClick={() => toggle('analytics')}
-                className={`relative inline-flex w-10 h-5 cursor-pointer rounded-full transition-colors ${consent.analytics ? 'bg-[#A6894E]' : 'bg-white/20'}`}
+                className={`relative inline-flex w-10 h-5 cursor-pointer rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${consent.analytics ? 'bg-[#A6894E]' : 'bg-white/20'}`}
               >
                 <span
                   className={`block h-4 w-4 rounded-full bg-white transition-transform ${
@@ -95,7 +95,7 @@ export function CookieBanner() {
                 role="switch"
                 aria-checked={consent.marketing}
                 onClick={() => toggle('marketing')}
-                className={`relative inline-flex w-10 h-5 cursor-pointer rounded-full transition-colors ${consent.marketing ? 'bg-[#A6894E]' : 'bg-white/20'}`}
+                className={`relative inline-flex w-10 h-5 cursor-pointer rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${consent.marketing ? 'bg-[#A6894E]' : 'bg-white/20'}`}
               >
                 <span
                   className={`block h-4 w-4 rounded-full bg-white transition-transform ${
@@ -111,14 +111,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={acceptNecessary}
-              className="flex-1 px-4 py-2.5 border border-white/20 text-xs text-white hover:bg-white/10 transition-colors cursor-pointer rounded"
+              className="flex-1 px-4 py-2.5 border border-white/20 text-xs text-white hover:bg-white/10 transition-colors cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Solo necesarias
             </button>
             <button
               type="button"
               onClick={acceptAll}
-              className="flex-1 px-4 py-2.5 bg-[#A6894E] text-xs font-medium text-white hover:bg-[#876E3A] transition-colors cursor-pointer rounded"
+              className="flex-1 px-4 py-2.5 bg-[#A6894E] text-xs font-medium text-white hover:bg-[#876E3A] transition-colors cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Aceptar todo
             </button>

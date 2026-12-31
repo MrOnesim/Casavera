@@ -39,7 +39,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen bg-white flex items-center justify-center px-6">
           <div className="max-w-md w-full text-center border border-[#E5E5E0] p-10">
-            <p className="text-xs tracking-[0.2em] text-[#A6894E] mb-3">CASAVERA</p>
+            <p className="text-xs tracking-[0.2em] text-gold-text mb-3">CASAVERA</p>
             <h1 className="font-serif-display text-3xl text-[#141413] mb-3">
               No se pudo mostrar esta sección
             </h1>
@@ -47,7 +47,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2c2c29] transition-colors cursor-pointer"
+              className="px-6 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2c2c29] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Recargar tienda
             </button>

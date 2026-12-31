@@ -207,7 +207,7 @@ export function AdminProductsModule({
             type="button"
             disabled={seeding}
             onClick={handleSeed}
-            className="inline-flex items-center gap-2 px-4 py-2 border border-[#141413] bg-white text-xs font-medium text-[#141413] hover:bg-[#F6F6F4] cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-4 py-2 border border-[#141413] bg-white text-xs font-medium text-[#141413] hover:bg-[#F6F6F4] cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <UploadCloud className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{seeding ? 'Sincronizando...' : `Sincronizar catálogo (${INITIAL_PRODUCTS.length})`}</span>
@@ -215,7 +215,7 @@ export function AdminProductsModule({
           <button
             type="button"
             onClick={() => openEditor()}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#141413] text-white text-xs font-medium cursor-pointer hover:bg-[#2a2a27]"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#141413] text-white text-xs font-medium cursor-pointer hover:bg-[#2a2a27] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Nuevo producto</span>
@@ -237,7 +237,7 @@ export function AdminProductsModule({
             <h3 className="font-serif-display text-2xl font-medium leading-tight text-[#141413]">
               {editing.id ? `Editar ${editing.sku}` : 'Alta de producto'}
             </h3>
-            <button type="button" onClick={() => setEditing(null)} className="text-xs underline cursor-pointer">
+            <button type="button" onClick={() => setEditing(null)} className="text-xs underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
               Cancelar
             </button>
           </div>
@@ -337,7 +337,7 @@ export function AdminProductsModule({
                 <div className="flex-1 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <label
-                      className={`inline-flex items-center gap-2 px-3 py-2 border border-[#141413] bg-white text-xs cursor-pointer hover:bg-[#F6F6F4] ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
+                      className={`inline-flex items-center gap-2 px-3 py-2 border border-[#141413] bg-white text-xs cursor-pointer hover:bg-[#F6F6F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
                     >
                       <UploadCloud className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{uploading ? 'Subiendo…' : 'Subir imagen (JPG/PNG/WEBP, máx. 5 MB)'}</span>
@@ -373,14 +373,14 @@ export function AdminProductsModule({
                       type="button"
                       aria-label={`Quitar imagen de galería ${i + 1}`}
                       onClick={() => removeGalleryImage(i)}
-                      className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#141413] text-white text-xs leading-none cursor-pointer"
+                      className="absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#141413] text-white text-xs leading-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       ×
                     </button>
                   </div>
                 ))}
                 <label
-                  className={`w-20 h-20 border border-dashed border-[#A6894E] bg-[#F6F6F4] flex items-center justify-center text-[#876E3A] text-xl cursor-pointer hover:bg-[#ECECE8] ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
+                  className={`w-20 h-20 border border-dashed border-[#A6894E] bg-[#F6F6F4] flex items-center justify-center text-[#876E3A] text-xl cursor-pointer hover:bg-[#ECECE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${uploading ? 'opacity-50 pointer-events-none' : ''}`}
                   title="Añadir fotos a la galería"
                 >
                   +
@@ -435,26 +435,26 @@ export function AdminProductsModule({
           </div>
           <div className="flex flex-wrap gap-5 text-xs">
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={editing.published} onChange={(e) => setEditing({ ...editing, published: e.target.checked })} />
+              <input type="checkbox" checked={editing.published} onChange={(e) => setEditing({ ...editing, published: e.target.checked })} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]" />
               Publicado
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={Boolean(editing.featured)} onChange={(e) => setEditing({ ...editing, featured: e.target.checked })} />
+              <input type="checkbox" checked={Boolean(editing.featured)} onChange={(e) => setEditing({ ...editing, featured: e.target.checked })} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]" />
               Destacado
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={Boolean(editing.isNew)} onChange={(e) => setEditing({ ...editing, isNew: e.target.checked })} />
+              <input type="checkbox" checked={Boolean(editing.isNew)} onChange={(e) => setEditing({ ...editing, isNew: e.target.checked })} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]" />
               Nueva incorporación
             </label>
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={Boolean(editing.isOffer)} onChange={(e) => setEditing({ ...editing, isOffer: e.target.checked })} />
+              <input type="checkbox" checked={Boolean(editing.isOffer)} onChange={(e) => setEditing({ ...editing, isOffer: e.target.checked })} className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]" />
               Oferta especial
             </label>
           </div>
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 bg-[#141413] text-white text-xs font-medium cursor-pointer"
+            className="px-6 py-2.5 bg-[#141413] text-white text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             {saving ? 'Guardando...' : 'Guardar producto'}
           </button>
@@ -483,9 +483,9 @@ export function AdminProductsModule({
                 <td className="py-2.5 px-4 text-right tabular-nums whitespace-nowrap">
                   {mode === 'inventario' ? (
                     <div className="inline-flex items-center gap-1">
-                      <button type="button" onClick={() => handleQuickStock(p, p.stock - 1)} className="px-2 py-0.5 border border-[#E5E5E0] cursor-pointer">-</button>
+                      <button type="button" onClick={() => handleQuickStock(p, p.stock - 1)} className="px-2 py-0.5 border border-[#E5E5E0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">-</button>
                       <span className="w-8 text-center">{p.stock}</span>
-                      <button type="button" onClick={() => handleQuickStock(p, p.stock + 1)} className="px-2 py-0.5 border border-[#E5E5E0] cursor-pointer">+</button>
+                      <button type="button" onClick={() => handleQuickStock(p, p.stock + 1)} className="px-2 py-0.5 border border-[#E5E5E0] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">+</button>
                     </div>
                   ) : (
                     p.stock
@@ -502,7 +502,7 @@ export function AdminProductsModule({
                     <button
                       type="button"
                       onClick={() => openEditor(p)}
-                      className="underline text-[#141413] hover:text-[#876E3A] cursor-pointer"
+                      className="underline text-[#141413] hover:text-[#876E3A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       Editar
                     </button>
@@ -510,7 +510,7 @@ export function AdminProductsModule({
                       type="button"
                       aria-label={p.published ? `Despublicar ${p.name}` : `Publicar ${p.name}`}
                       onClick={() => handleTogglePublished(p)}
-                      className="text-[#5A5A56] hover:text-[#141413] cursor-pointer"
+                      className="text-[#5A5A56] hover:text-[#141413] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       {p.published ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                     </button>
@@ -518,7 +518,7 @@ export function AdminProductsModule({
                       type="button"
                       aria-label={`Eliminar ${p.name}`}
                       onClick={() => handleDelete(p)}
-                      className="text-[#5A5A56] hover:text-[#B91C1C] cursor-pointer"
+                      className="text-[#5A5A56] hover:text-[#B91C1C] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>

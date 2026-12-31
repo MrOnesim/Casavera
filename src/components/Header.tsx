@@ -72,7 +72,7 @@ export function Header({
           onClick={() => handleNav('home')}
           className="font-serif-display text-[22px] font-semibold tracking-[0.14em] text-[#141413] whitespace-nowrap shrink-0 cursor-pointer sm:text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E]"
         >
-          CASAVERA<span className="text-[#A6894E]" aria-hidden="true">.</span>
+          CASAVERA<span className="text-gold-text" aria-hidden="true">.</span>
         </button>
 
         {/* Zone 2: 5 concise single-line nav links */}
@@ -111,7 +111,12 @@ export function Header({
             </button>
           ) : null}
           {user ? (
-            <div className="relative group">
+            <div className="relative group" onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                const dropdown = e.currentTarget.querySelector('nav');
+                if (dropdown) dropdown.classList.add('hidden');
+              }
+            }}>
               <button
                 type="button"
                 onClick={() => {
@@ -119,6 +124,8 @@ export function Header({
                   setMobileOpen(false);
                 }}
                 className="relative py-1 whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E] hover:text-[#141413] flex items-center gap-2"
+                aria-haspopup="true"
+                aria-expanded="false"
               >
                 <span className="hidden md:inline">Mi cuenta</span>
                 <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] bg-[#A6894E]/10 text-[#876E3A]">
@@ -127,7 +134,7 @@ export function Header({
               </button>
               <nav
                 aria-label="Menú de cuenta"
-                className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E5E0] rounded-lg shadow-lg py-2 hidden group-hover:block z-50"
+                className="absolute right-0 mt-2 w-48 bg-white border border-[#E5E5E0] rounded-lg shadow-lg py-2 hidden group-hover:block group-focus-within:block z-50"
               >
                 <a
                   href="#"
@@ -161,7 +168,7 @@ export function Header({
             type="button"
             onClick={onOpenCart}
             aria-label={`Abrir carrito (${cartCount} artículos)`}
-            className="flex items-center gap-2 px-4 py-2 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+            className="flex items-center gap-2 px-4 py-2 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
           >
             <ShoppingBag className="w-3.5 h-3.5" aria-hidden="true" />
             <span className="hidden tabular-nums min-[420px]:inline">Carrito ({cartCount})</span>
@@ -172,7 +179,7 @@ export function Header({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
             aria-expanded={mobileOpen}
-            className="md:hidden p-2 text-[#141413] cursor-pointer"
+            className="md:hidden p-2 text-[#141413] cursor-pointer btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

@@ -11,6 +11,9 @@ import {
 import { createOrderWithTracking, submitPaymentReceipt } from '../lib/storeService';
 import type { BankSettings, CartItem, Category, GeneralSettings, Product, Promotion } from '../types';
 import type { User } from '@supabase/supabase-js';
+import { SEOHead } from './SEOHead';
+import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
+import { LazyImage } from './LazyImage';
 
 interface CheckoutViewProps {
   items: CartItem[];
@@ -302,7 +305,7 @@ export function CheckoutView({
         <button
           type="button"
           onClick={onBackToCatalog}
-          className="mt-6 px-6 py-3 bg-[#141413] text-white text-xs font-medium cursor-pointer"
+          className="mt-6 px-6 py-3 bg-[#141413] text-white text-xs font-medium cursor-pointer btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
         >
           Ir al catálogo
         </button>
@@ -310,53 +313,107 @@ export function CheckoutView({
     );
   }
 
-  const steps = [
-    { n: 1, label: 'Datos', short: 'Personales', icon: null },
-    { n: 2, label: 'Dirección', short: 'Entrega', icon: null },
-    { n: 3, label: 'Resumen', short: 'Pedido', icon: null },
-    { n: 4, label: 'Pago', short: 'Método', icon: null },
-    { n: 5, label: 'Justificante', short: 'Pago', icon: null },
-    { n: 6, label: 'Confirmado', short: 'Pedido', icon: null },
+  // Visual progress steps (4 steps) - maps to internal steps 1-6
+  const progressSteps = [
+    { n: 1, label: 'Datos', short: 'Personales' },
+    { n: 2, label: 'Envío', short: 'Dirección' },
+    { n: 3, label: 'Pago', short: 'Transferencia' },
+    { n: 4, label: 'Confirmación', short: 'Pedido' },
   ];
+
+  // Map internal step (1-6) to visual progress step (1-4)
+  const getVisualStep = (internalStep: number): number => {
+    if (internalStep <= 2) return internalStep; // 1→1 (Datos), 2→2 (Envío)
+    if (internalStep === 3) return 2; // Resumen → Envío (still in shipping phase)
+    if (internalStep === 4) return 3; // Pago → Pago
+    if (internalStep === 5) return 3; // Justificante → Pago (still in payment phase)
+    return 4; // 6 → Confirmación
+  };
+
+  const visualStep = getVisualStep(step);
+
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: settings.supportPhone || DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: settings.supportEmail || DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: settings.companyAddress || DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
+  const breadcrumbItems = [
+    { name: 'Inicio', url: 'https://casavera.es/' },
+    { name: 'Carrito', url: 'https://casavera.es/carrito' },
+    { name: 'Finalizar pedido', url: 'https://casavera.es/checkout' },
+  ];
+
+  const searchAction = {
+    target: 'https://casavera.es/catalogo?q={search_term_string}',
+    queryInput: 'required name=search_term_string',
+  };
 
   return (
     <main className="max-w-[1040px] mx-auto px-5 md:px-10 py-10 md:py-14">
+      <SEOHead
+        title="Finalizar pedido | CASAVERA"
+        description="Completa tu compra en CASAVERA: datos personales, dirección de envío, pago por transferencia bancaria verificada y confirmación. Compra como invitado sin crear cuenta."
+        canonical="https://casavera.es/checkout"
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
+        searchAction={searchAction}
+      />
       <div className="border-b border-[#E5E5E0] pb-6 mb-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Proceso de compra
+          <span className="text-gold-text">—</span> Proceso de compra
         </p>
         <h1 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
           {step <= 4 ? 'Finalizar pedido' : step === 5 ? 'Transferencia y justificante' : 'Justificante recibido'}
         </h1>
 
-        {/* Enhanced Progress Indicator */}
+        {/* Progress Indicator: Datos → Envío → Pago → Confirmación */}
         <div className="mt-6 relative">
           {/* Connector line */}
           <div className="absolute top-4 left-0 right-0 h-0.5 bg-[#E5E5E0] z-0" />
-          <div className="absolute top-4 left-0 h-0.5 bg-[#A6894E] z-0" style={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }} />
+          <div
+            className="absolute top-4 left-0 h-0.5 bg-[#A6894E] z-0 transition-all duration-300"
+            style={{ width: `${((visualStep - 1) / (progressSteps.length - 1)) * 100}%` }}
+          />
 
-          <ol className="relative z-10 flex items-start justify-between">
-            {steps.map((s) => (
-              <li key={s.n} className="flex flex-col items-center w-full">
-                <div className={`relative w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold transition-all ${
-                  step === s.n
-                    ? 'border-[#A6894E] bg-[#A6894E] text-white'
-                    : step > s.n
-                    ? 'border-[#141413] bg-[#141413] text-white'
-                    : 'border-[#E5E5E0] bg-white text-[#5A5A56]'
-                }`}>
-                  {step > s.n && <Check className="w-4 h-4" />}
-                  {step === s.n && step <= 4 && <span>{s.n}</span>}
-                  {step === s.n && step > 4 && <Check className="w-4 h-4" />}
-                </div>
-                <div className="mt-2 text-center text-[10px] leading-tight">
-                  <span className={`block font-medium ${step <= s.n ? 'text-[#141413]' : 'text-[#5A5A56]'}`}>
-                    {s.label}
-                  </span>
-                  <span className="text-[#5A5A56]">{s.short}</span>
-                </div>
-              </li>
-            ))}
+          <ol className="relative z-10 flex items-start justify-between" aria-label="Pasos del proceso de compra">
+            {progressSteps.map((s, idx) => {
+              const stepNum = idx + 1;
+              const isActive = visualStep === stepNum;
+              const isComplete = visualStep > stepNum;
+              return (
+                <li key={s.n} className="flex flex-col items-center w-full">
+                  <div
+                    className={`relative w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold transition-all ${
+                      isActive
+                        ? 'border-[#A6894E] bg-[#A6894E] text-white'
+                        : isComplete
+                        ? 'border-[#141413] bg-[#141413] text-white'
+                        : 'border-[#E5E5E0] bg-white text-[#5A5A56]'
+                    }`}
+                    aria-current={isActive ? 'step' : undefined}
+                  >
+                    {isComplete && <Check className="w-4 h-4" aria-hidden="true" />}
+                    {isActive && <span aria-hidden="true">{stepNum}</span>}
+                  </div>
+                  <div className="mt-2 text-center text-[10px] leading-tight">
+                    <span className={`block font-medium ${isActive || isComplete ? 'text-[#141413]' : 'text-[#5A5A56]'}`}>
+                      {s.label}
+                    </span>
+                    <span className="text-[#5A5A56]">{s.short}</span>
+                  </div>
+                </li>
+              );
+            })}
           </ol>
         </div>
 
@@ -398,7 +455,7 @@ export function CheckoutView({
       {/* Etapa 1: Datos personales */}
       {step === 1 && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-5 min-h-0">
             <div>
               <label htmlFor="ck-name" className="block text-xs font-medium text-[#141413] mb-1.5">Nombre y apellidos *</label>
               <input
@@ -407,7 +464,7 @@ export function CheckoutView({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Ej. Elena Martínez López"
-                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus:outline-none focus:border-[#141413]"
+                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus-visible:outline-none focus-visible:border-[#141413]"
               />
             </div>
             <div>
@@ -418,7 +475,7 @@ export function CheckoutView({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="elena@correo.es"
-                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus:outline-none focus:border-[#141413]"
+                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus-visible:outline-none focus-visible:border-[#141413]"
               />
             </div>
             <div>
@@ -429,21 +486,21 @@ export function CheckoutView({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+34 600 000 000"
-                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus:outline-none focus:border-[#141413]"
+                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus-visible:outline-none focus-visible:border-[#141413]"
               />
             </div>
             <div className="pt-4">
               <button
                 type="button"
                 onClick={() => validateStep1() && setStep(2)}
-                className="px-7 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] cursor-pointer"
+                className="px-7 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
               >
                 Continuar a dirección
               </button>
             </div>
           </div>
 
-          <aside className="lg:col-span-5 bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-4">
+          <aside className="lg:col-span-5 sticky top-24 lg:top-32 bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
             <h2 className="text-sm font-semibold text-[#141413]">Tu pedido ({totals.itemCount})</h2>
             <ul className="divide-y divide-[#E5E5E0] text-xs max-h-56 overflow-y-auto">
               {items.map((item) => (
@@ -479,7 +536,7 @@ export function CheckoutView({
               <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
-                    <span className="text-[#A6894E]">—</span> Completa tu compra
+                    <span className="text-gold-text">—</span> Completa tu compra
                   </h3>
                   <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
                 </div>
@@ -489,15 +546,13 @@ export function CheckoutView({
                       key={product.id}
                       type="button"
                       onClick={() => onAddToCart(product, 1)}
-                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       <div className="flex items-center gap-3">
-                        <img
+                        <LazyImage
                           src={product.imageUrl}
                           alt={product.name}
-                          referrerPolicy="no-referrer"
-                          className="w-14 h-10 object-cover bg-[#F6F6F4] rounded"
-                          loading="lazy"
+                          className="w-14 h-10 shrink-0 rounded"
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-[#141413] truncate">{product.name}</p>
@@ -508,7 +563,7 @@ export function CheckoutView({
                               <span className="text-xs text-[#5A5A56] line-through">{formatEUR(product.previousPrice)}</span>
                             )}
                             {(product.rating !== undefined && product.reviewCount !== undefined) && (
-                              <span className="text-[10px] text-[#A6894E] flex items-center gap-0.5">
+                              <span className="text-[10px] text-gold-text flex items-center gap-0.5" aria-label={`${product.rating} de 5 estrellas`}>
                                 <Star className="w-3 h-3 fill-current" />
                                 {product.rating.toFixed(1)}
                               </span>
@@ -569,7 +624,7 @@ export function CheckoutView({
                   type="text"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus:outline-none focus:border-[#141413]"
+                  className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus-visible:outline-none focus-visible:border-[#141413]"
                 />
               </div>
               <div>
@@ -593,7 +648,7 @@ export function CheckoutView({
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Calle, número, piso y puerta"
-                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus:outline-none focus:border-[#141413]"
+                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus-visible:outline-none focus-visible:border-[#141413]"
               />
             </div>
 
@@ -605,7 +660,7 @@ export function CheckoutView({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Horario preferente, portal o indicaciones para el transportista"
-                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus:outline-none focus:border-[#141413]"
+                className="w-full px-3.5 py-2.5 border border-[#E5E5E0] text-sm focus-visible:outline-none focus-visible:border-[#141413]"
               />
             </div>
 
@@ -613,21 +668,21 @@ export function CheckoutView({
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="px-5 py-3 border border-[#E5E5E0] text-xs font-medium text-[#141413] cursor-pointer"
+                className="px-5 py-3 border border-[#E5E5E0] text-xs font-medium text-[#141413] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
               >
                 Volver
               </button>
               <button
                 type="button"
                 onClick={() => validateStep2() && setStep(3)}
-                className="px-7 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide cursor-pointer"
+                className="px-7 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
               >
                 Continuar al resumen
               </button>
             </div>
           </div>
 
-          <aside className="lg:col-span-5 bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-4">
+          <aside className="lg:col-span-5 sticky top-24 lg:top-32 bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
             <h2 className="text-sm font-semibold text-[#141413]">Tu pedido ({totals.itemCount})</h2>
             <ul className="divide-y divide-[#E5E5E0] text-xs max-h-56 overflow-y-auto">
               {items.map((item) => (
@@ -663,7 +718,7 @@ export function CheckoutView({
               <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
-                    <span className="text-[#A6894E]">—</span> Completa tu compra
+                    <span className="text-gold-text">—</span> Completa tu compra
                   </h3>
                   <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
                 </div>
@@ -673,15 +728,13 @@ export function CheckoutView({
                       key={product.id}
                       type="button"
                       onClick={() => onAddToCart(product, 1)}
-                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       <div className="flex items-center gap-3">
-                        <img
+                        <LazyImage
                           src={product.imageUrl}
                           alt={product.name}
-                          referrerPolicy="no-referrer"
-                          className="w-14 h-10 object-cover bg-[#F6F6F4] rounded"
-                          loading="lazy"
+                          className="w-14 h-10 shrink-0 rounded"
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-[#141413] truncate">{product.name}</p>
@@ -692,7 +745,7 @@ export function CheckoutView({
                               <span className="text-xs text-[#5A5A56] line-through">{formatEUR(product.previousPrice)}</span>
                             )}
                             {(product.rating !== undefined && product.reviewCount !== undefined) && (
-                              <span className="text-[10px] text-[#A6894E] flex items-center gap-0.5">
+                              <span className="text-[10px] text-gold-text flex items-center gap-0.5" aria-label={`${product.rating} de 5 estrellas`}>
                                 <Star className="w-3 h-3 fill-current" />
                                 {product.rating.toFixed(1)}
                               </span>
@@ -720,7 +773,7 @@ export function CheckoutView({
             {items.map((item) => (
               <div key={item.productId} className="py-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
-                  <img src={item.imageUrl} alt={item.name} referrerPolicy="no-referrer" className="w-16 h-12 object-cover bg-[#F6F6F4]" />
+                  <LazyImage src={item.imageUrl} alt={item.name} className="w-16 h-12 shrink-0" />
                   <div>
                     <p className="text-sm font-medium text-[#141413]">{item.name}</p>
                     <p className="text-xs text-[#5A5A56] tabular-nums">
@@ -733,7 +786,7 @@ export function CheckoutView({
             ))}
           </div>
 
-          <div className="lg:col-span-5 bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-4">
+          <aside className="lg:col-span-5 sticky top-24 lg:top-32 bg-[#F6F6F4] p-6 border border-[#E5E5E0] space-y-4 max-h-[calc(100vh-8rem)] overflow-y-auto">
             <h2 className="text-sm font-semibold text-[#141413]">Importes del pedido</h2>
             <div className="space-y-2 text-xs">
               <div className="flex justify-between text-[#5A5A56]">
@@ -766,7 +819,7 @@ export function CheckoutView({
               <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
-                    <span className="text-[#A6894E]">—</span> Completa tu compra
+                    <span className="text-gold-text">—</span> Completa tu compra
                   </h3>
                   <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
                 </div>
@@ -776,15 +829,13 @@ export function CheckoutView({
                       key={product.id}
                       type="button"
                       onClick={() => onAddToCart(product, 1)}
-                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                     >
                       <div className="flex items-center gap-3">
-                        <img
+                        <LazyImage
                           src={product.imageUrl}
                           alt={product.name}
-                          referrerPolicy="no-referrer"
-                          className="w-14 h-10 object-cover bg-[#F6F6F4] rounded"
-                          loading="lazy"
+                          className="w-14 h-10 shrink-0 rounded"
                         />
                         <div className="flex-1 min-w-0">
                           <p className="text-sm font-medium text-[#141413] truncate">{product.name}</p>
@@ -795,7 +846,7 @@ export function CheckoutView({
                               <span className="text-xs text-[#5A5A56] line-through">{formatEUR(product.previousPrice)}</span>
                             )}
                             {(product.rating !== undefined && product.reviewCount !== undefined) && (
-                              <span className="text-[10px] text-[#A6894E] flex items-center gap-0.5">
+                              <span className="text-[10px] text-gold-text flex items-center gap-0.5" aria-label={`${product.rating} de 5 estrellas`}>
                                 <Star className="w-3 h-3 fill-current" />
                                 {product.rating.toFixed(1)}
                               </span>
@@ -817,19 +868,19 @@ export function CheckoutView({
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="px-4 py-3 border border-[#E5E5E0] bg-white text-xs font-medium cursor-pointer"
+                className="px-4 py-3 border border-[#E5E5E0] bg-white text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
               >
                 Volver
               </button>
               <button
                 type="button"
                 onClick={() => setStep(4)}
-                className="flex-1 py-3 bg-[#141413] text-white text-xs font-medium cursor-pointer"
+                className="flex-1 py-3 bg-[#141413] text-white text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
               >
                 Continuar al pago
               </button>
             </div>
-          </div>
+          </aside>
         </div>
       )}
 
@@ -860,7 +911,7 @@ export function CheckoutView({
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="px-5 py-3 border border-[#E5E5E0] text-xs font-medium cursor-pointer"
+              className="px-5 py-3 border border-[#E5E5E0] text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
             >
               Volver
             </button>
@@ -868,7 +919,7 @@ export function CheckoutView({
               type="button"
               disabled={creating}
               onClick={handleCreateOrder}
-              className="px-7 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] disabled:opacity-60 cursor-pointer"
+              className="px-7 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] disabled:opacity-60 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
             >
               {creating ? 'Generando pedido...' : 'Confirmar pedido y ver datos bancarios'}
             </button>
@@ -891,7 +942,7 @@ export function CheckoutView({
                     type="button"
                     onClick={() => copyValue('code', createdOrder.orderCode)}
                     aria-label="Copiar código de pedido"
-                    className="p-1.5 text-[#5A5A56] hover:text-[#141413] cursor-pointer"
+                    className="p-1.5 text-[#5A5A56] hover:text-[#141413] cursor-pointer btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                   >
                     {copiedKey === 'code' ? <Check className="w-4 h-4 text-[#876E3A]" /> : <Copy className="w-4 h-4" />}
                   </button>
@@ -916,7 +967,7 @@ export function CheckoutView({
                         type="button"
                         onClick={() => copyValue('iban', bankSettings.iban)}
                         aria-label="Copiar IBAN"
-                        className="text-[#5A5A56] hover:text-[#141413] cursor-pointer"
+                        className="text-[#5A5A56] hover:text-[#141413] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                       >
                         {copiedKey === 'iban' ? <Check className="w-3.5 h-3.5 text-[#876E3A]" /> : <Copy className="w-3.5 h-3.5" />}
                       </button>
@@ -961,7 +1012,7 @@ export function CheckoutView({
                 </label>
                 <label
                   htmlFor="rcp-file"
-                  className="flex items-center gap-3 px-4 py-3 border border-dashed border-[#A6894E] bg-[#F6F6F4] text-xs text-[#141413] cursor-pointer hover:bg-[#ECECE8]"
+                  className="flex items-center gap-3 px-4 py-3 border border-dashed border-[#A6894E] bg-[#F6F6F4] text-xs text-[#141413] cursor-pointer hover:bg-[#ECECE8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   <Upload className="w-4 h-4 text-[#876E3A]" aria-hidden="true" />
                   <span className="truncate">
@@ -1026,7 +1077,7 @@ export function CheckoutView({
               <button
                 type="submit"
                 disabled={uploadingReceipt}
-                className="w-full py-3.5 bg-[#141413] text-white text-xs font-semibold tracking-wide hover:bg-[#2a2a27] disabled:opacity-60 cursor-pointer"
+                className="w-full py-3.5 bg-[#141413] text-white text-xs font-semibold tracking-wide hover:bg-[#2a2a27] disabled:opacity-60 cursor-pointer btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
               >
                 {uploadingReceipt ? 'ENVIANDO JUSTIFICANTE...' : 'ENVIAR JUSTIFICANTE Y CONFIRMAR PEDIDO'}
               </button>
@@ -1047,14 +1098,14 @@ export function CheckoutView({
             <button
               type="button"
               onClick={() => onGoTracking(createdOrder.orderCode)}
-              className="px-6 py-3 bg-[#141413] text-white text-xs font-medium cursor-pointer"
+              className="px-6 py-3 bg-[#141413] text-white text-xs font-medium cursor-pointer btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Seguimiento del pedido
             </button>
             <button
               type="button"
               onClick={onBackToCatalog}
-              className="px-6 py-3 border border-[#E5E5E0] bg-white text-xs font-medium text-[#141413] cursor-pointer"
+              className="px-6 py-3 border border-[#E5E5E0] bg-white text-xs font-medium text-[#141413] cursor-pointer btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Volver a la tienda
             </button>

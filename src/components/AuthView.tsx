@@ -1,6 +1,6 @@
 import { useCallback, useState, type FormEvent } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { Mail, Lock, User as UserIcon, ArrowLeft, AlertCircle } from 'lucide-react';
+import { Mail, Lock, User as UserIcon, ArrowLeft, AlertCircle, ChevronRight } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { isValidEmail } from '../lib/commerce';
 import { subscribeNewsletter } from '../lib/storeService';
@@ -109,14 +109,14 @@ export function AuthView({
         <button
           type="button"
           onClick={handleLogout}
-          className="inline-flex items-center gap-2 px-6 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
         >
           Cerrar sesión
         </button>
         <button
           type="button"
           onClick={onNavigateToHome}
-          className="mt-4 text-xs font-medium text-gold-text underline underline-offset-4 hover:text-gold-dark cursor-pointer"
+          className="mt-4 text-xs font-medium text-gold-text underline underline-offset-4 hover:text-gold-dark cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded"
         >
           Volver al catálogo
         </button>
@@ -133,7 +133,7 @@ export function AuthView({
         <button
           type="button"
           onClick={onNavigateToHome}
-          className="inline-flex items-center gap-2 text-xs font-medium text-[#5A5A56] hover:text-[#141413] cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-medium text-[#5A5A56] hover:text-[#141413] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" /> Volver al inicio
         </button>
@@ -178,7 +178,7 @@ export function AuthView({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Juan Pérez"
-                className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus:outline-none focus:border-[#141413]"
+                className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus-visible:outline-none focus-visible:border-[#141413] focus-visible:ring-2 focus-visible:ring-[#A6894E]"
                 required
               />
             </div>
@@ -193,7 +193,7 @@ export function AuthView({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="tu@correo.es"
-              className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus:outline-none focus:border-[#141413]"
+              className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus-visible:outline-none focus-visible:border-[#141413] focus-visible:ring-2 focus-visible:ring-[#A6894E]"
               required
             />
           </div>
@@ -207,7 +207,7 @@ export function AuthView({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus:outline-none focus:border-[#141413]"
+              className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus-visible:outline-none focus-visible:border-[#141413] focus-visible:ring-2 focus-visible:ring-[#A6894E]"
               required
               minLength={8}
             />
@@ -223,7 +223,7 @@ export function AuthView({
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus:outline-none focus:border-[#141413]"
+                className="w-full px-3 py-2 bg-white border border-[#E5E5E0] text-xs font-mono focus-visible:outline-none focus-visible:border-[#141413] focus-visible:ring-2 focus-visible:ring-[#A6894E]"
                 required
                 minLength={8}
               />
@@ -233,21 +233,41 @@ export function AuthView({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3.5 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] disabled:opacity-60 transition-colors cursor-pointer"
+            className="w-full py-3.5 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] disabled:opacity-60 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             {loading ? 'Procesando…' : isLogin ? 'Iniciar sesión' : isRegister ? 'Crear cuenta' : 'Enviar enlace'}
           </button>
 
           {mode !== 'forgot' && (
             <p className="text-[11px] text-[#5A5A56] text-center">
-              {isLogin
-                ? `¿No tienes cuenta? <button type="button" onClick={() => setMode('register')} className="text-[#141413] font-medium underline underline-offset-2 hover:text-[#876E3A] cursor-pointer">Regístrate</button>`
-                : `¿Ya tienes cuenta? <button type="button" onClick={() => setMode('login')} className="text-[#141413] font-medium underline underline-offset-2 hover:text-[#876E3A] cursor-pointer">Inicia sesión</button>`}
+              {isLogin ? (
+                <>
+                  ¿No tienes cuenta?{' '}
+                  <button
+                    type="button"
+                    onClick={() => setMode('register')}
+                    className="text-[#141413] font-medium underline underline-offset-2 hover:text-[#876E3A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded"
+                  >
+                    Regístrate
+                  </button>
+                </>
+              ) : (
+                <>
+                  ¿Ya tienes cuenta?{' '}
+                  <button
+                    type="button"
+                    onClick={() => setMode('login')}
+                    className="text-[#141413] font-medium underline underline-offset-2 hover:text-[#876E3A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded"
+                  >
+                    Inicia sesión
+                  </button>
+                </>
+              )}
               <br />
               <button
                 type="button"
                 onClick={() => setMode('forgot')}
-                className="text-gold-text font-medium underline underline-offset-2 hover:text-gold-dark cursor-pointer"
+                className="text-gold-text font-medium underline underline-offset-2 hover:text-gold-dark cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded"
               >
                 ¿Olvidaste tu contraseña?
               </button>

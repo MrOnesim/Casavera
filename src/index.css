@@ -69,6 +69,131 @@
   animation-play-state: paused;
 }
 
+/* ── Micro-interactions ── */
+
+/* Button press scale + ripple */
+@keyframes button-press {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes ripple {
+  from { transform: scale(0); opacity: 0.3; }
+  to { transform: scale(4); opacity: 0; }
+}
+.btn-interactive {
+  position: relative;
+  overflow: hidden;
+}
+.btn-interactive:active {
+  animation: button-press 0.1s ease-out;
+}
+.btn-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  pointer-events: none;
+}
+.btn-interactive:active::after {
+  animation: ripple 0.4s ease-out;
+}
+
+/* Cart drawer slide animation */
+@keyframes drawer-slide-in {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes drawer-slide-out {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+@keyframes drawer-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes drawer-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.drawer-enter {
+  animation: drawer-slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.drawer-exit {
+  animation: drawer-slide-out 0.2s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+.drawer-backdrop-enter {
+  animation: drawer-backdrop-in 0.2s ease forwards;
+}
+.drawer-backdrop-exit {
+  animation: drawer-backdrop-out 0.2s ease forwards;
+}
+
+/* Toast slide-in */
+@keyframes toast-slide-in {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes toast-slide-out {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(100%); opacity: 0; }
+}
+.toast-enter {
+  animation: toast-slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.toast-exit {
+  animation: toast-slide-out 0.2s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+}
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-stone) 25%,
+    var(--color-stone-deep) 50%,
+    var(--color-stone) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* View transitions for page navigation */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(root) {
+  animation-name: -ua-view-transition-fade-out;
+}
+::view-transition-new(root) {
+  animation-name: -ua-view-transition-fade-in;
+}
+
+/* View transition names for specific elements */
+.view-transition-page {
+  view-transition-name: page-content;
+}
+.view-transition-header {
+  view-transition-name: header;
+}
+.view-transition-cart {
+  view-transition-name: cart-drawer;
+}
+.view-transition-product-image {
+  view-transition-name: product-image;
+}
+.view-transition-product-title {
+  view-transition-name: product-title;
+}
+
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -76,5 +201,17 @@
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+  .btn-interactive:active,
+  .btn-interactive::after,
+  .drawer-enter,
+  .drawer-exit,
+  .drawer-backdrop-enter,
+  .drawer-backdrop-exit,
+  .toast-enter,
+  .toast-exit,
+  .skeleton-shimmer {
+    animation: none !important;
+    transition: none !important;
   }
 }

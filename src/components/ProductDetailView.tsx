@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar, Package, Weight, Leaf, Shield, Box } from 'lucide-react';
-import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
+import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar, Package, Weight, Leaf, Shield, Box, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { AVAILABILITY_LABELS, computeAvailability, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews } from '../lib/storeService';
 import type { Category, Product, ReviewRecord } from '../types';
 import { ProductCard } from './ProductCard';
@@ -9,6 +9,7 @@ import { Breadcrumbs, buildProductBreadcrumbs } from './Breadcrumbs';
 import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 import { SEOHead } from './SEOHead';
 import { ReviewList } from './ReviewList';
+import { LazyImage } from './LazyImage';
 
 interface ProductDetailViewProps {
   product: Product;
@@ -84,33 +85,6 @@ export function ProductDetailView({
       .catch(() => setReviews([]));
   }, [product.id, product.imageUrl]);
 
-  // Structured data (SEO): Product JSON-LD injected for crawlers.
-  useEffect(() => {
-    const data = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.name,
-      image: product.imageUrl,
-      description: product.shortDescription || product.longDescription || '',
-      sku: product.sku,
-      ...(product.brand ? { brand: { '@type': 'Brand', name: product.brand } } : {}),
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'EUR',
-        price: product.price.toFixed(2),
-        availability:
-          product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-      },
-    };
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
-    document.head.appendChild(script);
-    return () => {
-      document.head.removeChild(script);
-    };
-  }, [product]);
-
   const galleryImages = useMemo(() => {
     const extra = (product.gallery || []).filter((g) => g && g !== product.imageUrl);
     return [product.imageUrl, ...extra].filter(Boolean);
@@ -151,17 +125,31 @@ export function ProductDetailView({
           price: product.price,
           imageUrl: product.imageUrl,
           shortDescription: product.shortDescription,
+          longDescription: product.longDescription,
           brand: product.brand,
+          model: product.model,
           availability: product.availability,
+          rating: product.rating,
+          reviewCount: product.reviewCount,
+          dimensions: product.dimensions,
+          weightKg: product.weightKg,
+          energyClass: product.energyClass,
+          warrantyYears: product.warrantyYears,
+          materials: product.materials,
+          specs: product.specs,
         }}
         breadcrumbs={breadcrumbItems}
         organization={orgData}
+        searchAction={{
+          target: 'https://casavera.es/catalogo?q={search_term_string}',
+          queryInput: 'required name=search_term_string',
+        }}
       />
       <Breadcrumbs items={buildProductBreadcrumbs(product, categories)} />
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-2 text-xs text-[#5A5A56] hover:text-[#141413] mb-8 cursor-pointer"
+        className="inline-flex items-center gap-2 text-xs text-[#5A5A56] hover:text-[#141413] mb-8 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded"
       >
         <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
         <span>Volver al catálogo</span>
@@ -187,15 +175,15 @@ export function ProductDetailView({
                   onClick={() => setMainImage(img)}
                   aria-label={`Ver imagen ${idx + 1} de ${product.name}`}
                   aria-current={mainImage === img}
-                  className={`aspect-[4/3] overflow-hidden bg-[#F6F6F4] border transition-colors cursor-pointer ${
+                  className={`aspect-[4/3] overflow-hidden bg-[#F6F6F4] border transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${
                     mainImage === img ? 'border-[#141413]' : 'border-transparent hover:border-[#E5E5E0]'
                   }`}
                 >
-                  <img
+                  <LazyImage
                     src={img}
                     alt={`${product.name} — vista ${idx + 1}`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full"
+                    priority={idx === 0}
                   />
                 </button>
               ))}
@@ -221,21 +209,41 @@ export function ProductDetailView({
             )}
           </div>
 
-          <div className="border-y border-[#E5E5E0] py-5">
-            <div className="flex items-baseline gap-3">
-              <span className="text-2xl font-semibold text-[#141413] tabular-nums">
-                {formatEUR(product.price)}
-              </span>
-              {product.previousPrice && product.previousPrice > product.price && (
-                <span className="text-sm text-[#5A5A56] line-through tabular-nums">
-                  {formatEUR(product.previousPrice)}
-                </span>
-              )}
-            </div>
-            <p className="text-xs text-[#5A5A56] mt-1">
-              IVA incluido · {AVAILABILITY_LABELS[product.availability]} ({product.stock} uds. disponibles)
-            </p>
-          </div>
+          {(() => {
+            const availability = computeAvailability(product.stock);
+            const isLowStock = availability === 'pocas_unidades';
+            const isOutOfStock = availability === 'agotado';
+
+            return (
+              <div className="border-y border-[#E5E5E0] py-5">
+                <div className="flex items-baseline gap-3 flex-wrap">
+                  <span className="text-2xl font-semibold text-[#141413] tabular-nums">
+                    {formatEUR(product.price)}
+                  </span>
+                  {product.previousPrice && product.previousPrice > product.price && (
+                    <span className="text-sm text-[#5A5A56] line-through tabular-nums">
+                      {formatEUR(product.previousPrice)}
+                    </span>
+                  )}
+                  {/* Visual Stock Badge */}
+                  <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-[0.1em] ml-auto ${
+                    isOutOfStock ? 'bg-[#B91C1C]/10 text-[#B91C1C]' :
+                    isLowStock ? 'bg-[#D97706]/10 text-[#D97706]' :
+                    'bg-[#16A34A]/10 text-[#16A34A]'
+                  }`}>
+                    {isOutOfStock && <AlertCircle className="w-3 h-3" aria-hidden="true" />}
+                    {isLowStock && <Package className="w-3 h-3" aria-hidden="true" />}
+                    {!isOutOfStock && !isLowStock && <CheckCircle2 className="w-3 h-3" aria-hidden="true" />}
+                    {AVAILABILITY_LABELS[availability]}
+                    {isLowStock && ` (${product.stock})`}
+                  </span>
+                </div>
+                <p className="text-xs text-[#5A5A56] mt-1">
+                  IVA incluido · {AVAILABILITY_LABELS[availability]} ({product.stock} uds. disponibles)
+                </p>
+              </div>
+            );
+          })()}
 
           <p className="text-sm text-[#5A5A56] leading-relaxed">
             {product.longDescription || product.shortDescription}
@@ -247,7 +255,7 @@ export function ProductDetailView({
                 type="button"
                 aria-label="Reducir cantidad"
                 onClick={() => setQty((q) => Math.max(1, q - 1))}
-                className="p-3 text-[#141413] hover:bg-[#F6F6F4] cursor-pointer"
+                className="p-3 text-[#141413] hover:bg-[#F6F6F4] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded btn-interactive"
               >
                 <Minus className="w-3.5 h-3.5" />
               </button>
@@ -256,7 +264,7 @@ export function ProductDetailView({
                 type="button"
                 aria-label="Aumentar cantidad"
                 onClick={() => setQty((q) => Math.min(Math.max(1, product.stock), q + 1))}
-                className="p-3 text-[#141413] hover:bg-[#F6F6F4] cursor-pointer"
+                className="p-3 text-[#141413] hover:bg-[#F6F6F4] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded btn-interactive"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -266,7 +274,7 @@ export function ProductDetailView({
               type="button"
               disabled={product.stock <= 0}
               onClick={() => onAddToCart(product, qty)}
-              className="flex-1 py-3.5 px-6 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] disabled:bg-[#E5E5E0] disabled:text-[#5A5A56] transition-colors cursor-pointer"
+              className="flex-1 py-3.5 px-6 bg-[#141413] text-white text-xs font-medium tracking-wide hover:bg-[#2a2a27] disabled:bg-[#E5E5E0] disabled:text-[#5A5A56] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] btn-interactive"
             >
               {product.stock <= 0 ? 'Sin stock disponible' : 'Añadir al carrito'}
             </button>
@@ -304,7 +312,7 @@ export function ProductDetailView({
           {/* Technical specifications - Accordion */}
           <div className="pt-4">
             <details className="group border border-[#E5E5E0] rounded-lg overflow-hidden" open>
-              <summary className="flex items-center justify-between p-4 bg-[#FAFAF9] cursor-pointer list-none">
+              <summary className="flex items-center justify-between p-4 bg-[#FAFAF9] cursor-pointer list-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
                 <div className="flex items-center gap-3">
                   <Package className="w-5 h-5 text-[#876E3A]" aria-hidden="true" />
                   <h2 className="text-sm font-semibold text-[#141413]">Ficha técnica completa</h2>
@@ -409,7 +417,7 @@ export function ProductDetailView({
               open={openFaqIndex === idx}
               onToggle={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
             >
-              <summary className="flex items-center justify-between py-4 cursor-pointer list-none">
+              <summary className="flex items-center justify-between py-4 cursor-pointer list-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
                 <h3 className="text-base font-medium text-[#141413] pr-8">{faq.q}</h3>
                 <ChevronDown
                   className="w-5 h-5 text-[#876E3A] shrink-0 transition-transform duration-200 group-open:rotate-180"

@@ -118,6 +118,10 @@ export function CatalogView({
         }
         breadcrumbs={breadcrumbItems}
         organization={orgData}
+        searchAction={{
+          target: 'https://casavera.es/catalogo?q={search_term_string}',
+          queryInput: 'required name=search_term_string',
+        }}
       />
       {(initialCategoryId && initialCategoryId !== 'all') || onlyOffers ? (
         <Breadcrumbs items={buildCategoryBreadcrumbs(initialCategoryId, categories)} />
@@ -126,7 +130,7 @@ export function CatalogView({
       )}
       <div className="border-b border-[#E5E5E0] pb-8 mb-8">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}
+          <span className="text-gold-text">—</span> {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}
         </p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413]">
@@ -146,7 +150,7 @@ export function CatalogView({
           <button
             type="button"
             onClick={() => setSelectedCategory('all')}
-            className={`border-b-2 px-1 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`border-b-2 px-1 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${
               selectedCategory === 'all'
                 ? 'border-[#A6894E] text-[#141413]'
                 : 'border-transparent text-[#5A5A56] hover:border-[#E5E5E0] hover:text-[#141413]'
@@ -168,7 +172,7 @@ export function CatalogView({
                 type="button"
                 aria-label={cat.name}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`border-b-2 px-1 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`border-b-2 px-1 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] ${
                   selectedCategory === cat.id
                     ? 'border-[#A6894E] text-[#141413]'
                     : 'border-transparent text-[#5A5A56] hover:border-[#E5E5E0] hover:text-[#141413]'
@@ -193,7 +197,7 @@ export function CatalogView({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por nombre, marca o SKU..."
-              className="w-full pl-10 pr-4 py-2.5 border border-[#E5E5E0] text-sm text-[#141413] focus:outline-none focus:border-[#141413]"
+              className="w-full pl-10 pr-4 py-2.5 border border-[#E5E5E0] text-sm text-[#141413] focus-visible:outline-none focus-visible:border-[#141413]"
             />
           </div>
 
@@ -219,7 +223,7 @@ export function CatalogView({
                 type="checkbox"
                 checked={inStockOnly}
                 onChange={(e) => setInStockOnly(e.target.checked)}
-                className="accent-[#141413]"
+                className="accent-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
               />
               Solo en stock
             </label>
@@ -231,7 +235,7 @@ export function CatalogView({
               id="catalog-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-              className="w-full px-3 py-2.5 border border-[#E5E5E0] bg-white text-xs text-[#141413] focus:outline-none focus:border-[#141413]"
+              className="w-full px-3 py-2.5 border border-[#E5E5E0] bg-white text-xs text-[#141413] focus-visible:outline-none focus-visible:border-[#141413]"
             >
               <option value="featured">Orden destacado</option>
               <option value="price_asc">Precio: menor a mayor</option>
@@ -257,7 +261,7 @@ export function CatalogView({
               setInStockOnly(false);
               setMaxPrice(600);
             }}
-            className="mt-5 px-5 py-2.5 bg-[#141413] text-white text-xs font-medium cursor-pointer"
+            className="mt-5 px-5 py-2.5 bg-[#141413] text-white text-xs font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             Restablecer filtros
           </button>
@@ -290,7 +294,7 @@ export function CatalogView({
           <button
             type="button"
             onClick={() => setCompareOpen(true)}
-            className="px-3.5 py-1.5 bg-white text-[#141413] text-xs font-medium whitespace-nowrap cursor-pointer"
+            className="px-3.5 py-1.5 bg-white text-[#141413] text-xs font-medium whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             Comparar
           </button>
@@ -298,7 +302,7 @@ export function CatalogView({
             type="button"
             onClick={() => setCompareIds([])}
             aria-label="Limpiar comparador"
-            className="text-white/70 hover:text-white cursor-pointer"
+            className="text-white/70 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -320,7 +324,7 @@ export function CatalogView({
                 type="button"
                 onClick={() => setCompareOpen(false)}
                 aria-label="Cerrar comparativa"
-                className="p-2 text-[#5A5A56] hover:text-[#141413] cursor-pointer"
+                className="p-2 text-[#5A5A56] hover:text-[#141413] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -386,7 +390,7 @@ export function CatalogView({
                             onAddToCart(p);
                             setCompareOpen(false);
                           }}
-                          className="px-4 py-2 bg-[#141413] text-white text-xs cursor-pointer disabled:opacity-40"
+                          className="px-4 py-2 bg-[#141413] text-white text-xs cursor-pointer disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                         >
                           Añadir al carrito
                         </button>

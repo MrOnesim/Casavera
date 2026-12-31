@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowLeftRight, Plus, Star } from 'lucide-react';
-import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
+import { ArrowLeftRight, Plus, Star, AlertCircle, CheckCircle2, Package } from 'lucide-react';
+import { AVAILABILITY_LABELS, computeAvailability, formatEUR } from '../lib/commerce';
 import type { Product } from '../types';
+import { LazyImage } from './LazyImage';
 
 interface ProductCardProps {
   product: Product;
@@ -33,21 +34,12 @@ export function ProductCard({
         onClick={() => onSelect(product)}
         className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F6F4] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
       >
-        {!imgFailed ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            loading="lazy"
-          />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-[#F6F6F4] px-6 text-center">
-            <span className="font-serif-display text-xl text-[#141413]">{product.name}</span>
-            <span className="text-[11px] font-mono text-[#5A5A56] mt-1">{product.sku}</span>
-          </div>
-        )}
+        <LazyImage
+          src={product.imageUrl}
+          alt={product.name}
+          className="w-full h-full"
+          onError={() => setImgFailed(true)}
+        />
         {discountPct > 0 && (
           <span className="absolute left-3 top-3 bg-[#141413] px-2 py-1 text-[11px] font-semibold tabular-nums text-white">
             −{discountPct}%
@@ -58,6 +50,36 @@ export function ProductCard({
             Nuevo
           </span>
         )}
+
+        {/* Stock Status Badge */}
+        {(() => {
+          const availability = computeAvailability(product.stock);
+          const isLowStock = availability === 'pocas_unidades';
+          const isOutOfStock = availability === 'agotado';
+
+          if (isOutOfStock) {
+            return (
+              <span className="absolute right-3 top-3 bg-[#B91C1C] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white flex items-center gap-1">
+                <AlertCircle className="w-3 h-3" aria-hidden="true" />
+                Agotado
+              </span>
+            );
+          }
+          if (isLowStock) {
+            return (
+              <span className="absolute right-3 top-3 bg-[#D97706] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white flex items-center gap-1">
+                <Package className="w-3 h-3" aria-hidden="true" />
+                Pocas unidades ({product.stock})
+              </span>
+            );
+          }
+          return (
+            <span className="absolute right-3 top-3 bg-[#16A34A] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white flex items-center gap-1">
+              <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
+              En stock
+            </span>
+          );
+        })()}
       </button>
 
       <div className="pt-4 flex flex-col flex-1">
@@ -81,7 +103,7 @@ export function ProductCard({
 
         {(product.rating !== undefined && product.reviewCount !== undefined) && (
           <div className="mt-2 flex items-center gap-1.5 text-xs text-[#5A5A56]">
-            <div className="flex items-center gap-0.5 text-[#A6894E]" aria-label={`${product.rating} de 5 estrellas`}>
+            <div className="flex items-center gap-0.5 text-gold-text" aria-label={`${product.rating} de 5 estrellas`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star
                   key={i}
@@ -109,9 +131,22 @@ export function ProductCard({
                 </span>
               )}
             </div>
-            <span className="text-[11px] text-[#5A5A56] mt-0.5">
-              {AVAILABILITY_LABELS[product.availability]} · IVA incluido
-            </span>
+            {(() => {
+              const availability = computeAvailability(product.stock);
+              return (
+                <span className="text-[11px] text-[#5A5A56] mt-0.5 flex items-center gap-1">
+                  <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-[0.1em] ${
+                    availability === 'agotado' ? 'bg-[#B91C1C]/10 text-[#B91C1C]' :
+                    availability === 'pocas_unidades' ? 'bg-[#D97706]/10 text-[#D97706]' :
+                    'bg-[#16A34A]/10 text-[#16A34A]'
+                  }`}>
+                    {AVAILABILITY_LABELS[availability]}
+                    {availability === 'pocas_unidades' && ` (${product.stock})`}
+                  </span>
+                  <span aria-hidden="true">·</span> IVA incluido
+                </span>
+              );
+            })()}
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
@@ -121,7 +156,7 @@ export function ProductCard({
                 onClick={() => onToggleCompare(product)}
                 aria-label={`${isCompared ? 'Quitar de' : 'Añadir a'} comparador: ${product.name}`}
                 aria-pressed={isCompared}
-                className={`p-2 border transition-colors cursor-pointer ${
+                className={`p-2 border transition-colors cursor-pointer btn-interactive ${
                   isCompared
                     ? 'border-[#A6894E] bg-[#A6894E]/10 text-[#876E3A]'
                     : 'border-[#E5E5E0] text-[#5A5A56] hover:border-[#141413] hover:text-[#141413]'
@@ -135,7 +170,7 @@ export function ProductCard({
               disabled={product.stock <= 0}
               onClick={() => onAddToCart(product)}
               aria-label={`Añadir al carrito: ${product.name}`}
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#141413] text-white text-xs font-medium hover:bg-[#2a2a27] disabled:bg-[#E5E5E0] disabled:text-[#5A5A56] disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-[#141413] text-white text-xs font-medium hover:bg-[#2a2a27] disabled:bg-[#E5E5E0] disabled:text-[#5A5A56] disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer btn-interactive"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{product.stock <= 0 ? 'Agotado' : 'Añadir'}</span>

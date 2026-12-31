@@ -30,7 +30,7 @@ export function ReviewList({ reviews, productId }: ReviewListProps) {
               {reviews.length} {reviews.length === 1 ? 'reseña' : 'reseñas'} de clientes que compraron este producto
             </p>
           </div>
-          <div className="flex items-center gap-2 text-[#A6894E]" aria-label={`${averageRating.toFixed(1)} de 5 estrellas`}>
+          <div className="flex items-center gap-2 text-gold-text" aria-label={`${averageRating.toFixed(1)} de 5 estrellas`}>
             {Array.from({ length: 5 }).map((_, i) => (
               <Star
                 key={i}
@@ -69,7 +69,7 @@ export function ReviewList({ reviews, productId }: ReviewListProps) {
               <article key={rev.id} className="py-4">
                 <div className="flex items-center justify-between gap-2 mb-1 flex-wrap">
                   <span className="text-sm font-semibold text-[#141413]">{rev.authorName}</span>
-                  <div className="flex items-center gap-0.5 text-[#A6894E]" aria-label={`${rev.rating} de 5 estrellas`}>
+                  <div className="flex items-center gap-0.5 text-gold-text" aria-label={`${rev.rating} de 5 estrellas`}>
                     {Array.from({ length: rev.rating }).map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-current" />
                     ))}
@@ -159,8 +159,8 @@ function ReviewForm({ productId }: ReviewFormProps) {
                     aria-checked={rating === value}
                     aria-label={`${value} estrella${value > 1 ? 's' : ''}`}
                     onClick={() => setRating(value)}
-                    className={`p-1 transition-colors cursor-pointer ${
-                      rating >= value ? 'text-[#A6894E]' : 'text-[#E5E5E0] hover:text-[#A6894E]'
+                    className={`p-1 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E] rounded ${
+                      rating >= value ? 'text-gold-text' : 'text-[#E5E5E0] hover:text-gold-text'
                     }`}
                   >
                     <Star className="w-6 h-6 fill-current" />

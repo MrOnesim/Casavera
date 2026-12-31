@@ -9,6 +9,7 @@ import { Reveal } from './Reveal';
 import { SEOHead } from './SEOHead';
 import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 import { CountUp } from './CountUp';
+import { LazyImage } from './LazyImage';
 
 interface HomeViewProps {
   categories: Category[];
@@ -91,6 +92,11 @@ export function HomeView({
     { name: 'Inicio', url: 'https://casavera.es/' },
   ];
 
+  const searchAction = {
+    target: 'https://casavera.es/catalogo?q={search_term_string}',
+    queryInput: 'required name=search_term_string',
+  };
+
   return (
     <main>
       <SEOHead
@@ -101,15 +107,16 @@ export function HomeView({
         ogType="website"
         breadcrumbs={breadcrumbItems}
         organization={orgData}
+        searchAction={searchAction}
       />
       {/* Hero — full-bleed background image, editorial overlay */}
       <section className="relative overflow-hidden border-b border-[#E5E5E0] bg-[#141413]">
         <div className="absolute inset-0" aria-hidden="true">
-          <img
+          <LazyImage
             src={HERO_IMAGE_URL}
             alt=""
-            referrerPolicy="no-referrer"
-            className="h-full w-full object-cover"
+            className="h-full w-full"
+            priority={true}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#141413]/85 via-[#141413]/60 to-[#141413]/25" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#141413]/50 via-transparent to-transparent" />
@@ -125,7 +132,7 @@ export function HomeView({
                 Electrodomésticos sobrios para un{' '}
                 {heroPill && (
                   <span className="mx-1 inline-block h-[0.68em] w-[1.85em] overflow-hidden rounded-full align-[-0.1em]" aria-hidden="true">
-                    <img src={heroPill} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                    <LazyImage src={heroPill} alt="" className="h-full w-full" priority={true} />
                   </span>
                 )}{' '}
                 <em className="italic text-[#E7CF9B]">hogar en orden</em>
@@ -151,7 +158,7 @@ export function HomeView({
                 <button
                   type="submit"
                   aria-label="Buscar en catálogo"
-                  className="shrink-0 cursor-pointer px-4 py-3.5 text-[#141413] transition-colors hover:text-[#876E3A]"
+                  className="shrink-0 cursor-pointer px-4 py-3.5 text-[#141413] transition-colors hover:text-[#876E3A] btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   <Search className="w-4 h-4" />
                 </button>
@@ -161,7 +168,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('catalog')}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#141413] text-xs font-medium tracking-wide hover:bg-[#ECECE8] transition-colors cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-[#141413] text-xs font-medium tracking-wide hover:bg-[#ECECE8] transition-colors cursor-pointer whitespace-nowrap btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   <span>Explorar catálogo ({publishedCount})</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -169,7 +176,7 @@ export function HomeView({
                 <button
                   type="button"
                   onClick={() => onNavigate('offers')}
-                  className="text-xs font-medium text-white underline underline-offset-4 decoration-[#E7CF9B] hover:text-[#E7CF9B] transition-colors cursor-pointer whitespace-nowrap"
+                  className="text-xs font-medium text-white underline underline-offset-4 decoration-[#E7CF9B] hover:text-[#E7CF9B] transition-colors cursor-pointer whitespace-nowrap btn-interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   Ver ofertas de temporada
                 </button>
@@ -271,7 +278,7 @@ export function HomeView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-              <span className="text-[#A6894E]">—</span> Categorías
+              <span className="text-gold-text">—</span> Categorías
             </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
               Seis familias, <em className="italic text-[#876E3A]">un hogar en orden</em>
@@ -306,11 +313,9 @@ export function HomeView({
                 </div>
                 <div className="flex shrink-0 items-center gap-4">
                   {cat.imageUrl && (
-                    <img
+                    <LazyImage
                       src={cat.imageUrl}
                       alt=""
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
                       className="hidden h-14 w-20 object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:block"
                     />
                   )}
@@ -330,13 +335,13 @@ export function HomeView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-              <span className="text-[#A6894E]">—</span> Selección destacada
+              <span className="text-gold-text">—</span> Selección destacada
             </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
               Imprescindibles{' '}
               {featuredProducts[0] && (
                 <span className="mx-1 inline-block h-[0.68em] w-[1.85em] overflow-hidden rounded-full align-[-0.1em]" aria-hidden="true">
-                  <img src={featuredProducts[0].imageUrl} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+                  <LazyImage src={featuredProducts[0].imageUrl} alt="" className="h-full w-full" />
                 </span>
               )}{' '}
               <em className="italic text-[#876E3A]">de temporada</em>
@@ -371,7 +376,7 @@ export function HomeView({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-                  <span className="text-[#A6894E]">—</span> Ofertas especiales
+                  <span className="text-gold-text">—</span> Ofertas especiales
                 </p>
                 <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413]">
                   Precios reducidos <em className="italic text-[#876E3A]">hasta abril 2027</em>
@@ -402,7 +407,7 @@ export function HomeView({
             <div className="pt-8 border-t border-[#E5E5E0]">
               <div className="mb-10">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-                  <span className="text-[#A6894E]">—</span> Nuevas incorporaciones
+                  <span className="text-gold-text">—</span> Nuevas incorporaciones
                 </p>
                 <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413]">
                   Recién llegados <em className="italic text-[#876E3A]">al catálogo</em>
@@ -428,7 +433,7 @@ export function HomeView({
       <section className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-20">
         <Reveal className="max-w-xl mx-auto text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-            <span className="text-[#A6894E]">—</span> Boletín CASAVERA
+            <span className="text-gold-text">—</span> Boletín CASAVERA
           </p>
           <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
             Novedades y <em className="italic text-[#876E3A]">códigos promocionales</em>
@@ -468,7 +473,7 @@ export function HomeView({
                   type="checkbox"
                   checked={newsletterConsent}
                   onChange={(e) => setNewsletterConsent(e.target.checked)}
-                  className="mt-0.5 accent-[#141413]"
+                  className="mt-0.5 accent-[#141413] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 />
                 <span>Acepto recibir comunicaciones comerciales de CASAVERA conforme a la política de privacidad (RGPD).</span>
               </label>

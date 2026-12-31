@@ -18,7 +18,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
               {!isLast && (
                 <a
                   href={item.href}
-                  className="text-[#876E3A] hover:text-[#141413] cursor-pointer transition-colors"
+                  className="text-[#876E3A] hover:text-[#141413] cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   {item.label}
                 </a>

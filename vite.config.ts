@@ -3,12 +3,14 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import sitemapPlugin from './vite-plugin-sitemap.mjs';
 
 export default defineConfig(() => {
   return {
     plugins: [
       react(),
       tailwindcss(),
+      sitemapPlugin(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
@@ -38,6 +40,58 @@ export default defineConfig(() => {
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
+    },
+    build: {
+      // Optimize chunk splitting for better caching (Vite 8/Rolldown compatible)
+      rollupOptions: {
+        output: {
+          // Use manualChunks function for Rolldown compatibility
+          manualChunks: (id) => {
+            if (id.includes('node_modules')) {
+              if (id.includes('react') || id.includes('react-dom')) {
+                return 'vendor-react';
+              }
+              if (id.includes('react-router-dom')) {
+                return 'vendor-router';
+              }
+              if (id.includes('lucide-react')) {
+                return 'vendor-ui';
+              }
+              if (id.includes('@supabase/supabase-js')) {
+                return 'vendor-supabase';
+              }
+              if (id.includes('zod') || id.includes('date-fns')) {
+                return 'vendor-utils';
+              }
+              // Other node_modules
+              return 'vendor-other';
+            }
+          },
+          // Improve chunk naming for caching
+          chunkFileNames: 'assets/js/[name]-[hash].js',
+          entryFileNames: 'assets/js/[name]-[hash].js',
+          assetFileNames: (assetInfo) => {
+            const name = assetInfo.name ?? 'asset';
+            const info = name.split('.');
+            const ext = info[info.length - 1];
+            if (/\.(png|jpe?g|gif|svg|webp|avif|woff2?)$/.test(name)) {
+              return `assets/media/[name]-[hash].${ext}`;
+            }
+            if (/\.css$/.test(name)) {
+              return `assets/css/[name]-[hash].${ext}`;
+            }
+            return `assets/[name]-[hash].${ext}`;
+          },
+        },
+      },
+      // Enable CSS code splitting
+      cssCodeSplit: true,
+      // Minify with esbuild (faster) or terser (smaller)
+      minify: 'esbuild',
+      // Generate sourcemaps for production debugging
+      sourcemap: false,
+      // Chunk size warning limit
+      chunkSizeWarningLimit: 500,
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

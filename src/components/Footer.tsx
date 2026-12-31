@@ -68,12 +68,12 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         <div>
           <h3 className="text-xs font-semibold text-white mb-4">Tienda</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
-            <li><button type="button" onClick={() => onNavigate('catalog')} className="hover:text-white cursor-pointer">Catálogo completo</button></li>
-            <li><button type="button" onClick={() => onNavigate('offers')} className="hover:text-white cursor-pointer">Ofertas especiales</button></li>
-            <li><button type="button" onClick={() => onNavigate('about')} className="hover:text-white cursor-pointer">Sobre nosotros</button></li>
-            <li><button type="button" onClick={() => onNavigate('tracking')} className="hover:text-white cursor-pointer">Seguimiento de pedidos</button></li>
-            <li><button type="button" onClick={() => onNavigate('contact')} className="hover:text-white cursor-pointer">Contacto</button></li>
-            <li><button type="button" onClick={() => onNavigate('admin')} className="hover:text-white cursor-pointer">Panel administrativo</button></li>
+            <li><button type="button" onClick={() => onNavigate('catalog')} className="hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Catálogo completo</button></li>
+            <li><button type="button" onClick={() => onNavigate('offers')} className="hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Ofertas especiales</button></li>
+            <li><button type="button" onClick={() => onNavigate('about')} className="hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Sobre nosotros</button></li>
+            <li><button type="button" onClick={() => onNavigate('tracking')} className="hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Seguimiento de pedidos</button></li>
+            <li><button type="button" onClick={() => onNavigate('contact')} className="hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Contacto</button></li>
+            <li><button type="button" onClick={() => onNavigate('admin')} className="hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Panel administrativo</button></li>
           </ul>
         </div>
 
@@ -82,7 +82,7 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
           <ul className="space-y-2.5 text-xs text-white/70">
             {LEGAL_LINKS.slice(0, 4).map((link) => (
               <li key={link.key}>
-                <button type="button" onClick={() => onOpenLegal(link.key)} className="hover:text-white cursor-pointer flex items-center gap-2">
+                <button type="button" onClick={() => onOpenLegal(link.key)} className="hover:text-white cursor-pointer flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
                   <link.icon className="w-3.5 h-3.5 text-[#E7CF9B]" aria-hidden="true" />
                   {link.label}
                 </button>
@@ -96,7 +96,7 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
           <ul className="space-y-2.5 text-xs text-white/70">
             {LEGAL_LINKS.slice(4).map((link) => (
               <li key={link.key}>
-                <button type="button" onClick={() => onOpenLegal(link.key)} className="hover:text-white cursor-pointer flex items-center gap-2">
+                <button type="button" onClick={() => onOpenLegal(link.key)} className="hover:text-white cursor-pointer flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
                   <link.icon className="w-3.5 h-3.5 text-[#E7CF9B]" aria-hidden="true" />
                   {link.label}
                 </button>

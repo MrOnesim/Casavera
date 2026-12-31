@@ -12,8 +12,18 @@ interface SEOHeadProps {
     price: number;
     imageUrl: string;
     shortDescription?: string;
+    longDescription?: string;
     brand?: string;
+    model?: string;
     availability: 'en_stock' | 'pocas_unidades' | 'agotado';
+    rating?: number;
+    reviewCount?: number;
+    dimensions?: string;
+    weightKg?: number;
+    energyClass?: string;
+    warrantyYears?: number;
+    materials?: string;
+    specs?: Array<{ label: string; value: string }>;
   };
   category?: {
     name: string;
@@ -36,6 +46,10 @@ interface SEOHeadProps {
       addressCountry?: string;
     };
   };
+  searchAction?: {
+    target: string;
+    queryInput: string;
+  };
 }
 
 export function SEOHead({
@@ -48,6 +62,7 @@ export function SEOHead({
   category,
   breadcrumbs,
   organization,
+  searchAction,
 }: SEOHeadProps) {
   useEffect(() => {
     // Update document title
@@ -133,8 +148,9 @@ export function SEOHead({
         name: product.name,
         sku: product.sku,
         image: product.imageUrl,
-        description: product.shortDescription || '',
+        description: product.longDescription || product.shortDescription || '',
         brand: product.brand ? { '@type': 'Brand', name: product.brand } : undefined,
+        model: product.model,
         offers: {
           '@type': 'Offer',
           priceCurrency: 'EUR',
@@ -150,13 +166,29 @@ export function SEOHead({
             url: 'https://casavera.es',
           },
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.7',
-          reviewCount: '128',
-          bestRating: '5',
-          worstRating: '1',
-        },
+        ...(product.rating !== undefined && product.reviewCount !== undefined
+          ? {
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: product.rating.toFixed(1),
+                reviewCount: product.reviewCount,
+                bestRating: '5',
+                worstRating: '1',
+              },
+            }
+          : {}),
+        ...(product.dimensions ? { dimensions: product.dimensions } : {}),
+        ...(product.weightKg !== undefined ? { weight: { '@type': 'QuantitativeValue', value: product.weightKg, unitCode: 'KGM' } } : {}),
+        ...(product.energyClass ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Clase energética', value: product.energyClass }] } : {}),
+        ...(product.warrantyYears !== undefined ? { additionalProperty: [{ '@type': 'PropertyValue', name: 'Garantía', value: `${product.warrantyYears} años (legal España)` }] } : {}),
+        ...(product.materials ? { material: product.materials } : {}),
+        ...(product.specs && product.specs.length > 0 ? {
+          additionalProperty: product.specs.map((spec) => ({
+            '@type': 'PropertyValue',
+            name: spec.label,
+            value: spec.value,
+          })),
+        } : {}),
       });
       document.head.appendChild(script);
     } else if (category) {
@@ -228,7 +260,32 @@ export function SEOHead({
       });
       document.head.appendChild(script);
     }
-  }, [title, description, canonical, ogImage, ogType, product, category, breadcrumbs, organization]);
+
+    // JSON-LD structured data: WebSite with SearchAction
+    if (searchAction) {
+      const existing = document.getElementById('seo-website-ld');
+      if (existing) existing.remove();
+
+      const script = document.createElement('script');
+      script.id = 'seo-website-ld';
+      script.type = 'application/ld+json';
+      script.text = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'CASAVERA',
+        url: 'https://casavera.es',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: searchAction.target,
+          },
+          'query-input': searchAction.queryInput,
+        },
+      });
+      document.head.appendChild(script);
+    }
+  }, [title, description, canonical, ogImage, ogType, product, category, breadcrumbs, organization, searchAction]);
 
   return null;
 }

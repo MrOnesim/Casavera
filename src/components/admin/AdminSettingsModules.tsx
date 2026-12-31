@@ -124,7 +124,7 @@ export function AdminSettingsModules({
       <form onSubmit={handleSaveBank} className="max-w-xl space-y-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-            <span className="text-[#A6894E]">—</span> Banco
+            <span className="text-gold-text">—</span> Banco
           </p>
           <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Configuración bancaria</h2>
           <p className="text-xs text-[#5A5A56] mt-0.5">
@@ -176,7 +176,7 @@ export function AdminSettingsModules({
               className="w-full px-3 py-2 border border-[#E5E5E0] text-sm"
             />
           </div>
-          <button type="submit" className="px-6 py-2.5 bg-[#141413] text-white font-medium cursor-pointer">
+          <button type="submit" className="px-6 py-2.5 bg-[#141413] text-white font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
             Guardar datos bancarios
           </button>
         </div>
@@ -188,7 +188,7 @@ export function AdminSettingsModules({
     return (
       <form onSubmit={handleSaveGeneral} className="max-w-xl space-y-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> General
+          <span className="text-gold-text">—</span> General
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Configuración general</h2>
         <div className="space-y-3 border border-[#E5E5E0] bg-white p-6 text-xs">
@@ -238,7 +238,7 @@ export function AdminSettingsModules({
               </p>
             </div>
           </div>
-          <button type="submit" className="px-6 py-2.5 bg-[#141413] text-white font-medium cursor-pointer">
+          <button type="submit" className="px-6 py-2.5 bg-[#141413] text-white font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
             Guardar configuración
           </button>
         </div>
@@ -250,7 +250,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Categorías
+          <span className="text-gold-text">—</span> Categorías
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de categorías</h2>
         <form
@@ -268,7 +268,7 @@ export function AdminSettingsModules({
         >
           <input value={catName} onChange={(e) => setCatName(e.target.value)} placeholder="Nombre" className="px-3 py-2 border border-[#E5E5E0] bg-white" />
           <input value={catSlug} onChange={(e) => setCatSlug(e.target.value)} placeholder="slug-url" className="px-3 py-2 border border-[#E5E5E0] bg-white font-mono" />
-          <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer">Añadir categoría</button>
+          <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Añadir categoría</button>
         </form>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
           {categories.map((c) => (
@@ -289,7 +289,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Promociones
+          <span className="text-gold-text">—</span> Promociones
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de promociones</h2>
         <form
@@ -319,7 +319,7 @@ export function AdminSettingsModules({
           </select>
           <input type="number" value={promoValue} onChange={(e) => setPromoValue(e.target.value)} className="w-24 px-3 py-2 border border-[#E5E5E0] bg-white tabular-nums" />
           <input type="number" value={promoMin} onChange={(e) => setPromoMin(e.target.value)} placeholder="Mín. €" className="w-24 px-3 py-2 border border-[#E5E5E0] bg-white tabular-nums" />
-          <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer">Crear código</button>
+          <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Crear código</button>
         </form>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
           {promotions.map((pr) => (
@@ -335,7 +335,7 @@ export function AdminSettingsModules({
                   await onRefresh();
                   onNotify(`Código ${pr.code} eliminado.`);
                 }}
-                className="text-[#B91C1C] underline cursor-pointer"
+                className="text-[#B91C1C] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
               >
                 Eliminar
               </button>
@@ -350,7 +350,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Reseñas
+          <span className="text-gold-text">—</span> Reseñas
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Moderación de reseñas</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
@@ -368,7 +368,7 @@ export function AdminSettingsModules({
                     await onRefresh();
                     onNotify('Estado de reseña actualizado.');
                   }}
-                  className="underline cursor-pointer"
+                  className="underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   {r.approved ? 'Ocultar' : 'Aprobar'}
                 </button>
@@ -379,7 +379,7 @@ export function AdminSettingsModules({
                     await onRefresh();
                     onNotify('Reseña eliminada.');
                   }}
-                  className="text-[#B91C1C] underline cursor-pointer"
+                  className="text-[#B91C1C] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   Eliminar
                 </button>
@@ -396,7 +396,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Administradores
+          <span className="text-gold-text">—</span> Administradores
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de administradores</h2>
         <form
@@ -425,7 +425,7 @@ export function AdminSettingsModules({
               <option value="operaciones">Operaciones</option>
               <option value="admin">Admin</option>
             </select>
-            <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer">Añadir</button>
+            <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Añadir</button>
           </div>
         </form>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
@@ -444,7 +444,7 @@ export function AdminSettingsModules({
     <div className="space-y-8">
       <div className="space-y-3">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Auditoría
+          <span className="text-gold-text">—</span> Auditoría
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Registro de auditoría</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs max-h-72 overflow-y-auto">

@@ -49,7 +49,7 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
   return (
     <>
       {/* Thumbnail with zoom trigger */}
-      <div className="relative group cursor-pointer" role="button" tabIndex={0} aria-label={`Ampliar imagen: ${alt}`} onClick={() => setOpen(true)} onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}>
+      <div className="relative group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]" role="button" tabIndex={0} aria-label={`Ampliar imagen: ${alt}`} onClick={() => setOpen(true)} onKeyDown={(e) => e.key === 'Enter' && setOpen(true)}>
         <img
           ref={imgRef}
           src={src}
@@ -73,7 +73,7 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>

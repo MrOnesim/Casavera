@@ -3,6 +3,8 @@ import { Search } from 'lucide-react';
 import { formatEUR, PAYMENT_STATUS_LABELS, SHIPPING_STATUS_LABELS } from '../lib/commerce';
 import { lookupOrderTracking } from '../lib/storeService';
 import type { OrderTrackingRecord } from '../types';
+import { SEOHead } from './SEOHead';
+import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 
 interface TrackingViewProps {
   initialCode?: string;
@@ -20,6 +22,30 @@ function formatOrderDate(value: unknown): string {
 }
 
 export function TrackingView({ initialCode = '' }: TrackingViewProps) {
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
+  const breadcrumbItems = [
+    { name: 'Inicio', url: 'https://casavera.es/' },
+    { name: 'Seguimiento de pedido', url: 'https://casavera.es/seguimiento' },
+  ];
+
+  const searchAction = {
+    target: 'https://casavera.es/catalogo?q={search_term_string}',
+    queryInput: 'required name=search_term_string',
+  };
   const [codeInput, setCodeInput] = useState(initialCode);
   const [record, setRecord] = useState<OrderTrackingRecord | null>(null);
   const [loading, setLoading] = useState(false);
@@ -61,9 +87,17 @@ export function TrackingView({ initialCode = '' }: TrackingViewProps) {
 
   return (
     <main className="max-w-[820px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <SEOHead
+        title="Seguimiento de pedido | CASAVERA"
+        description="Consulta el estado de tu pedido introduciendo el código único (CV-XXXX-XXXX). Verifica el estado del pago y la entrega."
+        canonical="https://casavera.es/seguimiento"
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
+        searchAction={searchAction}
+      />
       <div className="text-center max-w-lg mx-auto mb-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Seguimiento
+          <span className="text-gold-text">—</span> Seguimiento
         </p>
         <h1 className="font-serif-display text-[clamp(2.2rem,5vw,3.4rem)] font-medium leading-[1.05] text-[#141413]">
           Consulta el estado de <em className="italic text-[#876E3A]">tu pedido</em>

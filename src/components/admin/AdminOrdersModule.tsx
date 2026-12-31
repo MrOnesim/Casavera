@@ -188,14 +188,14 @@ export function AdminOrdersModule({
                         <button
                           type="button"
                           onClick={() => void openReceiptSecurely(rcp, false)}
-                          className="inline-flex items-center gap-1 underline cursor-pointer"
+                          className="inline-flex items-center gap-1 underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                         >
                           <Eye className="w-3.5 h-3.5" /> Ver
                         </button>
                         <button
                           type="button"
                           onClick={() => void openReceiptSecurely(rcp, true)}
-                          className="inline-flex items-center gap-1 underline cursor-pointer"
+                          className="inline-flex items-center gap-1 underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                         >
                           <Download className="w-3.5 h-3.5" /> Descargar
                         </button>
@@ -204,7 +204,7 @@ export function AdminOrdersModule({
                             type="button"
                             disabled={saving}
                             onClick={() => void applyUpdate(parentOrder, 'pago_confirmado', parentOrder.shippingStatus === 'pendiente' ? 'preparando' : parentOrder.shippingStatus, rcp.id, parentOrder.paymentStatus !== 'pago_confirmado')}
-                            className="px-2.5 py-1 bg-[#141413] text-white cursor-pointer"
+                            className="px-2.5 py-1 bg-[#141413] text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                           >
                             Aprobar
                           </button>
@@ -214,7 +214,7 @@ export function AdminOrdersModule({
                             type="button"
                             disabled={saving}
                             onClick={() => void applyUpdate(parentOrder, 'pago_rechazado', parentOrder.shippingStatus, rcp.id, false)}
-                            className="px-2.5 py-1 border border-[#B91C1C] text-[#B91C1C] cursor-pointer"
+                            className="px-2.5 py-1 border border-[#B91C1C] text-[#B91C1C] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                           >
                             Rechazar
                           </button>
@@ -242,7 +242,7 @@ export function AdminOrdersModule({
                     URL.revokeObjectURL(previewUrl.url);
                     setPreviewUrl(null);
                   }}
-                  className="text-xs underline cursor-pointer"
+                  className="text-xs underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   Cerrar
                 </button>
@@ -303,7 +303,7 @@ export function AdminOrdersModule({
                       setTrackingDraft(order.trackingNumber || '');
                       setNotesDraft(order.internalNotes || '');
                     }}
-                    className="underline text-[#141413] hover:text-[#876E3A] cursor-pointer"
+                    className="underline text-[#141413] hover:text-[#876E3A] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                   >
                     Gestionar
                   </button>
@@ -329,7 +329,7 @@ export function AdminOrdersModule({
                 {selectedOrder.shippingAddress}, {selectedOrder.shippingPostalCode} {selectedOrder.shippingCity} ({selectedOrder.shippingProvince})
               </p>
             </div>
-            <button type="button" onClick={() => setSelectedOrderId(null)} className="text-xs underline cursor-pointer">
+            <button type="button" onClick={() => setSelectedOrderId(null)} className="text-xs underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">
               Cerrar
             </button>
           </div>
@@ -377,7 +377,7 @@ export function AdminOrdersModule({
               type="button"
               disabled={saving}
               onClick={() => void applyUpdate(selectedOrder, 'pago_confirmado', selectedOrder.shippingStatus === 'pendiente' ? 'preparando' : selectedOrder.shippingStatus, undefined, selectedOrder.paymentStatus !== 'pago_confirmado')}
-              className="px-4 py-2 bg-[#141413] text-white font-medium cursor-pointer"
+              className="px-4 py-2 bg-[#141413] text-white font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Confirmar pago y descontar stock
             </button>
@@ -385,7 +385,7 @@ export function AdminOrdersModule({
               type="button"
               disabled={saving}
               onClick={() => void applyUpdate(selectedOrder, 'pago_en_revision', selectedOrder.shippingStatus)}
-              className="px-4 py-2 border border-[#141413] bg-white cursor-pointer"
+              className="px-4 py-2 border border-[#141413] bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Marcar en revisión
             </button>
@@ -393,7 +393,7 @@ export function AdminOrdersModule({
               type="button"
               disabled={saving}
               onClick={() => void applyUpdate(selectedOrder, 'pago_rechazado', selectedOrder.shippingStatus)}
-              className="px-4 py-2 border border-[#B91C1C] text-[#B91C1C] bg-white cursor-pointer"
+              className="px-4 py-2 border border-[#B91C1C] text-[#B91C1C] bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Rechazar pago
             </button>
@@ -401,7 +401,7 @@ export function AdminOrdersModule({
               type="button"
               disabled={saving}
               onClick={() => void applyUpdate(selectedOrder, selectedOrder.paymentStatus, 'enviado')}
-              className="px-4 py-2 border border-[#A6894E] text-[#876E3A] bg-white cursor-pointer"
+              className="px-4 py-2 border border-[#A6894E] text-[#876E3A] bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Marcar enviado
             </button>
@@ -409,7 +409,7 @@ export function AdminOrdersModule({
               type="button"
               disabled={saving}
               onClick={() => void applyUpdate(selectedOrder, selectedOrder.paymentStatus, 'entregado')}
-              className="px-4 py-2 border border-[#E5E5E0] bg-white cursor-pointer"
+              className="px-4 py-2 border border-[#E5E5E0] bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Marcar entregado
             </button>
@@ -417,7 +417,7 @@ export function AdminOrdersModule({
               type="button"
               disabled={saving}
               onClick={() => void applyUpdate(selectedOrder, selectedOrder.paymentStatus, 'cancelado')}
-              className="px-4 py-2 border border-[#E5E5E0] text-[#5A5A56] bg-white cursor-pointer"
+              className="px-4 py-2 border border-[#E5E5E0] text-[#5A5A56] bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
             >
               Cancelar pedido
             </button>

@@ -1,5 +1,7 @@
 import { Building2, Users, Heart, ShieldCheck, Truck, Award, MapPin, Phone, Mail, Sparkles } from 'lucide-react';
 import type { GeneralSettings } from '../types';
+import { SEOHead } from './SEOHead';
+import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 
 const TEAM_MEMBERS = [
   {
@@ -53,12 +55,45 @@ const MILESTONES = [
 ];
 
 export function AboutView({ settings }: { settings: GeneralSettings }) {
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: settings.supportPhone || DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: settings.supportEmail || DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: settings.companyAddress || DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
+  const breadcrumbItems = [
+    { name: 'Inicio', url: 'https://casavera.es/' },
+    { name: 'Quiénes somos', url: 'https://casavera.es/nosotros' },
+  ];
+
+  const searchAction = {
+    target: 'https://casavera.es/catalogo?q={search_term_string}',
+    queryInput: 'required name=search_term_string',
+  };
+
   return (
     <main className="max-w-[960px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <SEOHead
+        title="Quiénes somos | CASAVERA"
+        description="Conoce a CASAVERA: empresa española de electrodomésticos con transparencia real, pago por transferencia verificada, garantía legal 3 años y atención humana."
+        canonical="https://casavera.es/nosotros"
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
+        searchAction={searchAction}
+      />
       {/* Hero Section */}
       <section className="text-center mb-16 md:mb-24">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Quiénes somos
+          <span className="text-gold-text">—</span> Quiénes somos
         </p>
         <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413] mb-6">
           CASAVERA: <em className="italic text-[#876E3A]">electrodomésticos con transparencia real</em>
@@ -123,7 +158,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Company Info & Legal Transparency */}
       <section className="mb-16 md:mb-24 border-t border-[#E5E5E0] pt-16">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Transparencia legal y domicilio
+          <span className="text-gold-text">—</span> Transparencia legal y domicilio
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10">
           Datos fiscales y registro <span className="text-[#876E3A]">verificables</span>
@@ -197,7 +232,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Our Values */}
       <section className="mb-16 md:mb-24">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Nuestros principios
+          <span className="text-gold-text">—</span> Nuestros principios
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10 text-center">
           Lo que <span className="text-[#876E3A]">guía cada decisión</span>
@@ -218,7 +253,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Team */}
       <section className="mb-16 md:mb-24 border-t border-[#E5E5E0] pt-16">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> El equipo
+          <span className="text-gold-text">—</span> El equipo
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10 text-center">
           Personas reales <span className="text-[#876E3A]">detrás de cada pedido</span>
@@ -227,7 +262,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
           {TEAM_MEMBERS.map((member, idx) => (
             <article key={member.name} className="text-center">
               <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-[#A6894E]/10 flex items-center justify-center">
-                <span className="font-serif-display text-2xl font-medium text-[#A6894E]">{member.initials}</span>
+                <span className="font-serif-display text-2xl font-medium text-gold-text">{member.initials}</span>
               </div>
               <h3 className="font-medium text-[#141413] mb-1">{member.name}</h3>
               <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[#876E3A] mb-3">{member.role}</p>
@@ -244,7 +279,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* History / Milestones */}
       <section className="mb-16 md:mb-24">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Nuestra historia
+          <span className="text-gold-text">—</span> Nuestra historia
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10 text-center">
           Hitos de <span className="text-[#876E3A]">crecimiento responsable</span>
@@ -257,7 +292,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
             {MILESTONES.map((milestone, idx) => (
               <div key={milestone.year} className="relative flex flex-col md:flex-row items-center gap-6">
                 <div className="flex-shrink-0 w-20 md:w-24 text-center relative z-10">
-                  <span className="font-serif-display text-xl font-bold text-[#A6894E]">{milestone.year}</span>
+                  <span className="font-serif-display text-xl font-bold text-gold-text">{milestone.year}</span>
                   <div className="absolute left-1/2 -translate-x-1/2 top-1/2 w-3 h-3 rounded-full bg-[#A6894E] border-4 border-white md:left-1/2 md:-translate-x-1/2" aria-hidden="true" />
                 </div>
                 <div className={`md:w-1/2 ${idx % 2 === 0 ? 'md:text-right md:pr-8' : 'md:pl-8'}`}>

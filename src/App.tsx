@@ -19,6 +19,7 @@ import { AboutView } from './components/AboutView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { SkeletonCatalogHeader, SkeletonProductCard } from './components/SkeletonLoader';
 import { TrackingView } from './components/TrackingView';
+import { SkipLink } from './components/SkipLink';
 import { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } from './data/catalog';
 import { calculateCartTotals, DEFAULT_GENERAL_SETTINGS } from './lib/commerce';
 import { supabase, testConnection } from './lib/supabase';
@@ -70,9 +71,11 @@ export default function App() {
 
   const [cart, setCart] = useState<CartItem[]>(loadSavedCart);
   const [cartOpen, setCartOpen] = useState(false);
+  const [cartClosing, setCartClosing] = useState(false);
   const [appliedPromo, setAppliedPromo] = useState<Promotion | null>(null);
   const [promoError, setPromoError] = useState('');
   const [toast, setToast] = useState('');
+  const [toastExiting, setToastExiting] = useState(false);
 
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
@@ -122,13 +125,26 @@ export default function App() {
   }, [cart]);
 
   const showToast = (msg: string) => {
+    setToastExiting(false);
     setToast(msg);
-    setTimeout(() => setToast(''), 2600);
+    setTimeout(() => {
+      setToastExiting(true);
+      setTimeout(() => setToast(''), 200); // Match toast-exit animation duration
+    }, 2600);
   };
 
   const navigate = (next: AppView) => {
-    setView(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // Use View Transitions API for smooth page transitions
+    const doTransition = () => {
+      setView(next);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    if (document.startViewTransition) {
+      document.startViewTransition(doTransition);
+    } else {
+      doTransition();
+    }
   };
 
   const handleAddToCart = (product: Product, quantity = 1) => {
@@ -194,14 +210,8 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col bg-white text-[#141413]">
-        {/* Skip to content link for accessibility */}
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#A6894E] focus:text-white focus:rounded"
-        >
-          Saltar al contenido principal
-        </a>
+      <div className="min-h-screen flex flex-col bg-white text-[#141413] view-transition-page">
+        <SkipLink />
         <Header
           currentView={view}
           cartCount={totalItems}
@@ -213,7 +223,10 @@ export default function App() {
             }
             navigate(v);
           }}
-          onOpenCart={() => setCartOpen(true)}
+          onOpenCart={() => {
+            setCartClosing(false);
+            setCartOpen(true);
+          }}
           user={user}
           authReady={authReady}
           onLogin={() => navigate('home')}
@@ -223,7 +236,7 @@ export default function App() {
           }}
         />
 
-        <div className="flex-1" id="main-content">
+        <main className="flex-1 view-transition-page" id="main-content" style={{ viewTransitionName: `page-${view}` }}>
           {isLoading && (
             <>
               <SkeletonCatalogHeader />
@@ -380,7 +393,7 @@ export default function App() {
               />
             </Suspense>
           )}
-        </div>
+        </main>
 
         {view !== 'admin' && (
           <Footer
@@ -394,12 +407,18 @@ export default function App() {
         )}
 
         <CartDrawer
-          open={cartOpen}
+          open={cartOpen && !cartClosing}
           items={cart}
           settings={generalSettings}
           appliedPromo={appliedPromo}
           promoError={promoError}
-          onClose={() => setCartOpen(false)}
+          onClose={() => {
+            setCartClosing(true);
+            setTimeout(() => {
+              setCartOpen(false);
+              setCartClosing(false);
+            }, 200); // Match drawer-exit animation duration
+          }}
           onUpdateQuantity={handleUpdateQty}
           onRemoveItem={handleRemoveItem}
           onApplyPromo={handleApplyPromo}
@@ -417,7 +436,7 @@ export default function App() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-6 left-6 z-[60] bg-[#141413] text-white px-5 py-3 text-xs tracking-wide shadow-lg border border-white/10"
+            className={`fixed bottom-6 left-6 z-[60] bg-[#141413] text-white px-5 py-3 text-xs tracking-wide shadow-lg border border-white/10 ${!toastExiting ? 'toast-enter' : 'toast-exit'}`}
           >
             {toast}
           </div>

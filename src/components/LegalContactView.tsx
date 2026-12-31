@@ -26,6 +26,8 @@ import {
 } from 'lucide-react';
 import type { GeneralSettings, LegalPageKey } from '../types';
 import { useState } from 'react';
+import { SEOHead } from './SEOHead';
+import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 
 // Enhanced legal content with detailed sections
 const LEGAL_CONTENT: Record<LegalPageKey, { title: string; icon: any; sections: Array<{ heading: string; body: string | React.ReactNode }> }> = {
@@ -666,10 +668,43 @@ const LEGAL_CONTENT: Record<LegalPageKey, { title: string; icon: any; sections: 
 import { ShoppingBag, BarChart2, Megaphone, Package as PackageIcon, CreditCard as CreditCardIcon, Clock as ClockIcon } from 'lucide-react';
 
 export function ContactView({ settings }: { settings: GeneralSettings }) {
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: settings.supportPhone || DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: settings.supportEmail || DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: settings.companyAddress || DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
+  const breadcrumbItems = [
+    { name: 'Inicio', url: 'https://casavera.es/' },
+    { name: 'Contacto', url: 'https://casavera.es/contacto' },
+  ];
+
+  const searchAction = {
+    target: 'https://casavera.es/catalogo?q={search_term_string}',
+    queryInput: 'required name=search_term_string',
+  };
+
   return (
     <main className="max-w-[960px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <SEOHead
+        title="Contacto | CASAVERA"
+        description="Contacta con CASAVERA: teléfono, email y dirección de nuestro almacén central. Atención al cliente para pedidos, transferencias, justificantes y entregas en España."
+        canonical="https://casavera.es/contacto"
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
+        searchAction={searchAction}
+      />
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-        <span className="text-[#A6894E]">—</span> Atención al cliente
+        <span className="text-gold-text">—</span> Atención al cliente
       </p>
       <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413]">Contacto</h1>
       <p className="text-sm text-[#5A5A56] mt-3 max-w-xl leading-relaxed">
@@ -728,7 +763,7 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
       {/* Trust FAQ — answers drawn from the store's real policies */}
       <section className="mt-14 border-t border-[#E5E5E0] pt-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">—</span> Preguntas frecuentes
+          <span className="text-gold-text">—</span> Preguntas frecuentes
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-8">
           Comprar con <em className="italic text-[#876E3A]">tranquilidad</em>
@@ -754,7 +789,7 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
           ].map((f, i) => (
             <div key={f.q}>
               <h3 className="text-sm font-semibold text-[#141413]">
-                <span className="mr-2 text-xs font-semibold tracking-wide text-[#A6894E]">{i + 1}.</span>
+                <span className="mr-2 text-xs font-semibold tracking-wide text-gold-text">{i + 1}.</span>
                 {f.q}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[#5A5A56]">{f.a}</p>
@@ -780,10 +815,54 @@ export function LegalView({ pageKey, settings }: { pageKey: LegalPageKey; settin
     });
   };
 
+  const orgData = {
+    name: 'CASAVERA',
+    url: 'https://casavera.es',
+    logo: 'https://casavera.es/logo.png',
+    telephone: settings?.supportPhone || DEFAULT_GENERAL_SETTINGS.supportPhone,
+    email: settings?.supportEmail || DEFAULT_GENERAL_SETTINGS.supportEmail,
+    address: {
+      streetAddress: settings?.companyAddress || DEFAULT_GENERAL_SETTINGS.companyAddress,
+      addressLocality: 'Madrid',
+      addressRegion: 'Madrid',
+      postalCode: '28001',
+      addressCountry: 'ES',
+    },
+  };
+
+  const legalPageSlugs: Record<LegalPageKey, string> = {
+    'aviso-legal': 'aviso-legal',
+    'privacidad': 'politica-privacidad',
+    'cookies': 'politica-cookies',
+    'condiciones': 'condiciones-generales',
+    'devoluciones': 'politica-devoluciones',
+    'garantias': 'garantias',
+    'envios': 'informacion-envios',
+  };
+
+  const breadcrumbItems = [
+    { name: 'Inicio', url: 'https://casavera.es/' },
+    { name: 'Legal', url: 'https://casavera.es/legal' },
+    { name: doc.title, url: `https://casavera.es/legal/${legalPageSlugs[pageKey]}` },
+  ];
+
+  const searchAction = {
+    target: 'https://casavera.es/catalogo?q={search_term_string}',
+    queryInput: 'required name=search_term_string',
+  };
+
   return (
     <main className="max-w-[760px] mx-auto px-5 md:px-10 py-14 md:py-20">
+      <SEOHead
+        title={`${doc.title} | CASAVERA`}
+        description={doc.sections[0]?.body && typeof doc.sections[0].body === 'string' ? doc.sections[0].body.slice(0, 160) : `Información legal: ${doc.title} de CASAVERA.`}
+        canonical={`https://casavera.es/legal/${legalPageSlugs[pageKey]}`}
+        breadcrumbs={breadcrumbItems}
+        organization={orgData}
+        searchAction={searchAction}
+      />
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-        <span className="text-[#A6894E]">—</span> Documentación legal
+        <span className="text-gold-text">—</span> Documentación legal
       </p>
       <div className="flex items-center gap-3 mb-8">
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#A6894E]/10 text-[#A6894E]" aria-hidden="true">
