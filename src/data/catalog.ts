@@ -1215,7 +1215,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     "energyClass": "A++",
     "warrantyYears": 3,
-    "materiales": "Cuchillas acero inoxidable 440C, cuerpo ABS goma soft-touch, batería Li-ion, peines PP",
+    "materials": "Cuchillas acero inoxidable 440C, cuerpo ABS goma soft-touch, batería Li-ion, peines PP",
     "relatedIds": [
       "prod-21",
       "prod-22",
