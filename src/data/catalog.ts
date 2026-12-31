@@ -135,6 +135,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "3 años en España"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "Plástico ABS libre de BPA, cesta antiadherente PTFE/PFOA-free, base acero inoxidable",
     "relatedIds": [
       "prod-02",
       "prod-04",
@@ -183,6 +186,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Acero cepillado y negro mate"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Acero inoxidable cepillado, aluminio, plásticos resistentes al calor",
     "relatedIds": [
       "prod-03",
       "prod-07",
@@ -230,6 +236,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "1.450 W"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Acero inoxidable, aluminio fundido, plásticos técnicos de alta resistencia",
     "relatedIds": [
       "prod-02",
       "prod-07",
@@ -277,6 +286,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Integrada hasta 5 kg"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Jarra acero inoxidable 18/10, cuerpo plástico ABS reforzado, accesorios silicona alimentaria",
     "relatedIds": [
       "prod-01",
       "prod-05",
@@ -322,6 +334,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "6 hojas de acero recubierto"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Cristal borosilicato, acero inoxidable, base ABS con acabado soft-touch",
     "relatedIds": [
       "prod-08",
       "prod-04",
@@ -367,6 +382,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Piloto de temperatura"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Acero inoxidable, revestimiento cerámico antiadherente libre de PFOA/PFAS, asa tacto frío",
     "relatedIds": [
       "prod-07",
       "prod-02",
@@ -413,6 +431,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Apagado automático"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Acero inoxidable 304 de doble pared, base PP resistente al calor, filtro antical integrado",
     "relatedIds": [
       "prod-02",
       "prod-03",
@@ -458,6 +479,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "6 + pulso"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Cuerpo fundido aluminio, bol acero inoxidable 18/10, accesorios aluminio fundido cromado",
     "relatedIds": [
       "prod-04",
       "prod-05",
@@ -506,6 +530,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "450 ml + agua 250 ml"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "Policarbonato ABS reforzado, ruedas goma silenciosa, cepillos silicona anti-enredos",
     "relatedIds": [
       "prod-10",
       "prod-11",
@@ -552,6 +579,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "68 dB"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "Aluminio anodizado, policarbonato transparente, filtro HEPA H13, batería Li-ion 2500 mAh",
     "relatedIds": [
       "prod-09",
       "prod-11",
@@ -597,6 +627,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "720 g"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "ABS reforzado, filtro lavable, boquillas PP, batería Li-ion 2000 mAh",
     "relatedIds": [
       "prod-10",
       "prod-14",
@@ -642,6 +675,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "450 ml"
       }
     ],
+    "energyClass": "A+",
+    "warrantyYears": 3,
+    "materials": "Caldera acero inoxidable, cuerpo ABS resistente al calor, accesorios latón cromado",
     "relatedIds": [
       "prod-14",
       "prod-13",
@@ -687,6 +723,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "6 microfibras lavables"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "ABS policarbonato, motor brushless, paños microfibra 80% poliéster / 20% poliamida",
     "relatedIds": [
       "prod-09",
       "prod-12",
@@ -734,6 +773,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "1,8 m flexible"
       }
     ],
+    "energyClass": "A+",
+    "warrantyYears": 3,
+    "materials": "Tanques polipropileno alimentario, manguera PVC reforzado, boquillas ABS, motor universal",
     "relatedIds": [
       "prod-12",
       "prod-10",
@@ -779,6 +821,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Panel táctil y mando"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Cerámica PTC, carcasa ABS ignífugo V0, rejilla acero inoxidable, base antivuelco",
     "relatedIds": [
       "prod-16",
       "prod-18",
@@ -824,6 +869,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "24 horas programable"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Acero al carbono con acabado epoxi, aceite mineral térmico, ruedas nylon con freno",
     "relatedIds": [
       "prod-15",
       "prod-17",
@@ -870,6 +918,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Hasta 45 m²"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "Carcasa ABS, compresor rotativo, intercambiador aluminio-cobre, filtro lavable",
     "relatedIds": [
       "prod-18",
       "prod-30",
@@ -918,6 +969,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Hasta 40 m²"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "ABS policarbonato, filtro HEPA H13 (fibra vidrio), carbón activado coco, motor DC brushless",
     "relatedIds": [
       "prod-19",
       "prod-17",
@@ -963,6 +1017,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "30 m²"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "Tanque PP alimentario, transductor cerámico, boquilla ABS, base antideslizante TPE",
     "relatedIds": [
       "prod-18",
       "prod-16",
@@ -1008,6 +1065,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "12 horas"
       }
     ],
+    "energyClass": "A+++",
+    "warrantyYears": 3,
+    "materials": "Aluminio anodizado, aspas ABS reforzado, base acero pintado, motor DC sin escobillas",
     "relatedIds": [
       "prod-18",
       "prod-17",
@@ -1056,6 +1116,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "2,5 m profesional"
       }
     ],
+    "energyClass": "A+",
+    "warrantyYears": 3,
+    "materials": "Policarbonato resistente al calor, motor brushless, rejilla cerámica turmalina, cable goma profesional",
     "relatedIds": [
       "prod-22",
       "prod-23",
@@ -1101,6 +1164,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Universal 100–240 V"
       }
     ],
+    "energyClass": "A+",
+    "warrantyYears": 3,
+    "materials": "Placas cerámica-turmalina flotantes, carcasa policarbonato, cable giratorio 360°",
     "relatedIds": [
       "prod-21",
       "prod-23",
@@ -1147,6 +1213,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "4 peines (1 – 18 mm)"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materiales": "Cuchillas acero inoxidable 440C, cuerpo ABS goma soft-touch, batería Li-ion, peines PP",
     "relatedIds": [
       "prod-21",
       "prod-22",
@@ -1192,6 +1261,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "25 segundos"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Caldera aluminio, placa cerámica, depósito PP, manguera silicona, gancho acero",
     "relatedIds": [
       "prod-30",
       "prod-21",
@@ -1237,6 +1309,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Orificios traseros transpirables"
       }
     ],
+    "energyClass": "N/A",
+    "warrantyYears": 2,
+    "materials": "Lino sintético 100% poliéster, estructura polipropileno reforzado, ventana PET transparente",
     "relatedIds": [
       "prod-26",
       "prod-27",
@@ -1283,6 +1358,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Incluye anclaje a pared"
       }
     ],
+    "energyClass": "N/A",
+    "warrantyYears": 3,
+    "materials": "Tablero DM roble natural, estructura acero pintado epoxi negro mate, bisagras amortiguadas",
     "relatedIds": [
       "prod-25",
       "prod-27",
@@ -1328,6 +1406,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Reforzadas con costura doble"
       }
     ],
+    "energyClass": "N/A",
+    "warrantyYears": 2,
+    "materials": "Poliéster 600D recubierto PE, estructura cartón rígido reciclado, asas nylon reforzado",
     "relatedIds": [
       "prod-28",
       "prod-25",
@@ -1373,6 +1454,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "3 asas de extracción"
       }
     ],
+    "energyClass": "N/A",
+    "warrantyYears": 2,
+    "materials": "Poliéster 600D laminado PE, base cartón rígido 3 mm, cremalleras YKK, ventana PVC transparente",
     "relatedIds": [
       "prod-27",
       "prod-25",
@@ -1418,6 +1502,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Chasis metálico interior"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Chasis aluminio fundido, carcasa ABS, componentes internos acero/cromo, luz LED 0,5W",
     "relatedIds": [
       "prod-30",
       "prod-24",
@@ -1465,6 +1552,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "15 kg"
       }
     ],
+    "energyClass": "A++",
+    "warrantyYears": 3,
+    "materials": "Aluminio anodizado 6063-T5, varillas calefactoras aluminio, patas ABS reforzado, cable 1,8m",
     "relatedIds": [
       "prod-17",
       "prod-24",
@@ -1511,6 +1601,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "2 pilas AAA (incluidas)"
       }
     ],
+    "energyClass": "N/A",
+    "warrantyYears": 2,
+    "materials": "Vidrio templado 5 mm, base ABS, sensor alta precisión, pantalla LCD con retroiluminación",
     "relatedIds": [
       "prod-01",
       "prod-09",
@@ -1560,6 +1653,9 @@ export const INITIAL_PRODUCTS: Product[] = [
         "value": "Cuchilla, disco rallador, batidor"
       }
     ],
+    "energyClass": "A",
+    "warrantyYears": 3,
+    "materials": "Bol policarbonato libre BPA, base ABS, cuchillas acero inoxidable, discos acero, tapa seguridad",
     "relatedIds": [
       "prod-05",
       "prod-09",

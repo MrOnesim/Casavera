@@ -63,7 +63,7 @@ export function TrackingView({ initialCode = '' }: TrackingViewProps) {
     <main className="max-w-[820px] mx-auto px-5 md:px-10 py-14 md:py-20">
       <div className="text-center max-w-lg mx-auto mb-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°01</span> — Seguimiento
+          <span className="text-[#A6894E]">—</span> Seguimiento
         </p>
         <h1 className="font-serif-display text-[clamp(2.2rem,5vw,3.4rem)] font-medium leading-[1.05] text-[#141413]">
           Consulta el estado de <em className="italic text-[#876E3A]">tu pedido</em>

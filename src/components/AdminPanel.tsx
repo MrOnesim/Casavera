@@ -228,7 +228,7 @@ export function AdminPanel({
         <div className="border border-[#E5E5E0] bg-white p-10 text-center space-y-5">
           <Shield className="w-7 h-7 text-[#876E3A] mx-auto" aria-hidden="true" />
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">N°01 — Área restringida</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Área restringida</p>
             <h1 className="font-serif-display text-4xl font-medium text-[#141413]">Panel <em className="italic text-[#876E3A]">Administrativo</em></h1>
           </div>
           <p className="text-xs text-[#5A5A56] leading-relaxed">
@@ -332,7 +332,7 @@ export function AdminPanel({
         <div className="flex items-center justify-between gap-4 border-b border-[#E5E5E0] pb-4">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-              <span className="text-[#A6894E]">N°{String(SIDEBAR_ITEMS.findIndex((i) => i.id === activeTab) + 1).padStart(2, '0')}</span> — Administración
+              Administración
             </p>
             <h2 className="mt-1 font-serif-display text-3xl font-medium leading-tight text-[#141413]">
               {SIDEBAR_ITEMS.find((i) => i.id === activeTab)?.label}

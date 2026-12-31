@@ -126,7 +126,7 @@ export function CatalogView({
       )}
       <div className="border-b border-[#E5E5E0] pb-8 mb-8">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°01</span> — {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}
+          <span className="text-[#A6894E]">—</span> {onlyOffers ? 'Ofertas especiales' : 'Catálogo CASAVERA'}
         </p>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413]">

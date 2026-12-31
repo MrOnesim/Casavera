@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Search } from 'lucide-react';
+import { ArrowRight, Search, Users, Package, Zap, ShieldCheck } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/catalog';
 import { isValidEmail } from '../lib/commerce';
 import { subscribeNewsletter } from '../lib/storeService';
@@ -8,6 +8,7 @@ import { ProductCard } from './ProductCard';
 import { Reveal } from './Reveal';
 import { SEOHead } from './SEOHead';
 import { DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
+import { CountUp } from './CountUp';
 
 interface HomeViewProps {
   categories: Category[];
@@ -118,7 +119,7 @@ export function HomeView({
           <div className="max-w-2xl animate-rise">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E7CF9B] mb-5">
-                N°01 — Colección {settings.campaignPeriod || 'Enero – Abril 2027'} · España
+                Colección {settings.campaignPeriod || 'Enero – Abril 2027'} · España
               </p>
               <h1 className="font-serif-display text-[clamp(2.7rem,6vw,4.5rem)] font-medium leading-[1.02] text-white">
                 Electrodomésticos sobrios para un{' '}
@@ -182,17 +183,69 @@ export function HomeView({
         {/* Editorial stats band */}
         <div className="relative border-t border-white/20 bg-[#141413]/45 backdrop-blur-md">
           <Reveal className="max-w-[1280px] mx-auto px-5 md:px-10 py-8 md:py-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
-            {[
-              { value: `${publishedCount}`, label: 'Referencias seleccionadas' },
-              { value: '3 años', label: 'De garantía legal en España' },
-              { value: `${settings.freeShippingThreshold} €`, label: 'Envío gratuito desde' },
-              { value: settings.supportPhone, label: 'Atención directa' },
-            ].map((s) => (
-              <div key={s.label}>
-                <p className="font-serif-display text-2xl md:text-4xl font-medium text-white tabular-nums">{s.value}</p>
-                <p className="mt-1 text-xs text-white/70">{s.label}</p>
+            <div className="flex flex-col items-center text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-white/20 text-[#E7CF9B] mb-3">
+                <Users className="w-5.5 h-5.5" aria-hidden="true" />
               </div>
-            ))}
+              <p className="font-serif-display text-2xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={publishedCount}
+                  duration={2000}
+                  delay={100}
+                  suffix="+"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/70">Referencias seleccionadas</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-white/20 text-[#E7CF9B] mb-3">
+                <ShieldCheck className="w-5.5 h-5.5" aria-hidden="true" />
+              </div>
+              <p className="font-serif-display text-2xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={3}
+                  duration={1500}
+                  delay={300}
+                  suffix=" años"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/70">De garantía legal en España</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-white/20 text-[#E7CF9B] mb-3">
+                <Package className="w-5.5 h-5.5" aria-hidden="true" />
+              </div>
+              <p className="font-serif-display text-2xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={settings.freeShippingThreshold}
+                  duration={1800}
+                  delay={500}
+                  prefix="€"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/70">Envío gratuito desde</p>
+            </div>
+
+            <div className="flex flex-col items-center text-center">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/10 border border-white/20 text-[#E7CF9B] mb-3">
+                <Zap className="w-5.5 h-5.5" aria-hidden="true" />
+              </div>
+              <p className="font-serif-display text-2xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={8}
+                  duration={1600}
+                  delay={700}
+                  suffix="+ años"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/70">Experiencia en el sector</p>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -218,7 +271,7 @@ export function HomeView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-              <span className="text-[#A6894E]">01</span> — Categorías
+              <span className="text-[#A6894E]">—</span> Categorías
             </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
               Seis familias, <em className="italic text-[#876E3A]">un hogar en orden</em>
@@ -244,10 +297,7 @@ export function HomeView({
                 className="group flex items-center justify-between gap-4 py-5 border-t border-[#E5E5E0] text-left hover:border-[#141413] transition-colors cursor-pointer"
               >
                 <div className="min-w-0">
-                  <span className="text-[11px] font-semibold tracking-wide text-[#A6894E]">
-                    0{idx + 1}
-                  </span>
-                  <h3 className="font-serif-display text-[22px] leading-tight font-medium text-[#141413] mt-1 group-hover:text-[#876E3A] transition-colors">
+                  <h3 className="font-serif-display text-[22px] leading-tight font-medium text-[#141413] group-hover:text-[#876E3A] transition-colors">
                     {cat.name}
                   </h3>
                   <p className="text-xs text-[#5A5A56] mt-1.5 tabular-nums">
@@ -280,7 +330,7 @@ export function HomeView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-              <span className="text-[#A6894E]">02</span> — Selección destacada
+              <span className="text-[#A6894E]">—</span> Selección destacada
             </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
               Imprescindibles{' '}
@@ -321,7 +371,7 @@ export function HomeView({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-                  <span className="text-[#A6894E]">03</span> — Ofertas especiales
+                  <span className="text-[#A6894E]">—</span> Ofertas especiales
                 </p>
                 <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413]">
                   Precios reducidos <em className="italic text-[#876E3A]">hasta abril 2027</em>
@@ -352,7 +402,7 @@ export function HomeView({
             <div className="pt-8 border-t border-[#E5E5E0]">
               <div className="mb-10">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-                  <span className="text-[#A6894E]">04</span> — Nuevas incorporaciones
+                  <span className="text-[#A6894E]">—</span> Nuevas incorporaciones
                 </p>
                 <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413]">
                   Recién llegados <em className="italic text-[#876E3A]">al catálogo</em>
@@ -378,7 +428,7 @@ export function HomeView({
       <section className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-20">
         <Reveal className="max-w-xl mx-auto text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-            <span className="text-[#A6894E]">05</span> — Boletín CASAVERA
+            <span className="text-[#A6894E]">—</span> Boletín CASAVERA
           </p>
           <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
             Novedades y <em className="italic text-[#876E3A]">códigos promocionales</em>

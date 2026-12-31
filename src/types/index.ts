@@ -64,6 +64,10 @@ export interface Product {
   imageUrl: string;
   gallery?: string[];
   specs?: ProductSpec[];
+  // Detailed technical specifications
+  energyClass?: string;
+  warrantyYears?: number;
+  materials?: string;
   relatedIds?: string[];
   rating?: number;
   reviewCount?: number;

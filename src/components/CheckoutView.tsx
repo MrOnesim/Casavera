@@ -1,5 +1,5 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Check, Copy, Upload, ShieldCheck, Truck, RotateCcw, UserCheck } from 'lucide-react';
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import { Check, Copy, Upload, ShieldCheck, Truck, RotateCcw, UserCheck, Star } from 'lucide-react';
 import {
   calculateCartTotals,
   formatEUR,
@@ -9,7 +9,7 @@ import {
   validateReceiptSubmission,
 } from '../lib/commerce';
 import { createOrderWithTracking, submitPaymentReceipt } from '../lib/storeService';
-import type { BankSettings, CartItem, GeneralSettings, Promotion } from '../types';
+import type { BankSettings, CartItem, Category, GeneralSettings, Product, Promotion } from '../types';
 import type { User } from '@supabase/supabase-js';
 
 interface CheckoutViewProps {
@@ -17,11 +17,14 @@ interface CheckoutViewProps {
   settings: GeneralSettings;
   bankSettings: BankSettings | null;
   appliedPromo: Promotion | null;
+  allProducts: Product[];
+  categories: Category[];
   user?: User | null;
   onOrderCreated: (orderCode: string) => void;
   onClearCart: () => void;
   onGoTracking: (orderCode: string) => void;
   onBackToCatalog: () => void;
+  onAddToCart: (product: Product, quantity: number) => void;
 }
 
 const SPANISH_PROVINCES = [
@@ -39,11 +42,14 @@ export function CheckoutView({
   settings,
   bankSettings,
   appliedPromo,
+  allProducts,
+  categories,
   user,
   onOrderCreated,
   onClearCart,
   onGoTracking,
   onBackToCatalog,
+  onAddToCart,
 }: CheckoutViewProps) {
   const [step, setStep] = useState<1 | 2 | 3 | 4 | 5 | 6>(1);
   const [idempotencyKey] = useState(() => `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
@@ -81,6 +87,45 @@ export function CheckoutView({
   const [uploadingReceipt, setUploadingReceipt] = useState(false);
 
   const totals = calculateCartTotals(items, settings, appliedPromo);
+
+  // Related products based on cart items' categories
+  const relatedProducts = useMemo(() => {
+    const cartCategories = new Set(items.map((item) => {
+      const product = allProducts.find((p) => p.id === item.productId);
+      return product?.categoryId;
+    }).filter(Boolean));
+
+    // Also consider relatedIds from products in cart
+    const relatedIdsFromCart = new Set<string>();
+    items.forEach((item) => {
+      const product = allProducts.find((p) => p.id === item.productId);
+      product?.relatedIds?.forEach((id) => relatedIdsFromCart.add(id));
+    });
+
+    // Filter published products not already in cart, prioritizing:
+    // 1. Products with IDs in relatedIdsFromCart
+    // 2. Products in same categories as cart items
+    const cartProductIds = new Set(items.map((i) => i.productId));
+
+    const candidates = allProducts
+      .filter((p) => p.published && !cartProductIds.has(p.id))
+      .sort((a, b) => {
+        const aInRelated = relatedIdsFromCart.has(a.id) ? 1 : 0;
+        const bInRelated = relatedIdsFromCart.has(b.id) ? 1 : 0;
+        const aInCategory = a.categoryId && cartCategories.has(a.categoryId) ? 1 : 0;
+        const bInCategory = b.categoryId && cartCategories.has(b.categoryId) ? 1 : 0;
+
+        // Sort by: relatedIds first, then same category, then featured, then new
+        if (aInRelated !== bInRelated) return bInRelated - aInRelated;
+        if (aInCategory !== bInCategory) return bInCategory - aInCategory;
+        if (a.featured !== b.featured) return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        if (a.isNew !== b.isNew) return (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0);
+        return 0;
+      })
+      .slice(0, 4);
+
+    return candidates;
+  }, [items, allProducts]);
 
   useEffect(() => {
     if (createdOrder) {
@@ -278,7 +323,7 @@ export function CheckoutView({
     <main className="max-w-[1040px] mx-auto px-5 md:px-10 py-10 md:py-14">
       <div className="border-b border-[#E5E5E0] pb-6 mb-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°01</span> — Proceso de compra
+          <span className="text-[#A6894E]">—</span> Proceso de compra
         </p>
         <h1 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
           {step <= 4 ? 'Finalizar pedido' : step === 5 ? 'Transferencia y justificante' : 'Justificante recibido'}
@@ -428,6 +473,58 @@ export function CheckoutView({
                 <span className="tabular-nums">{formatEUR(totals.total)}</span>
               </div>
             </div>
+
+            {/* Completa tu compra - Related products */}
+            {relatedProducts.length > 0 && (
+              <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
+                    <span className="text-[#A6894E]">—</span> Completa tu compra
+                  </h3>
+                  <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
+                </div>
+                <div className="space-y-3">
+                  {relatedProducts.map((product) => (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => onAddToCart(product, 1)}
+                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={product.imageUrl}
+                          alt={product.name}
+                          referrerPolicy="no-referrer"
+                          className="w-14 h-10 object-cover bg-[#F6F6F4] rounded"
+                          loading="lazy"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-[#141413] truncate">{product.name}</p>
+                          <p className="text-xs text-[#5A5A56] truncate">{product.shortDescription}</p>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span className="font-semibold text-[#141413] tabular-nums">{formatEUR(product.price)}</span>
+                            {product.previousPrice && product.previousPrice > product.price && (
+                              <span className="text-xs text-[#5A5A56] line-through">{formatEUR(product.previousPrice)}</span>
+                            )}
+                            {(product.rating !== undefined && product.reviewCount !== undefined) && (
+                              <span className="text-[10px] text-[#A6894E] flex items-center gap-0.5">
+                                <Star className="w-3 h-3 fill-current" />
+                                {product.rating.toFixed(1)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className="text-xs font-medium text-[#876E3A]">Añadir</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[10px] text-[#5A5A56] text-center">
+                  Se añadirán a tu pedido actual antes de finalizar la compra
+                </p>
+              </div>
+            )}
           </aside>
         </div>
       )}
@@ -560,6 +657,58 @@ export function CheckoutView({
                 <span className="tabular-nums">{formatEUR(totals.total)}</span>
               </div>
             </div>
+
+            {/* Completa tu compra - Related products */}
+            {relatedProducts.length > 0 && (
+              <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
+                    <span className="text-[#A6894E]">—</span> Completa tu compra
+                  </h3>
+                  <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
+                </div>
+                <div className="space-y-3">
+                  {relatedProducts.map((product) => (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => onAddToCart(product, 1)}
+                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={product.imageUrl}
+                          alt={product.name}
+                          referrerPolicy="no-referrer"
+                          className="w-14 h-10 object-cover bg-[#F6F6F4] rounded"
+                          loading="lazy"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-[#141413] truncate">{product.name}</p>
+                          <p className="text-xs text-[#5A5A56] truncate">{product.shortDescription}</p>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span className="font-semibold text-[#141413] tabular-nums">{formatEUR(product.price)}</span>
+                            {product.previousPrice && product.previousPrice > product.price && (
+                              <span className="text-xs text-[#5A5A56] line-through">{formatEUR(product.previousPrice)}</span>
+                            )}
+                            {(product.rating !== undefined && product.reviewCount !== undefined) && (
+                              <span className="text-[10px] text-[#A6894E] flex items-center gap-0.5">
+                                <Star className="w-3 h-3 fill-current" />
+                                {product.rating.toFixed(1)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className="text-xs font-medium text-[#876E3A]">Añadir</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[10px] text-[#5A5A56] text-center">
+                  Se añadirán a tu pedido actual antes de finalizar la compra
+                </p>
+              </div>
+            )}
           </aside>
         </div>
       )}
@@ -611,6 +760,59 @@ export function CheckoutView({
               <p><strong className="text-[#141413]">Entrega:</strong> {address}, {postalCode} {city} ({province})</p>
               <p><strong className="text-[#141413]">Contacto:</strong> {fullName} · {phone}</p>
             </div>
+
+            {/* Completa tu compra - Related products */}
+            {relatedProducts.length > 0 && (
+              <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
+                    <span className="text-[#A6894E]">—</span> Completa tu compra
+                  </h3>
+                  <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
+                </div>
+                <div className="space-y-3">
+                  {relatedProducts.map((product) => (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => onAddToCart(product, 1)}
+                      className="w-full text-left p-3 bg-white border border-[#E5E5E0] hover:border-[#A6894E]/50 hover:bg-[#F6F6F4] transition-colors cursor-pointer"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={product.imageUrl}
+                          alt={product.name}
+                          referrerPolicy="no-referrer"
+                          className="w-14 h-10 object-cover bg-[#F6F6F4] rounded"
+                          loading="lazy"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-[#141413] truncate">{product.name}</p>
+                          <p className="text-xs text-[#5A5A56] truncate">{product.shortDescription}</p>
+                          <div className="flex items-center gap-2 mt-1.5">
+                            <span className="font-semibold text-[#141413] tabular-nums">{formatEUR(product.price)}</span>
+                            {product.previousPrice && product.previousPrice > product.price && (
+                              <span className="text-xs text-[#5A5A56] line-through">{formatEUR(product.previousPrice)}</span>
+                            )}
+                            {(product.rating !== undefined && product.reviewCount !== undefined) && (
+                              <span className="text-[10px] text-[#A6894E] flex items-center gap-0.5">
+                                <Star className="w-3 h-3 fill-current" />
+                                {product.rating.toFixed(1)}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <span className="text-xs font-medium text-[#876E3A]">Añadir</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+                <p className="text-[10px] text-[#5A5A56] text-center">
+                  Se añadirán a tu pedido actual antes de finalizar la compra
+                </p>
+              </div>
+            )}
+
             <div className="flex gap-3 pt-2">
               <button
                 type="button"

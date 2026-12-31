@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar } from 'lucide-react';
+import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar, Package, Weight, Leaf, Shield, Box } from 'lucide-react';
 import { AVAILABILITY_LABELS, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews } from '../lib/storeService';
 import type { Category, Product, ReviewRecord } from '../types';
@@ -292,7 +292,7 @@ export function ProductDetailView({
           <div className="pt-3 border-t border-[#E5E5E0]">
             <div className="flex items-center gap-2 text-sm text-[#141413]">
               <Calendar className="w-4 h-4 text-[#876E3A]" aria-hidden="true" />
-              <span className="font-medium">Entrega estimada:</span>
+              <span className="font-medium">Pídelo hoy y recíbelo el</span>
               <span className="font-semibold text-gold-text">{estimatedDelivery}</span>
               <span className="text-xs text-[#5A5A56]">(península y Baleares)</span>
             </div>
@@ -301,29 +301,89 @@ export function ProductDetailView({
             </p>
           </div>
 
-          {/* Technical specifications */}
-          <div className="pt-4 space-y-3">
-            <h2 className="text-sm font-semibold text-[#141413]">Características técnicas</h2>
-            <dl className="divide-y divide-[#F1F1EE] border-t border-b border-[#E5E5E0] text-xs">
-              {product.specs?.map((spec) => (
-                <div key={spec.label} className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A5A56]">{spec.label}</dt>
-                  <dd className="text-[#141413] font-medium text-right">{spec.value}</dd>
+          {/* Technical specifications - Accordion */}
+          <div className="pt-4">
+            <details className="group border border-[#E5E5E0] rounded-lg overflow-hidden" open>
+              <summary className="flex items-center justify-between p-4 bg-[#FAFAF9] cursor-pointer list-none">
+                <div className="flex items-center gap-3">
+                  <Package className="w-5 h-5 text-[#876E3A]" aria-hidden="true" />
+                  <h2 className="text-sm font-semibold text-[#141413]">Ficha técnica completa</h2>
                 </div>
-              ))}
-              {product.dimensions && (
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A5A56]">Dimensiones</dt>
-                  <dd className="text-[#141413] font-medium text-right">{product.dimensions}</dd>
+                <ChevronDown
+                  className="w-5 h-5 text-[#876E3A] shrink-0 transition-transform duration-200 group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="p-4 space-y-3 animate-fade-in">
+                {/* General specs from product.specs */}
+                {product.specs && product.specs.length > 0 && (
+                  <div>
+                    <h3 className="text-xs font-medium text-[#5A5A56] uppercase tracking-[0.1em] mb-2">Especificaciones principales</h3>
+                    <dl className="divide-y divide-[#F1F1EE] text-sm">
+                      {product.specs.map((spec) => (
+                        <div key={spec.label} className="py-2.5 flex justify-between gap-4">
+                          <dt className="text-[#5A5A56]">{spec.label}</dt>
+                          <dd className="text-[#141413] font-medium text-right">{spec.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                )}
+
+                {/* Dimensions, Weight, Energy Class, Warranty, Materials */}
+                <div className="divide-y divide-[#F1F1EE]">
+                  {product.dimensions && (
+                    <div className="py-2.5 flex items-center gap-4">
+                      <dt className="flex items-center gap-2 text-[#5A5A56] w-1/3">
+                        <Package className="w-4 h-4" aria-hidden="true" />
+                        Dimensiones
+                      </dt>
+                      <dd className="text-[#141413] font-medium text-right flex-1">{product.dimensions}</dd>
+                    </div>
+                  )}
+                  {product.weightKg !== undefined && (
+                    <div className="py-2.5 flex items-center gap-4">
+                      <dt className="flex items-center gap-2 text-[#5A5A56] w-1/3">
+                        <Weight className="w-4 h-4" aria-hidden="true" />
+                        Peso
+                      </dt>
+                      <dd className="text-[#141413] font-medium text-right flex-1 tabular-nums">{product.weightKg} kg</dd>
+                    </div>
+                  )}
+                  {product.energyClass && (
+                    <div className="py-2.5 flex items-center gap-4">
+                      <dt className="flex items-center gap-2 text-[#5A5A56] w-1/3">
+                        <Leaf className="w-4 h-4" aria-hidden="true" />
+                        Clase energética
+                      </dt>
+                      <dd className="text-[#141413] font-medium text-right flex-1">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-[#F6F6F4] rounded text-xs font-mono">
+                          {product.energyClass}
+                        </span>
+                      </dd>
+                    </div>
+                  )}
+                  {product.warrantyYears !== undefined && (
+                    <div className="py-2.5 flex items-center gap-4">
+                      <dt className="flex items-center gap-2 text-[#5A5A56] w-1/3">
+                        <Shield className="w-4 h-4" aria-hidden="true" />
+                        Garantía
+                      </dt>
+                      <dd className="text-[#141413] font-medium text-right flex-1">{product.warrantyYears} años (legal España)</dd>
+                    </div>
+                  )}
+                  {product.materials && (
+                    <div className="py-2.5 flex items-center gap-4">
+                      <dt className="flex items-center gap-2 text-[#5A5A56] w-1/3">
+                        <Box className="w-4 h-4" aria-hidden="true" />
+                        Materiales
+                      </dt>
+                      <dd className="text-[#141413] font-medium text-right flex-1 text-left">{product.materials}</dd>
+                    </div>
+                  )}
                 </div>
-              )}
-              {product.weightKg !== undefined && (
-                <div className="py-2.5 flex justify-between gap-4">
-                  <dt className="text-[#5A5A56]">Peso</dt>
-                  <dd className="text-[#141413] font-medium text-right tabular-nums">{product.weightKg} kg</dd>
-                </div>
-              )}
-            </dl>
+              </div>
+            </details>
           </div>
 
           <p className="text-xs text-[#5A5A56] leading-relaxed">

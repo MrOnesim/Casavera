@@ -124,7 +124,7 @@ export function AdminSettingsModules({
       <form onSubmit={handleSaveBank} className="max-w-xl space-y-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-            <span className="text-[#A6894E]">N°12</span> — Banco
+            <span className="text-[#A6894E]">—</span> Banco
           </p>
           <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Configuración bancaria</h2>
           <p className="text-xs text-[#5A5A56] mt-0.5">
@@ -188,7 +188,7 @@ export function AdminSettingsModules({
     return (
       <form onSubmit={handleSaveGeneral} className="max-w-xl space-y-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°13</span> — General
+          <span className="text-[#A6894E]">—</span> General
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Configuración general</h2>
         <div className="space-y-3 border border-[#E5E5E0] bg-white p-6 text-xs">
@@ -250,7 +250,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°03</span> — Categorías
+          <span className="text-[#A6894E]">—</span> Categorías
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de categorías</h2>
         <form
@@ -289,7 +289,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°10</span> — Promociones
+          <span className="text-[#A6894E]">—</span> Promociones
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de promociones</h2>
         <form
@@ -350,7 +350,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-4">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°11</span> — Reseñas
+          <span className="text-[#A6894E]">—</span> Reseñas
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Moderación de reseñas</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
@@ -396,7 +396,7 @@ export function AdminSettingsModules({
     return (
       <div className="space-y-5">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°14</span> — Administradores
+          <span className="text-[#A6894E]">—</span> Administradores
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Gestión de administradores</h2>
         <form
@@ -444,7 +444,7 @@ export function AdminSettingsModules({
     <div className="space-y-8">
       <div className="space-y-3">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-[#A6894E]">N°15</span> — Auditoría
+          <span className="text-[#A6894E]">—</span> Auditoría
         </p>
         <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">Registro de auditoría</h2>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs max-h-72 overflow-y-auto">

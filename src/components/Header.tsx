@@ -18,6 +18,7 @@ const NAV_ITEMS: Array<{ view: AppView; label: string }> = [
   { view: 'catalog', label: 'Catálogo' },
   { view: 'offers', label: 'Ofertas' },
   { view: 'tracking', label: 'Seguimiento' },
+  { view: 'about', label: 'Sobre nosotros' },
   { view: 'contact', label: 'Contacto' },
   { view: 'admin', label: 'Admin' },
 ];

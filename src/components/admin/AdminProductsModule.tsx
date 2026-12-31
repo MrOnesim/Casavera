@@ -193,7 +193,7 @@ export function AdminProductsModule({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-            <span className="text-[#A6894E]">{mode === 'inventario' ? 'N°04' : 'N°02'}</span> — {mode === 'inventario' ? 'Inventario' : 'Catálogo'}
+            {mode === 'inventario' ? 'Inventario' : 'Catálogo'}
           </p>
           <h2 className="font-serif-display text-3xl font-medium leading-tight text-[#141413]">
             {mode === 'inventario' ? 'Control de inventario' : 'Gestión de productos'}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ShieldCheck, Truck, RotateCcw, Award, Users, CreditCard, Banknote, MapPin, Headphones, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Truck, RotateCcw, Award, Users, CreditCard, Banknote, MapPin, Headphones, CheckCircle2, FileText, Scale, Lock, Database, Package, Globe, Zap, Star } from 'lucide-react';
 import type { AppView, GeneralSettings, LegalPageKey } from '../types';
+import { CountUp } from './CountUp';
 
 interface FooterProps {
   settings: GeneralSettings;
@@ -27,8 +28,20 @@ const SECURITY_BADGES = [
   { icon: MapPin, label: 'Almacén en España', description: 'Envío nacional rápido' },
 ];
 
+const LEGAL_LINKS: Array<{ key: LegalPageKey; label: string; icon: any }> = [
+  { key: 'aviso-legal', label: 'Aviso legal', icon: FileText },
+  { key: 'privacidad', label: 'Política de privacidad (RGPD)', icon: Lock },
+  { key: 'cookies', label: 'Política de cookies', icon: Database },
+  { key: 'condiciones', label: 'Condiciones generales', icon: Scale },
+  { key: 'envios', label: 'Información de envíos', icon: Truck },
+  { key: 'devoluciones', label: 'Política de devoluciones', icon: RotateCcw },
+  { key: 'garantias', label: 'Garantías y derechos', icon: ShieldCheck },
+];
+
 export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
   const [satisfiedClients] = useState(2847); // Could be fetched from analytics/DB
+  const [productsCount] = useState(32); // Current catalog products
+  const [yearsExperience] = useState(8); // Since 2019 founding
 
   return (
     <footer className="bg-[#141413] text-white/85">
@@ -53,10 +66,11 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-white mb-4"><span className="mr-2 text-[#A6894E]">01</span>Tienda</h3>
+          <h3 className="text-xs font-semibold text-white mb-4">Tienda</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
             <li><button type="button" onClick={() => onNavigate('catalog')} className="hover:text-white cursor-pointer">Catálogo completo</button></li>
             <li><button type="button" onClick={() => onNavigate('offers')} className="hover:text-white cursor-pointer">Ofertas especiales</button></li>
+            <li><button type="button" onClick={() => onNavigate('about')} className="hover:text-white cursor-pointer">Sobre nosotros</button></li>
             <li><button type="button" onClick={() => onNavigate('tracking')} className="hover:text-white cursor-pointer">Seguimiento de pedidos</button></li>
             <li><button type="button" onClick={() => onNavigate('contact')} className="hover:text-white cursor-pointer">Contacto</button></li>
             <li><button type="button" onClick={() => onNavigate('admin')} className="hover:text-white cursor-pointer">Panel administrativo</button></li>
@@ -64,21 +78,30 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-white mb-4"><span className="mr-2 text-[#A6894E]">02</span>Información legal</h3>
+          <h3 className="text-xs font-semibold text-white mb-4">Información legal</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
-            <li><button type="button" onClick={() => onOpenLegal('aviso-legal')} className="hover:text-white cursor-pointer">Aviso legal</button></li>
-            <li><button type="button" onClick={() => onOpenLegal('privacidad')} className="hover:text-white cursor-pointer">Política de privacidad (RGPD)</button></li>
-            <li><button type="button" onClick={() => onOpenLegal('cookies')} className="hover:text-white cursor-pointer">Política de cookies</button></li>
-            <li><button type="button" onClick={() => onOpenLegal('condiciones')} className="hover:text-white cursor-pointer">Condiciones generales</button></li>
+            {LEGAL_LINKS.slice(0, 4).map((link) => (
+              <li key={link.key}>
+                <button type="button" onClick={() => onOpenLegal(link.key)} className="hover:text-white cursor-pointer flex items-center gap-2">
+                  <link.icon className="w-3.5 h-3.5 text-[#E7CF9B]" aria-hidden="true" />
+                  {link.label}
+                </button>
+              </li>
+            ))}
           </ul>
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-white mb-4"><span className="mr-2 text-[#A6894E]">03</span>Atención y garantías</h3>
+          <h3 className="text-xs font-semibold text-white mb-4">Atención y garantías</h3>
           <ul className="space-y-2.5 text-xs text-white/70">
-            <li><button type="button" onClick={() => onOpenLegal('envios')} className="hover:text-white cursor-pointer">Información de envíos</button></li>
-            <li><button type="button" onClick={() => onOpenLegal('devoluciones')} className="hover:text-white cursor-pointer">Política de devoluciones</button></li>
-            <li><button type="button" onClick={() => onOpenLegal('garantias')} className="hover:text-white cursor-pointer">Garantías y derechos</button></li>
+            {LEGAL_LINKS.slice(4).map((link) => (
+              <li key={link.key}>
+                <button type="button" onClick={() => onOpenLegal(link.key)} className="hover:text-white cursor-pointer flex items-center gap-2">
+                  <link.icon className="w-3.5 h-3.5 text-[#E7CF9B]" aria-hidden="true" />
+                  {link.label}
+                </button>
+              </li>
+            ))}
           </ul>
           <p className="mt-5 text-[11px] text-white/55">
             Todos los precios se expresan en euros (EUR) con IVA incluido. Pago mediante transferencia bancaria verificada.
@@ -137,14 +160,60 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
         </div>
       </div>
 
-      {/* Social Proof */}
-      <div className="border-t border-white/10 py-6">
-        <div className="max-w-[1280px] mx-auto px-5 md:px-10 text-center">
-          <div className="inline-flex items-center gap-2 text-xs text-white/60">
-            <Users className="w-3.5 h-3.5 text-[#E7CF9B]" aria-hidden="true" />
-            <span>
-              <strong className="text-white">{satisfiedClients.toLocaleString()}+</strong> clientes satisfechos en España
-            </span>
+      {/* Social Proof - Animated CountUp */}
+      <div className="border-t border-white/10 py-10">
+        <div className="max-w-[1280px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10">
+            {/* Satisfied Clients */}
+            <div className="text-center md:text-left group">
+              <div className="inline-flex items-center justify-center md:justify-start w-12 h-12 rounded-full bg-white/5 border border-white/10 text-[#E7CF9B] mb-4 group-hover:border-[#A6894E] group-hover:text-[#A6894E] transition-colors">
+                <Users className="w-5.5 h-5.5" aria-hidden="true" />
+              </div>
+              <p className="font-serif-display text-3xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={satisfiedClients}
+                  duration={2200}
+                  delay={100}
+                  suffix="+"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/60 leading-relaxed">clientes satisfechos en España</p>
+            </div>
+
+            {/* Products in Catalog */}
+            <div className="text-center md:text-left group">
+              <div className="inline-flex items-center justify-center md:justify-start w-12 h-12 rounded-full bg-white/5 border border-white/10 text-[#E7CF9B] mb-4 group-hover:border-[#A6894E] group-hover:text-[#A6894E] transition-colors">
+                <Package className="w-5.5 h-5.5" aria-hidden="true" />
+              </div>
+              <p className="font-serif-display text-3xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={productsCount}
+                  duration={1800}
+                  delay={300}
+                  suffix="+"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/60 leading-relaxed">referencias en catálogo</p>
+            </div>
+
+            {/* Years of Experience */}
+            <div className="text-center md:text-left group">
+              <div className="inline-flex items-center justify-center md:justify-start w-12 h-12 rounded-full bg-white/5 border border-white/10 text-[#E7CF9B] mb-4 group-hover:border-[#A6894E] group-hover:text-[#A6894E] transition-colors">
+                <Zap className="w-5.5 h-5.5" aria-hidden="true" />
+              </div>
+              <p className="font-serif-display text-3xl md:text-4xl font-medium text-white tabular-nums mb-1">
+                <CountUp
+                  end={yearsExperience}
+                  duration={1500}
+                  delay={500}
+                  suffix="+"
+                  className="inline"
+                />
+              </p>
+              <p className="text-xs text-white/60 leading-relaxed">años de experiencia</p>
+            </div>
           </div>
         </div>
       </div>

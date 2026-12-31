@@ -15,6 +15,7 @@ import { HomeView } from './components/HomeView';
 import { AuthView } from './components/AuthView';
 import { ContactView, LegalView } from './components/LegalContactView';
 import { NotFoundView } from './components/NotFoundView';
+import { AboutView } from './components/AboutView';
 import { ProductDetailView } from './components/ProductDetailView';
 import { SkeletonCatalogHeader, SkeletonProductCard } from './components/SkeletonLoader';
 import { TrackingView } from './components/TrackingView';
@@ -302,6 +303,8 @@ export default function App() {
               settings={generalSettings}
               bankSettings={bankSettings}
               appliedPromo={appliedPromo}
+              allProducts={products}
+              categories={categories}
               user={user}
               onOrderCreated={(code) => {
                 setTrackingCode(code);
@@ -316,6 +319,7 @@ export default function App() {
                 navigate('tracking');
               }}
               onBackToCatalog={() => navigate('catalog')}
+              onAddToCart={handleAddToCart}
             />
           )}
 
@@ -355,6 +359,8 @@ export default function App() {
           )}
 
           {view === 'contact' && <ContactView settings={generalSettings} />}
+
+          {view === 'about' && <AboutView settings={generalSettings} />}
 
           {view === 'legal' && <LegalView pageKey={legalPage} settings={generalSettings} />}
 

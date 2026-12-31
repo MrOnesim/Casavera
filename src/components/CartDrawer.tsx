@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Minus, Plus, Trash2, X } from 'lucide-react';
+import { useMemo, useState, type FormEvent } from 'react';
+import { Calendar, Minus, Plus, Trash2, X } from 'lucide-react';
 import { calculateCartTotals, formatEUR } from '../lib/commerce';
 import type { CartItem, GeneralSettings, Promotion } from '../types';
 
@@ -37,6 +37,22 @@ export function CartDrawer({
 
   const totals = calculateCartTotals(items, settings, appliedPromo);
   const remainingForFree = Math.max(0, settings.freeShippingThreshold - (totals.subtotal - totals.discount));
+
+  // Estimated delivery date based on cart items stock and standard shipping
+  const estimatedDelivery = useMemo(() => {
+    const now = new Date();
+    // Find the item with lowest stock to determine preparation time
+    const minStock = items.length > 0 ? Math.min(...items.map(i => i.maxStock)) : 10;
+    const prepDays = minStock > 10 ? 1 : 2; // More stock = faster prep
+    const deliveryDays = 2; // Standard shipping to peninsula/Baleares
+    const totalDays = prepDays + deliveryDays;
+    const deliveryDate = new Date(now);
+    deliveryDate.setDate(now.getDate() + totalDays);
+    // Skip weekends
+    if (deliveryDate.getDay() === 0) deliveryDate.setDate(deliveryDate.getDate() + 1); // Sunday -> Monday
+    if (deliveryDate.getDay() === 6) deliveryDate.setDate(deliveryDate.getDate() + 2); // Saturday -> Monday
+    return deliveryDate.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  }, [items]);
 
   const handlePromo = async (e: FormEvent) => {
     e.preventDefault();
@@ -200,6 +216,12 @@ export function CartDrawer({
                   <span className="tabular-nums">
                     {totals.shippingFee === 0 ? 'Gratis' : formatEUR(totals.shippingFee)}
                   </span>
+                </div>
+                <div className="flex items-center gap-2 text-sm text-[#141413] pt-2 border-t border-[#E5E5E0]">
+                  <Calendar className="w-4 h-4 text-[#876E3A]" aria-hidden="true" />
+                  <span className="font-medium">Pídelo hoy y recíbelo el</span>
+                  <span className="font-semibold text-gold-text">{estimatedDelivery}</span>
+                  <span className="text-xs text-[#5A5A56]">(península y Baleares)</span>
                 </div>
                 <div className="flex justify-between text-base font-semibold text-[#141413] pt-2 border-t border-[#E5E5E0]">
                   <span>Total (IVA inc.)</span>
