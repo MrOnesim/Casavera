@@ -332,11 +332,6 @@ export default function App() {
               categories={categories}
               products={products}
               settings={generalSettings}
-              onSelectCategory={(catId) => {
-                setSelectedCategoryId(catId);
-                setSearchQuery('');
-                navigate('catalog', { categoryId: catId, searchQuery: '' });
-              }}
               onSelectProduct={(prod) => {
                 setSelectedProduct(prod);
                 navigate('product', { productId: prod.id });

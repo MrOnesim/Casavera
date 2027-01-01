@@ -49,6 +49,7 @@ export function CountUp({
   const [hasAnimated, setHasAnimated] = useState(false);
   const elementRef = useRef<HTMLSpanElement>(null);
   const animationFrameRef = useRef<number | null>(null);
+  const previousValuesRef = useRef({ start, end, animateOnScroll });
 
   // Easing function for smooth animation (ease-out cubic)
   const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -58,6 +59,7 @@ export function CountUp({
       setIsVisible(true);
       return;
     }
+    if (hasAnimated) return;
 
     const el = elementRef.current;
     if (!el) return;
@@ -127,16 +129,22 @@ export function CountUp({
     };
   }, [isVisible, start, end, duration, delay, hasAnimated]);
 
-  // Reset animation if end value changes (for dynamic data)
+  // Reset only when the target values change, never when the animation completes.
   useEffect(() => {
-    if (hasAnimated) {
-      setHasAnimated(false);
-      setCount(start);
-      setIsVisible(false);
-      // Trigger re-animation
-      setTimeout(() => setIsVisible(true), 0);
+    const previous = previousValuesRef.current;
+    if (
+      previous.start === start &&
+      previous.end === end &&
+      previous.animateOnScroll === animateOnScroll
+    ) {
+      return;
     }
-  }, [end, start, hasAnimated]);
+
+    previousValuesRef.current = { start, end, animateOnScroll };
+    setCount(start);
+    setHasAnimated(false);
+    setIsVisible((visible) => !animateOnScroll || visible);
+  }, [animateOnScroll, end, isVisible, start]);
 
   return (
     <span
