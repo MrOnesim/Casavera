@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeftRight, Search, X } from 'lucide-react';
 import { filterProducts, formatEUR, DEFAULT_GENERAL_SETTINGS } from '../lib/commerce';
 import type { Category, Product } from '../types';
@@ -12,6 +12,7 @@ interface CatalogViewProps {
   initialCategoryId?: string;
   initialQuery?: string;
   onlyOffers?: boolean;
+  onFilterChange?: (categoryId: string, query: string) => void;
   onSelectProduct: (product: Product) => void;
   onAddToCart: (product: Product) => void;
 }
@@ -22,6 +23,7 @@ export function CatalogView({
   initialCategoryId = 'all',
   initialQuery = '',
   onlyOffers = false,
+  onFilterChange,
   onSelectProduct,
   onAddToCart,
 }: CatalogViewProps) {
@@ -32,6 +34,10 @@ export function CatalogView({
   const [maxPrice, setMaxPrice] = useState<number>(600);
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [compareOpen, setCompareOpen] = useState(false);
+
+  useEffect(() => {
+    onFilterChange?.(selectedCategory, searchQuery);
+  }, [onFilterChange, selectedCategory, searchQuery]);
 
   const categoryNameById = useMemo(
     () => new Map(categories.map((c) => [c.id, c.name])),
