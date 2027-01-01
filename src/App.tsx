@@ -187,6 +187,8 @@ export default function App() {
   };
 
   const handleCatalogFilterChange = useCallback((categoryId: string, query: string) => {
+    setSelectedCategoryId(categoryId);
+    setSearchQuery(query);
     const nextPath = buildAppPath('catalog', { categoryId, searchQuery: query });
     if (window.location.pathname + window.location.search !== nextPath) {
       window.history.replaceState(window.history.state, '', nextPath);
