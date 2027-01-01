@@ -217,7 +217,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     "gallery": [
       "/images/products/prod-02-2.webp",
-      "/images/products/prod-02-3.webp"
+      "/images/products/prod-02-3.webp",
+      "/images/products/prod-02-4.webp",
+      "/images/products/prod-02-5.webp"
     ]
   },
   {
@@ -992,7 +994,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     "gallery": [
       "/images/products/prod-17-2.webp",
-      "/images/products/prod-17-3.webp"
+      "/images/products/prod-17-3.webp",
+      "/images/products/prod-17-4.webp",
+      "/images/products/prod-17-5.webp"
     ]
   },
   {
@@ -1663,7 +1667,9 @@ export const INITIAL_PRODUCTS: Product[] = [
     ],
     "gallery": [
       "/images/products/prod-30-2.webp",
-      "/images/products/prod-30-3.webp"
+      "/images/products/prod-30-3.webp",
+      "/images/products/prod-30-4.webp",
+      "/images/products/prod-30-5.webp"
     ]
   },
   {

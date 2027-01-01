@@ -2,11 +2,13 @@
 
 ## Fotografías de producto (public/images/products)
 
-Las 154 fotografías de producto (3 a 5 por referencia, `prod-XX-N.webp`) son
-imágenes **reales** de producto obtenidas mediante búsqueda de imágenes web
-(tiendas, fabricantes y medios). **Su licencia no ha sido verificada.** Antes de
-publicar la tienda hay que sustituirlas por fotografías propias o por imágenes con
-licencia de uso comercial, o bien obtener la autorización de cada titular.
+Las 228 fotografías de producto (3 a 5 por referencia, `prod-XX-N.webp`, formato
+WebP 1000 × 1000) son imágenes **reales** de producto obtenidas mediante búsqueda
+de imágenes web (tiendas, fabricantes y medios) y verificadas visualmente contra
+cada referencia del catálogo (véase `IMAGE_AUDIT.md`). **Su licencia no ha sido
+verificada.** Antes de publicar la tienda hay que sustituirlas por fotografías
+propias o por imágenes con licencia de uso comercial, o bien obtener la
+autorización de cada titular.
 
 Las fotografías de categorías y la imagen de portada (`public/images/categories`,
 `public/images/hero-1.webp`) siguen listadas abajo con su licencia.
