@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { ArrowRight, Search, Users, Package, Zap, ShieldCheck } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/catalog';
 import { isValidEmail } from '../lib/commerce';

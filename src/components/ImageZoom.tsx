@@ -46,6 +46,29 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
     };
   }, [zoomed, handleWheel]);
 
+  useEffect(() => {
+    setZoomed(false);
+    setScale(1);
+    setPosition({ x: 0, y: 0 });
+  }, [src]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [open]);
+
   return (
     <>
       {/* Thumbnail with zoom trigger */}
@@ -63,12 +86,17 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
         </div>
       </div>
 
-      {/* Lightbox dialog */}
-      <dialog
-        open={open}
-        onClick={(e) => e.target === e.currentTarget && setOpen(false)}
-        className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 sm:p-6 md:p-8"
-      >
+      {/* Lightbox dialog: only mounted while open so closed dialog styles cannot cover the page */}
+      {open && (
+        <dialog
+          open
+          onCancel={(e) => {
+            e.preventDefault();
+            setOpen(false);
+          }}
+          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+          className="fixed inset-0 z-[100] m-0 h-full max-h-none w-full max-w-none border-0 bg-black/90 flex items-center justify-center p-4 sm:p-6 md:p-8"
+        >
         <div className="relative flex flex-col items-center justify-center w-full max-h-full">
           <button
             type="button"
@@ -125,7 +153,8 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
 
           <p className="mt-3 text-xs text-white/70 text-center">{alt}</p>
         </div>
-      </dialog>
+        </dialog>
+      )}
     </>
   );
 }

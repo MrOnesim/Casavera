@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Minus, Plus, RotateCcw, ShieldCheck, Star, Truck, ChevronDown, Calendar, Package, Weight, Leaf, Shield, Box, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { AVAILABILITY_LABELS, computeAvailability, formatEUR } from '../lib/commerce';
 import { fetchApprovedReviews } from '../lib/storeService';

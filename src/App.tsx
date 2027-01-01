@@ -55,7 +55,9 @@ function loadSavedCart(): CartItem[] {
 }
 
 export default function App() {
-  const [view, setView] = useState<AppView>('home');
+  const [view, setView] = useState<AppView>(() =>
+    window.location.pathname.replace(/\/+$/, '') === '/admin' ? 'admin' : 'home'
+  );
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -137,6 +139,10 @@ export default function App() {
     // Use View Transitions API for smooth page transitions
     const doTransition = () => {
       setView(next);
+      const nextPath = next === 'admin' ? '/admin' : '/';
+      if (window.location.pathname !== nextPath) {
+        window.history.pushState({ view: next }, '', nextPath);
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -146,6 +152,15 @@ export default function App() {
       doTransition();
     }
   };
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname.replace(/\/+$/, '');
+      setView(path === '/admin' ? 'admin' : 'home');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const handleAddToCart = (product: Product, quantity = 1) => {
     if (product.stock <= 0) return;
@@ -212,29 +227,31 @@ export default function App() {
     <ErrorBoundary>
       <div className="min-h-screen flex flex-col bg-white text-[#141413] view-transition-page">
         <SkipLink />
-        <Header
-          currentView={view}
-          cartCount={totalItems}
-          settings={generalSettings}
-          onNavigate={(v) => {
-            if (v === 'catalog') {
-              setSelectedCategoryId('all');
-              setSearchQuery('');
-            }
-            navigate(v);
-          }}
-          onOpenCart={() => {
-            setCartClosing(false);
-            setCartOpen(true);
-          }}
-          user={user}
-          authReady={authReady}
-          onLogin={() => navigate('home')}
-          onLogout={() => {
-            navigate('home');
-            showToast('Sesión cerrada');
-          }}
-        />
+        {view !== 'admin' && (
+          <Header
+            currentView={view}
+            cartCount={totalItems}
+            settings={generalSettings}
+            onNavigate={(v) => {
+              if (v === 'catalog') {
+                setSelectedCategoryId('all');
+                setSearchQuery('');
+              }
+              navigate(v);
+            }}
+            onOpenCart={() => {
+              setCartClosing(false);
+              setCartOpen(true);
+            }}
+            user={user}
+            authReady={authReady}
+            onLogin={() => navigate('home')}
+            onLogout={() => {
+              navigate('home');
+              showToast('Sesión cerrada');
+            }}
+          />
+        )}
 
         <main className="flex-1 view-transition-page" id="main-content" style={{ viewTransitionName: `page-${view}` }}>
           {isLoading && (
@@ -406,31 +423,33 @@ export default function App() {
           />
         )}
 
-        <CartDrawer
-          open={cartOpen && !cartClosing}
-          items={cart}
-          settings={generalSettings}
-          appliedPromo={appliedPromo}
-          promoError={promoError}
-          onClose={() => {
-            setCartClosing(true);
-            setTimeout(() => {
+        {view !== 'admin' && (
+          <CartDrawer
+            open={cartOpen && !cartClosing}
+            items={cart}
+            settings={generalSettings}
+            appliedPromo={appliedPromo}
+            promoError={promoError}
+            onClose={() => {
+              setCartClosing(true);
+              setTimeout(() => {
+                setCartOpen(false);
+                setCartClosing(false);
+              }, 200); // Match drawer-exit animation duration
+            }}
+            onUpdateQuantity={handleUpdateQty}
+            onRemoveItem={handleRemoveItem}
+            onApplyPromo={handleApplyPromo}
+            onRemovePromo={() => {
+              setAppliedPromo(null);
+              setPromoError('');
+            }}
+            onCheckout={() => {
               setCartOpen(false);
-              setCartClosing(false);
-            }, 200); // Match drawer-exit animation duration
-          }}
-          onUpdateQuantity={handleUpdateQty}
-          onRemoveItem={handleRemoveItem}
-          onApplyPromo={handleApplyPromo}
-          onRemovePromo={() => {
-            setAppliedPromo(null);
-            setPromoError('');
-          }}
-          onCheckout={() => {
-            setCartOpen(false);
-            navigate('checkout');
-          }}
-        />
+              navigate('checkout');
+            }}
+          />
+        )}
 
         {toast && (
           <div
@@ -442,9 +461,12 @@ export default function App() {
           </div>
         )}
 
-        <ChatButton settings={{ supportPhone: generalSettings.supportPhone, supportEmail: generalSettings.supportEmail }} />
-
-        <CookieBanner />
+        {view !== 'admin' && (
+          <>
+            <ChatButton settings={{ supportPhone: generalSettings.supportPhone, supportEmail: generalSettings.supportEmail }} />
+            <CookieBanner />
+          </>
+        )}
       </div>
     </ErrorBoundary>
   );
