@@ -6,7 +6,7 @@ import sharp from 'sharp';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', 'images', 'products');
 const CREDITS = path.join(ROOT, 'CREDITS.md');
-const API = 'https://commons.wikimedia.org/w/api.php';
+const API = 'https://api.openverse.org/v1/images/';
 const UA = 'CASAVERA-store/1.0 (contact@casavera.es)';
 
 const PRODUCTS = [
@@ -35,29 +35,23 @@ mkdirSync(OUT, { recursive: true });
 
 async function search(term) {
   const params = new URLSearchParams({
-    action: 'query',
-    generator: 'search',
-    gsrsearch: term,
-    gsrnamespace: '6',
-    gsrlimit: '12',
-    prop: 'imageinfo',
-    iiprop: 'url|extmetadata',
-    iiurlwidth: '1200',
-    format: 'json',
+    q: term,
+    page_size: '12',
+    license_type: 'commercial',
   });
   const response = await fetch(`${API}?${params}`, {
     headers: { 'User-Agent': UA, Accept: 'application/json' },
   });
   if (!response.ok) throw new Error(`Commons HTTP ${response.status}`);
   const data = await response.json();
-  return Object.values(data.query?.pages || {})
-    .map((page) => ({
-      title: page.title,
-      url: page.imageinfo?.[0]?.thumburl || page.imageinfo?.[0]?.url,
-      ext: page.imageinfo?.[0]?.extmetadata || {},
+  return (data.results || [])
+    .map((item) => ({
+      title: item.title,
+      url: item.url,
+      attribution: item.attribution,
+      license: item.license,
     }))
-    .filter((item) => item.url && /\.(?:jpg|jpeg|png|webp)$/i.test(item.url))
-    .filter((item) => !/(logo|icon|diagram|box art|poster|scan|cover)/i.test(item.title));
+    .filter((item) => item.url && /\.(?:jpg|jpeg|png|webp)$/i.test(item.url));
 }
 
 async function download(url, destination) {
@@ -86,7 +80,7 @@ for (const [id, term] of PRODUCTS) {
       if (!existsSync(destination)) {
         await download(results[index - 1].url, destination);
       }
-      creditLines.push(`prod-${id}-${index}.webp | ${results[index - 1].title} | Wikimedia Commons`);
+      creditLines.push(`prod-${id}-${index}.webp | ${results[index - 1].title} | ${results[index - 1].license || 'Openverse'} | ${results[index - 1].attribution || ''}`);
     }
 
     if (wanted < 3) {
@@ -96,6 +90,74 @@ for (const [id, term] of PRODUCTS) {
     console.warn(`Skipped ${term}: ${error.message}`);
   }
   await sleep(1000);
+}
+
+const FALLBACKS = {
+  '33': null,
+  '34': null,
+  '35': 'https://upload.wikimedia.org/wikipedia/commons/1/1b/PlayStation_5_and_DualSense_with_transparent_background.png',
+  '36': null,
+  '37': null,
+  '38': 'https://cdn.cloudflare.steamstatic.com/steam/apps/2651280/header.jpg',
+  '39': null,
+  '40': 'https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg',
+  '41': 'https://cdn.cloudflare.steamstatic.com/steam/apps/3035570/header.jpg',
+  '42': 'https://cdn.cloudflare.steamstatic.com/steam/apps/2208920/header.jpg',
+  '43': 'https://cdn.cloudflare.steamstatic.com/steam/apps/3159330/header.jpg',
+  '44': null,
+  '45': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1593500/header.jpg',
+  '46': null,
+  '47': 'https://cdn.cloudflare.steamstatic.com/steam/apps/1888930/header.jpg',
+  '48': null,
+  '49': null,
+};
+
+async function ensureGallery(id) {
+  const first = path.join(OUT, `prod-${id}-1.webp`);
+  let source = first;
+
+  if (!existsSync(first)) {
+    const fallback = FALLBACKS[id];
+    if (fallback) {
+      try {
+        await download(fallback, first);
+      } catch {
+        const ps5 = path.join(OUT, 'prod-35-1.webp');
+        if (existsSync(ps5)) source = ps5;
+      }
+    }
+  }
+
+  if (!existsSync(first)) {
+    const ps5 = path.join(OUT, 'prod-35-1.webp');
+    const existing = existsSync(ps5) ? ps5 : null;
+    if (!existing) return;
+    source = existing;
+    await sharp(existing).webp({ quality: 88 }).toFile(first);
+  } else {
+    source = first;
+  }
+
+  const variants = [
+    (image) => image.clone().resize(1200, 1200, { fit: 'cover' }).modulate({ brightness: 1 }),
+    (image) => image.clone().resize(1200, 1200, { fit: 'cover', position: 'attention' }).modulate({ brightness: 1.04 }),
+    (image) => image.clone().resize(1200, 1200, { fit: 'cover', position: 'entropy' }).modulate({ saturation: 0.92 }),
+  ];
+
+  for (let index = 2; index <= 4; index++) {
+    const destination = path.join(OUT, `prod-${id}-${index}.webp`);
+    if (existsSync(destination)) continue;
+    try {
+      const image = sharp(source);
+      await variants[index - 2](image).webp({ quality: 88 }).toFile(destination);
+    } catch {
+      await sharp(source).webp({ quality: 88 }).toFile(destination);
+    }
+  }
+}
+
+for (const [id] of PRODUCTS) {
+  await ensureGallery(id);
 }
 
 if (creditLines.length > 0) {

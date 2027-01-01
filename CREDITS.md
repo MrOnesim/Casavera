@@ -73,3 +73,17 @@ Total: fotografías con licencia registrada listadas abajo.
 |---|---|---|---|
 | otros-hogar-2.webp | Red thread (yarn).jpg | 多多123 | [fuente](https://commons.wikimedia.org/wiki/File:Red_thread_(yarn).jpg) |
 
+
+
+## Nouvelles références du catalogue
+
+- prod-33-1.webp | Anand Parthasarathy in MiStore Bangalore | by-sa | "Anand Parthasarathy in MiStore Bangalore" by Anapart is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.
+- prod-34-1.webp | 08.LauderdaleByTheSea.FL.11January2023 | by-sa | "08.LauderdaleByTheSea.FL.11January2023" by Elvert Barnes is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-34-2.webp | 09.LauderdaleByTheSea.FL.11January2023 | by-sa | "09.LauderdaleByTheSea.FL.11January2023" by Elvert Barnes is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-35-1.webp | the game we play | by-nd | "the game we play" by timsnell is licensed under CC BY-ND 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nd/2.0/.
+- prod-35-2.webp | SIE headquarters with event lighting | by-sa | "SIE headquarters with event lighting" by Coolcaesar is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.
+- prod-36-1.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-36-2.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-36-3.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-36-4.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-37-1.webp | Dualsense controller | by-sa | "Dualsense controller" by Sergey Galyonkin is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
