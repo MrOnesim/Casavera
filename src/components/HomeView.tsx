@@ -199,6 +199,7 @@ export function HomeView({
                   delay={100}
                   suffix="+"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">Referencias seleccionadas</p>
@@ -215,6 +216,7 @@ export function HomeView({
                   delay={300}
                   suffix=" años"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">De garantía legal en España</p>
@@ -231,6 +233,7 @@ export function HomeView({
                   delay={500}
                   prefix="€"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">Envío gratuito desde</p>
@@ -247,6 +250,7 @@ export function HomeView({
                   delay={700}
                   suffix="+ años"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">Experiencia en el sector</p>
