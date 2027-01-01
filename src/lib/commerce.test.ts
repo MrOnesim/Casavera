@@ -53,6 +53,21 @@ test('promotion expiry is inclusive through the selected expiry date', () => {
   assert.equal(isPromotionExpired('2027-01-01', afterExpiryDay), true);
   assert.equal(isPromotionExpired(undefined, afterExpiryDay), false);
   assert.equal(isPromotionExpired('not-a-date', duringExpiryDay), true);
+
+  const expiredTotals = calculateCartTotals(
+    [{ price: 100, quantity: 1 }],
+    { shippingFee: 0, freeShippingThreshold: 1000, vatRate: 21 },
+    {
+      id: 'expired',
+      code: 'OLD10',
+      discountType: 'percent',
+      discountValue: 10,
+      minSubtotal: 0,
+      active: true,
+      expiresAt: '2020-01-01',
+    }
+  );
+  assert.equal(expiredTotals.discount, 0);
 });
 
 test('computeAvailability categorizes stock levels properly', () => {
