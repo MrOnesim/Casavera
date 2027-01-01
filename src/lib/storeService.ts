@@ -7,7 +7,7 @@ import {
   supabase,
 } from './supabase';
 import { INITIAL_CATEGORIES, INITIAL_PRODUCTS, INITIAL_PROMOTIONS } from '../data/catalog';
-import { computeAvailability, DEFAULT_GENERAL_SETTINGS } from './commerce';
+import { computeAvailability, DEFAULT_GENERAL_SETTINGS, isPromotionExpired } from './commerce';
 import type {
   AdminUserRecord,
   AuditLogRecord,
@@ -358,7 +358,7 @@ export async function fetchPromotionByCode(code: string): Promise<Promotion | nu
     if (error || !data) return null;
     const promo = toPromotion(data);
     if (!promo.active) return null;
-    if (promo.expiresAt && new Date(promo.expiresAt).getTime() < Date.now()) return null;
+    if (isPromotionExpired(promo.expiresAt)) return null;
     return promo;
   } catch {
     // Missing/denied inactive promo returns null gracefully
@@ -652,17 +652,16 @@ export async function seedCatalogIfAdmin(): Promise<{ categories: number; produc
       categories: categoryRows,
       products: productRows,
       promotions: promotionRows,
-      settings: { ...DEFAULT_GENERAL_SETTINGS },
     });
   } catch (error) {
     handleStoreError(error, OperationType.WRITE, 'catalog/seed');
   }
 
   await writeAuditLog(
-    'Inicialización de catálogo',
+    'Sincronización de catálogo base',
     'catalog',
     'seed-2027',
-    `Sincronizadas ${INITIAL_CATEGORIES.length} categorías, ${INITIAL_PRODUCTS.length} productos y ${INITIAL_PROMOTIONS.length} promociones.`
+    `Añadidas si faltaban hasta ${INITIAL_CATEGORIES.length} categorías, ${INITIAL_PRODUCTS.length} productos y ${INITIAL_PROMOTIONS.length} promociones.`
   );
   return {
     categories: INITIAL_CATEGORIES.length,

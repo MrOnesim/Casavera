@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { isValidIbanFormat } from '../../lib/commerce';
+import { isPromotionExpired, isValidIbanFormat } from '../../lib/commerce';
 import {
   deleteCategory,
   deletePromotion,
@@ -82,6 +82,7 @@ export function AdminSettingsModules({
   const [promoValue, setPromoValue] = useState('10');
   const [promoType, setPromoType] = useState<'percent' | 'fixed'>('percent');
   const [promoMin, setPromoMin] = useState('100');
+  const [promoExpiresAt, setPromoExpiresAt] = useState('');
 
   // Admin form
   const [newAdminUid, setNewAdminUid] = useState('');
@@ -325,17 +326,36 @@ export function AdminSettingsModules({
           onSubmit={async (e) => {
             e.preventDefault();
             const code = promoCode.trim().toUpperCase();
-            if (code.length < 3) return;
+            const value = Number(promoValue);
+            const minSubtotal = Number(promoMin);
+            if (!/^[A-Z0-9-]{3,32}$/.test(code)) {
+              onNotify('El código debe tener entre 3 y 32 caracteres: letras, números o guiones.');
+              return;
+            }
+            if (!Number.isFinite(value) || value <= 0 || (promoType === 'percent' && value > 100)) {
+              onNotify(promoType === 'percent' ? 'El descuento debe estar entre 1 y 100 %.' : 'El descuento fijo debe ser mayor que 0 €.');
+              return;
+            }
+            if (!Number.isFinite(minSubtotal) || minSubtotal < 0) {
+              onNotify('El subtotal mínimo debe ser 0 € o superior.');
+              return;
+            }
+            if (promoExpiresAt && isPromotionExpired(promoExpiresAt)) {
+              onNotify('La fecha de vencimiento debe ser hoy o una fecha futura.');
+              return;
+            }
             await savePromotion({
               id: code,
               code,
               discountType: promoType,
-              discountValue: Number(promoValue),
-              minSubtotal: Number(promoMin),
-              active: true,
+              discountValue: value,
+              minSubtotal,
+              active: promotions.find((promotion) => promotion.code === code)?.active ?? true,
               description: `Descuento ${promoValue}${promoType === 'percent' ? '%' : ' €'} desde ${promoMin} €`,
+              expiresAt: promoExpiresAt || undefined,
             });
             setPromoCode('');
+            setPromoExpiresAt('');
             await onRefresh();
             onNotify(`Código ${code} guardado.`);
           }}
@@ -348,7 +368,11 @@ export function AdminSettingsModules({
           </select>
           <input type="number" value={promoValue} onChange={(e) => setPromoValue(e.target.value)} className="w-24 px-3 py-2 border border-[#E5E5E0] bg-white tabular-nums" />
           <input type="number" value={promoMin} onChange={(e) => setPromoMin(e.target.value)} placeholder="Mín. €" className="w-24 px-3 py-2 border border-[#E5E5E0] bg-white tabular-nums" />
-          <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Crear código</button>
+          <label className="inline-flex items-center gap-2 text-[#5A5A56]">
+            Vence
+            <input type="date" value={promoExpiresAt} onChange={(e) => setPromoExpiresAt(e.target.value)} className="px-3 py-2 border border-[#E5E5E0] bg-white" />
+          </label>
+          <button type="submit" className="px-4 py-2 bg-[#141413] text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]">Guardar código</button>
         </form>
         <div className="border border-[#E5E5E0] bg-white divide-y divide-[#F1F1EE] text-xs">
           {promotions.map((pr) => (
@@ -356,18 +380,49 @@ export function AdminSettingsModules({
               <div>
                 <p className="font-mono font-semibold text-[#141413]">{pr.code}</p>
                 <p className="text-[#5A5A56]">{pr.description || `${pr.discountValue} (${pr.discountType})`}</p>
+                <p className="mt-1 text-[10px] text-[#5A5A56]">
+                  {pr.active ? 'Activo' : 'Inactivo'}
+                  {pr.expiresAt ? ` · Vence ${pr.expiresAt}` : ' · Sin vencimiento'}
+                  {isPromotionExpired(pr.expiresAt) ? ' · Caducado' : ''}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={async () => {
-                  await deletePromotion(pr.code);
-                  await onRefresh();
-                  onNotify(`Código ${pr.code} eliminado.`);
-                }}
-                className="text-[#B91C1C] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
-              >
-                Eliminar
-              </button>
+              <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPromoCode(pr.code);
+                        setPromoValue(String(pr.discountValue));
+                        setPromoType(pr.discountType);
+                        setPromoMin(String(pr.minSubtotal));
+                        setPromoExpiresAt(pr.expiresAt || '');
+                      }}
+                      className="underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+                    >
+                      Editar
+                    </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await savePromotion({ ...pr, active: !pr.active });
+                    await onRefresh();
+                    onNotify(`Código ${pr.code} ${pr.active ? 'desactivado' : 'activado'}.`);
+                  }}
+                  className="underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+                >
+                  {pr.active ? 'Desactivar' : 'Activar'}
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await deletePromotion(pr.code);
+                    await onRefresh();
+                    onNotify(`Código ${pr.code} eliminado.`);
+                  }}
+                  className="text-[#B91C1C] underline cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
+                >
+                  Eliminar
+                </button>
+              </div>
             </div>
           ))}
         </div>

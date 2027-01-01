@@ -78,7 +78,7 @@ export function AdminProductsModule({
     try {
       const res = await seedCatalogIfAdmin();
       await onRefresh();
-      onNotify(`Catálogo sincronizado: ${res.products} productos, ${res.categories} categorías y ${res.promotions} promociones.`);
+      onNotify(`Catálogo base actualizado: hasta ${res.products} productos, ${res.categories} categorías y ${res.promotions} promociones añadidos si faltaban. Los productos existentes se conservan.`);
     } catch {
       onNotify('Error al sincronizar el catálogo en Firestore.');
     } finally {
@@ -120,8 +120,20 @@ export function AdminProductsModule({
   const handleSave = async (e: FormEvent) => {
     e.preventDefault();
     if (!editing) return;
-    if (!editing.name.trim() || !editing.sku.trim() || editing.price <= 0) {
+    if (!editing.name.trim() || !editing.sku.trim() || !Number.isFinite(editing.price) || editing.price <= 0) {
       onNotify('Completa SKU, nombre y un precio mayor que 0 €.');
+      return;
+    }
+    if (!Number.isFinite(editing.stock) || editing.stock < 0) {
+      onNotify('El stock debe ser un número igual o mayor que 0.');
+      return;
+    }
+    if (editing.previousPrice != null && (!Number.isFinite(editing.previousPrice) || editing.previousPrice <= editing.price)) {
+      onNotify('El precio anterior debe ser mayor que el precio actual.');
+      return;
+    }
+    if (editing.isOffer && editing.previousPrice == null) {
+      onNotify('Para marcar un producto en oferta, indica también su precio anterior.');
       return;
     }
     const imageError = productImageCountError(editing.imageUrl, editing.gallery || []);
@@ -144,6 +156,7 @@ export function AdminProductsModule({
       await saveProduct({
         ...editing,
         id: editing.id || makeSafeId('prod'),
+        availability: computeAvailability(editing.stock),
         specs: parsedSpecs,
       });
       setEditing(null);
@@ -234,7 +247,7 @@ export function AdminProductsModule({
             className="inline-flex items-center gap-2 px-4 py-2 border border-[#141413] bg-white text-xs font-medium text-[#141413] hover:bg-[#F6F6F4] cursor-pointer disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <UploadCloud className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{seeding ? 'Sincronizando...' : `Sincronizar catálogo (${INITIAL_PRODUCTS.length})`}</span>
+            <span>{seeding ? 'Sincronizando...' : `Añadir productos base (${INITIAL_PRODUCTS.length})`}</span>
           </button>
           <button
             type="button"
@@ -497,8 +510,10 @@ export function AdminProductsModule({
           <thead className="bg-[#F6F6F4] border-b border-[#E5E5E0] text-[#5A5A56]">
             <tr>
               <th className="py-3 px-4 font-medium">SKU</th>
+              <th className="py-3 px-4 font-medium">Imagen</th>
               <th className="py-3 px-4 font-medium">Producto</th>
               <th className="py-3 px-4 font-medium text-right">Precio</th>
+              <th className="py-3 px-4 font-medium">Promoción</th>
               <th className="py-3 px-4 font-medium text-right">Stock</th>
               <th className="py-3 px-4 font-medium">Disponibilidad</th>
               <th className="py-3 px-4 font-medium">Estado</th>
@@ -509,8 +524,16 @@ export function AdminProductsModule({
             {filtered.map((p) => (
               <tr key={p.id} className="hover:bg-[#F6F6F4]/60">
                 <td className="py-2.5 px-4 font-mono whitespace-nowrap">{p.sku}</td>
+                <td className="py-2.5 px-4">
+                  <img src={p.imageUrl} alt="" className="h-10 w-10 object-cover bg-[#F6F6F4]" loading="lazy" />
+                </td>
                 <td className="py-2.5 px-4 font-medium text-[#141413]">{p.name}</td>
                 <td className="py-2.5 px-4 text-right tabular-nums whitespace-nowrap">{formatEUR(p.price)}</td>
+                <td className="py-2.5 px-4 whitespace-nowrap">
+                  {p.isOffer && p.previousPrice && p.previousPrice > p.price ? (
+                    <span className="font-medium text-[#876E3A]">Oferta · antes {formatEUR(p.previousPrice)}</span>
+                  ) : '—'}
+                </td>
                 <td className="py-2.5 px-4 text-right tabular-nums whitespace-nowrap">
                   {mode === 'inventario' ? (
                     <div className="inline-flex items-center gap-1">
@@ -559,8 +582,8 @@ export function AdminProductsModule({
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-[#5A5A56]">
-                  No hay productos en la base de datos todavía. Pulsa «Sincronizar catálogo» para cargar las referencias iniciales o crea el primero con «Nuevo producto».
+                <td colSpan={9} className="py-10 text-center text-[#5A5A56]">
+                  No hay productos en la base de datos todavía. Pulsa «Añadir productos base» para cargar las referencias iniciales o crea el primero con «Nuevo producto».
                 </td>
               </tr>
             )}

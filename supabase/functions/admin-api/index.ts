@@ -268,7 +268,6 @@ async function dispatch(op: string, args: Row): Promise<unknown> {
       const categories = (args.categories as Row[]) ?? [];
       const products = (args.products as Row[]) ?? [];
       const promotions = (args.promotions as Row[]) ?? [];
-      const settings = (args.settings as Row) ?? {};
       const steps: Array<[string, Row[], string]> = [
         ['categories', categories, 'id'],
         ['products', products, 'id'],
@@ -276,13 +275,11 @@ async function dispatch(op: string, args: Row): Promise<unknown> {
       ];
       for (const [table, rows, conflict] of steps) {
         if (rows.length === 0) continue;
-        const { error } = await supabase.from(table).upsert(rows, { onConflict: conflict });
+        const { error } = await supabase
+          .from(table)
+          .upsert(rows, { onConflict: conflict, ignoreDuplicates: true });
         dbError(error, `${table} seed`);
       }
-      const { error: settingsError } = await supabase
-        .from('settings')
-        .upsert({ key: 'general', data: settings }, { onConflict: 'key' });
-      dbError(settingsError, 'settings seed');
       return { ok: true };
     }
 
