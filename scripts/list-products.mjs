@@ -29,7 +29,7 @@ const outStock = published.filter((p) => p.stock === 0);
 const lines = [];
 lines.push('# CASAVERA — Liste complète des produits');
 lines.push('');
-lines.push(`Généré depuis \`src/data/catalog.ts\` (32 produits). Prix en euros, IVA inclus.`);
+lines.push(`Généré depuis \`src/data/catalog.ts\` (${INITIAL_PRODUCTS.length} produits). Prix en euros, IVA inclus.`);
 lines.push('');
 lines.push('## Résumé boutique');
 lines.push('');
