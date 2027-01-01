@@ -66,13 +66,14 @@ export function Header({
 
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#E5E5E0]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Brand logo */}
         <button
           type="button"
           onClick={() => handleNav('home')}
-          className="font-serif-display text-[22px] font-semibold tracking-[0.14em] text-[#141413] whitespace-nowrap shrink-0 cursor-pointer sm:text-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E]"
+          aria-label="Casavera, ir al inicio"
+          className="shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A6894E]"
         >
-          CASAVERA<span className="text-gold-text" aria-hidden="true">.</span>
+          <img src="/images/brand/logo-casavera.png" alt="" width={120} height={120} className="h-12 w-auto sm:h-14" />
         </button>
 
         {/* Zone 2: 5 concise single-line nav links */}
