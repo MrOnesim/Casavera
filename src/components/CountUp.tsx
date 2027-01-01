@@ -81,7 +81,6 @@ export function CountUp({
         entries.forEach((entry) => {
           if (entry.isIntersecting && !hasAnimated) {
             setIsVisible(true);
-            setHasAnimated(true);
             io.disconnect();
           }
         });
