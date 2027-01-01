@@ -17,57 +17,12 @@ export const HERO_IMAGE_URL = '/images/hero-1.webp';
 
 export const INITIAL_CATEGORIES: Category[] = [
   {
-    "id": "cocina",
-    "name": "Cocina y pequeños electrodomésticos",
-    "slug": "cocina",
-    "description": "Preparación diaria, café de precisión y pequeños aparatos para encimeras ordenadas.",
-    "imageUrl": "/images/categories/cocina-1.webp",
+    "id": "gaming",
+    "name": "Consolas y videojuegos",
+    "slug": "gaming",
+    "description": "Consolas PlayStation, accessoires, jeux physiques, CD et éditions tendance.",
+    "imageUrl": "/images/products/prod-35-1.webp",
     "sortOrder": 1,
-    "active": true
-  },
-  {
-    "id": "limpieza",
-    "name": "Limpieza y mantenimiento",
-    "slug": "limpieza",
-    "description": "Aspiración inteligente, vapor y cuidado de superficies sin esfuerzo.",
-    "imageUrl": "/images/categories/limpieza-1.webp",
-    "sortOrder": 2,
-    "active": true
-  },
-  {
-    "id": "climatizacion",
-    "name": "Climatización y calidad del aire",
-    "slug": "climatizacion",
-    "description": "Confort térmico y filtración HEPA silenciosa para cada estación en España.",
-    "imageUrl": "/images/categories/climatizacion-1.webp",
-    "sortOrder": 3,
-    "active": true
-  },
-  {
-    "id": "cuidado-personal",
-    "name": "Cuidado personal y ropa",
-    "slug": "cuidado-personal",
-    "description": "Tecnología iónica, cerámica de precisión y vapor vertical para el día a día.",
-    "imageUrl": "/images/categories/cuidado-personal-1.webp",
-    "sortOrder": 4,
-    "active": true
-  },
-  {
-    "id": "almacenamiento",
-    "name": "Organización y almacenamiento",
-    "slug": "almacenamiento",
-    "description": "Mobiliario auxiliar compacto y cajas modulares para interiores despejados.",
-    "imageUrl": "/images/categories/almacenamiento-1.webp",
-    "sortOrder": 5,
-    "active": true
-  },
-  {
-    "id": "otros-hogar",
-    "name": "Otros productos para el hogar",
-    "slug": "otros-hogar",
-    "description": "Soluciones prácticas de costura doméstica y secado eficiente.",
-    "imageUrl": "/images/categories/otros-hogar-1.webp",
-    "sortOrder": 6,
     "active": true
   },
   {
@@ -76,18 +31,64 @@ export const INITIAL_CATEGORIES: Category[] = [
     "slug": "movilidad",
     "description": "Trottinettes électriques, scooters urbains et déplacements écologiques.",
     "imageUrl": "/images/products/prod-33-1.webp",
+    "sortOrder": 2,
+    "active": true
+  },
+  {
+    "id": "cocina",
+    "name": "Cocina y pequeños electrodomésticos",
+    "slug": "cocina",
+    "description": "Preparación diaria, café de precisión y pequeños aparatos para encimeras ordenadas.",
+    "imageUrl": "/images/categories/cocina-1.webp",
+    "sortOrder": 3,
+    "active": true
+  },
+  {
+    "id": "limpieza",
+    "name": "Limpieza y mantenimiento",
+    "slug": "limpieza",
+    "description": "Aspiración inteligente, vapor y cuidado de superficies sin esfuerzo.",
+    "imageUrl": "/images/categories/limpieza-1.webp",
+    "sortOrder": 4,
+    "active": true
+  },
+  {
+    "id": "climatizacion",
+    "name": "Climatización y calidad del aire",
+    "slug": "climatizacion",
+    "description": "Confort térmico y filtración HEPA silenciosa para cada estación en España.",
+    "imageUrl": "/images/categories/climatizacion-1.webp",
+    "sortOrder": 5,
+    "active": true
+  },
+  {
+    "id": "cuidado-personal",
+    "name": "Cuidado personal y ropa",
+    "slug": "cuidado-personal",
+    "description": "Tecnología iónica, cerámica de precisión y vapor vertical para el día a día.",
+    "imageUrl": "/images/categories/cuidado-personal-1.webp",
+    "sortOrder": 6,
+    "active": true
+  },
+  {
+    "id": "almacenamiento",
+    "name": "Organización y almacenamiento",
+    "slug": "almacenamiento",
+    "description": "Mobiliario auxiliar compacto y cajas modulares para interiores despejados.",
+    "imageUrl": "/images/categories/almacenamiento-1.webp",
     "sortOrder": 7,
     "active": true
   },
   {
-    "id": "gaming",
-    "name": "Consolas y videojuegos",
-    "slug": "gaming",
-    "description": "Consolas PlayStation, accessoires, jeux physiques, CD et éditions tendance.",
-    "imageUrl": "/images/products/prod-35-1.webp",
+    "id": "otros-hogar",
+    "name": "Otros productos para el hogar",
+    "slug": "otros-hogar",
+    "description": "Soluciones prácticas de costura doméstica y secado eficiente.",
+    "imageUrl": "/images/categories/otros-hogar-1.webp",
     "sortOrder": 8,
     "active": true
   }
+
 ];
 
 export const INITIAL_PROMOTIONS: Promotion[] = [
@@ -130,7 +131,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "31 × 31 × 34 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isOffer": true,
     "imageUrl": "/images/products/prod-01-1.webp",
     "rating": 4.7,
@@ -184,7 +185,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "24 × 30 × 31 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isOffer": true,
     "imageUrl": "/images/products/prod-02-1.webp",
     "rating": 4.8,
@@ -237,7 +238,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "25 × 41 × 35 cm",
     "availability": "pocas_unidades",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isNew": true,
     "imageUrl": "/images/products/prod-03-1.webp",
     "rating": 4.6,
@@ -549,7 +550,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "35 × 35 × 9,6 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isOffer": true,
     "imageUrl": "/images/products/prod-09-1.webp",
     "rating": 4.7,
@@ -1015,7 +1016,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "24 × 24 × 46 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isOffer": true,
     "imageUrl": "/images/products/prod-18-1.webp",
     "rating": 4.7,
@@ -1171,7 +1172,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "26 × 9 × 7 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isOffer": true,
     "imageUrl": "/images/products/prod-21-1.webp",
     "rating": 4.8,
@@ -1429,7 +1430,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "80 × 24 × 98 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "imageUrl": "/images/products/prod-26-1.webp",
     "rating": 4.7,
     "reviewCount": 84,
@@ -1743,7 +1744,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "dimensions": "22 × 21 × 38 cm",
     "availability": "en_stock",
     "published": true,
-    "featured": true,
+    "featured": false,
     "isNew": true,
     "isOffer": true,
     "specs": [
@@ -2049,6 +2050,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isOffer": true,
+    "featured": true,
     "imageUrl": "/images/products/prod-42-1.webp",
     "rating": 4.6,
     "reviewCount": 304,
@@ -2103,6 +2105,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isOffer": true,
+    "featured": true,
     "imageUrl": "/images/products/prod-44-1.webp",
     "rating": 4.7,
     "reviewCount": 275,
@@ -2183,6 +2186,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     "availability": "en_stock",
     "published": true,
     "isOffer": true,
+    "featured": true,
     "imageUrl": "/images/products/prod-47-1.webp",
     "rating": 4.8,
     "reviewCount": 355,

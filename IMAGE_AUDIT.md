@@ -105,6 +105,56 @@ description et aux caractéristiques de sa fiche dans `src/data/catalog.ts`.
 | prod-48 | PlayStation Portal | 4 | Corrigée | Blanc, noir | Remplacé (PS5 → Portal) |
 | prod-49 | Grand Theft Auto: The Trilogy | 4 | Corrigée | Multicolore | Remplacé (PS5 → jaquettes) |
 
+## Mise en avant en tête de boutique et contrôle qualité (2027-01-01, 2e passe)
+
+À la demande du gérant, les produits affichés **en haut** de la boutique (section
+« Selección destacada » de l'accueil, en tête du catalogue et des offres/nouveautés)
+sont désormais les **consoles PS, trottinettes, manettes et jeux** :
+
+1. prod-33 · Trottinette électrique Xiaomi
+2. prod-34 · Trottinette électrique Segway Ninebot
+3. prod-35 · PlayStation 5 Slim
+4. prod-36 · PlayStation 5 Slim Edition digitale
+5. prod-37 · Manette Sony DualSense
+6. prod-38 · Spider-Man 2 PS5
+
+Mécanisme : les 17 produits `movilidad`/`gaming` sont les seuls marqués `featured`
+dans `src/data/catalog.ts` ; les catégories `gaming` (1) et `movilidad` (2) passent
+en tête (`sortOrder`) ; `bySpotlightThenFeatured()` (`src/lib/commerce.ts`) trie la
+vitrine, les offres, les nouveautés et le tri « destacado » du catalogue avec
+`mobilidad` → `gaming` → reste du catalogue (ordre stable, robuste aussi quand les
+produits viennent de Supabase, triés par SKU).
+
+**Contrôle qualité des images (netteté)** : chaque image des 17 produits mis en avant
+a été mesurée (variance du laplacien via Sharp sur le WebP 1000 × 1000) et inspectée
+visuellement. **18 images floues, molles ou peu représentatives ont été remplacées**
+par des sources d'au moins 800 px de côté (le plus souvent 1200–1600 px), puis
+normalisées en WebP 1000 × 1000 :
+
+| Fichier | Avant | Après |
+|---|---|---|
+| `prod-38-1` | Bandeau rouge « SPIDER-MAN 2 » entre bandes blanches (image principale) | Affiche officielle du jeu (source 1294 × 2000) |
+| `prod-38-3` | Photo « bureau » avec cafés/blouse, boîtier minuscule | Key art rouge (1080 × 1354) |
+| `prod-38-4` | Dos de boîtier bleu flou (laplacien 11) | Boîtier ouvert + disque (1200 × 1600, laplacien 491) |
+| `prod-34-1` | Trottinette grise lavée, sujet petit (laplacien 7) | Segway noire 3/4, source 1280 px (laplacien 74) |
+| `prod-34-4` | Vue de face étroite, grand vide blanc | Profil complet sur fond blanc (870 px) |
+| `prod-35-1` | Collage presse multi-consoles | Console seule + manette, fond blanc (EE, 992 px) |
+| `prod-36-1` | Collage presse multi-consoles | PS5 Slim Digital seule + manette (PC Richard, 800 px) |
+| `prod-37-3` | Art promotionnel « galaxy » (manettes sur fond étoilé) | DualSense Midnight Black sur fond uni (1000 px) |
+| `prod-40-2` | Boîtier avec sticker « pre-order », sujet petit | Disque GTA V en gros plan (1600 px) |
+| `prod-40-4` | Recadrage dupliqué de l'artwork | Dos du boîtier PS5 (1200 px) |
+| `prod-41-4` | « Collector's Case » (édition collector, pas le jeu standard) | Dos du boîtier (1600 px) |
+| `prod-42-4` | Dos + face siglés « Steam » en filigrane | Dos du boîtier PS5 propre (1200 px) |
+| `prod-45-3` | Photo de rayon de magasin (boîtier bundle PS5) | Recto/verso + disque, fond blanc (1500 px) |
+| `prod-45-4` | Main tenant le boîtier en magasin | Boîtier + disque sur présentoir (1600 px) |
+| `prod-46-2` | Dos du boîtier mou, miniature 500 px | Même photo en 1552 px (texte net) |
+| `prod-47-2` | Bandeau large, sujet aplati | Dos du boîtier en plein cadre (1599 px) |
+| `prod-48-3` | Bundle PS5 + Portal flou (laplacien 29) | Portal seul, face (1120 px, laplacien 250) |
+| `prod-48-4` | Bundle PS5 + Portal très flou (laplacien 3) | Portal seul, 3/4 (1080 px, laplacien 101) |
+
+Les images restantes des produits mis en avant (prod-33, 39, 43, 44, 49 notamment)
+ont été jugées nettes et représentatives (« conservé » dans le tableau ci-dessus).
+
 ## Vérification reproductible
 
 ```bash

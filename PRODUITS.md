@@ -1,22 +1,179 @@
 # CASAVERA — Liste complète des produits
 
-Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
+Généré depuis `src/data/catalog.ts` (49 produits). Prix en euros, IVA inclus.
 
 ## Résumé boutique
 
 - **49 produits publiés** sur 49 au catalogue (8 catégories)
-- Prix : de **24,90 €** à **699,00 €** (moyenne 150,87 €)
+- Prix : de **23,99 €** à **499,00 €** (moyenne 132,33 €)
 - Livraison : 6,90 € — gratuite dès 120,00 €
 - TVA : 21 % incluse · Paiement : transfert bancaire vérifié
 - Téléphone : +34 742 08 48 22 · Email : atencion@casavera.es
 - Promotions actives : CASAVERA10 (−10 %) · HOGAR25 (−25,00 € dès 300,00 €)
-- **Destacados** : 22 · **Ofertas** : 16 · **Novedades** : 16
+- **Destacados** : 17 · **Ofertas** : 16 · **Novedades** : 16
 - Stock faible (≤ 5) : 2 · Rupture : 0
 - Stock faible : CV-COC-003 (5), CV-LIM-013 (4)
 
+## Consolas y videojuegos (15 publiés)
+
+### prod-35 — PlayStation 5 Slim · [Destacado, Novedad]
+- **SKU** : CV-GAM-035 · **Marque** : Sony · **Modèle** : CFI-2000 Lecteur UHD
+- **Prix** : 439,99 € · **Stock** : 15 (en_stock)
+- Console PS5 Slim avec lecteur Blu-ray, 1 To de stockage et manette DualSense.
+- La PS5 Slim offre graphismes 4K, SSD ultra rapide et vibrations haptiques DualSense. Version avec lecteur UHD.
+- Poids : 3.2 kg · Dimensions : 35.6 × 21.6 × 9.6 cm
+- **Caractéristiques** : Stockage : SSD 1 To · Sortie : 4K UHD · Lecteur : Blu-ray Ultra HD · Manette : DualSense
+- **Photos** : prod-35-1.webp + prod-35-2.webp, prod-35-3.webp, prod-35-4.webp
+
+### prod-36 — PlayStation 5 Slim Edition digitale · [Destacado, Novedad]
+- **SKU** : CV-GAM-036 · **Marque** : Sony · **Modèle** : CFI-2000 Digital
+- **Prix** : 399,99 € · **Stock** : 10 (en_stock)
+- PS5 Slim entièrement numérique avec SSD 1 To et manette DualSense.
+- PS5 Slim conçue pour les jeux numériques du PlayStation Store, avec design compact et stockage 1 To.
+- Poids : 2.6 kg
+- **Caractéristiques** : Stockage : SSD 1 To · Lecteur : Aucun · Téléchargements : PlayStation Store · Manette : DualSense
+- **Photos** : prod-36-1.webp + prod-36-2.webp, prod-36-3.webp, prod-36-4.webp
+
+### prod-37 — Manette Sony DualSense · [Destacado]
+- **SKU** : CV-GAM-037 · **Marque** : Sony · **Modèle** : DualSense
+- **Prix** : 43,99 € · **Stock** : 25 (en_stock)
+- Manette PS5 avec retour haptique, gâchettes adaptatives et microphone intégré.
+- Manette officielle PS5 sans fil avec détection de mouvement, haut-parleur, port USB-C et batterie rechargeable.
+- Poids : 0.28 kg
+- **Caractéristiques** : Connexion : Bluetooth / USB-C · Retour : Haptique · Gâchettes : Adaptatives · Compatibilité : PS5 et PC
+- **Photos** : prod-37-1.webp + prod-37-2.webp, prod-37-3.webp, prod-37-4.webp
+
+### prod-38 — Spider-Man 2 PS5 · [Destacado, Novedad]
+- **SKU** : CV-GAM-038 · **Marque** : Sony Interactive · **Modèle** : Édition standard
+- **Prix** : 23,99 € · **Stock** : 20 (en_stock)
+- Aventure PS5 sur disque avec Peter Parker et Miles Morales.
+- Affrontez Venom dans une New York plus vaste avec les ailes Web Wings et les nouveaux pouvoirs symbiotes.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-aventure · Joueurs : 1 · Langues : ES/FR/EN
+- **Photos** : prod-38-1.webp + prod-38-2.webp, prod-38-3.webp, prod-38-4.webp
+
+### prod-39 — EA SPORTS FC 26 PS5 · [Destacado, Novedad]
+- **SKU** : CV-GAM-039 · **Marque** : EA Sports · **Modèle** : Édition standard
+- **Prix** : 69,00 € · **Stock** : 18 (en_stock)
+- Jeu de football PS5 sur disque avec clubs et joueurs officiels.
+- Football nouvelle génération avec modes de jeu en réseau, amélioration de l’IA et licences officielles.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Sport · Joueurs : 1–4 · En ligne : Oui
+- **Photos** : prod-39-1.webp + prod-39-2.webp, prod-39-3.webp, prod-39-4.webp
+
+### prod-40 — Grand Theft Auto V PS5 · [Destacado, Oferta]
+- **SKU** : CV-GAM-040 · **Marque** : Rockstar Games · **Modèle** : Édition PS5
+- **Prix** : 39,00 € (ancien 49,00 €, −20 %) · **Stock** : 22 (en_stock)
+- GTA V sur disque PS5 avec graphismes améliorés et GTA Online.
+- Retrouvez Los Santos en 4K, avec chargements rapides, 60 FPS et commandes DualSense.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-aventure · Graphismes : 4K / 60 FPS · En ligne : GTA Online
+- **Photos** : prod-40-1.webp + prod-40-2.webp, prod-40-3.webp, prod-40-4.webp
+
+### prod-41 — Assassin’s Creed Mirage PS5 · [Destacado, Oferta]
+- **SKU** : CV-GAM-041 · **Marque** : Ubisoft · **Modèle** : Édition standard
+- **Prix** : 39,00 € (ancien 49,00 €, −20 %) · **Stock** : 14 (en_stock)
+- Retour aux origines avec un jeu d’infiltration dans Bagdad.
+- Incarnez Basim dans une aventure centrée sur l’infiltration, les assassins et les ruelles historiques de Bagdad.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-infiltration · Joueurs : 1 · Langues : ES/FR/EN
+- **Photos** : prod-41-1.webp + prod-41-2.webp, prod-41-3.webp, prod-41-4.webp
+
+### prod-42 — Assassin’s Creed Valhalla PS5 · [Destacado, Oferta]
+- **SKU** : CV-GAM-042 · **Marque** : Ubisoft · **Modèle** : Édition standard
+- **Prix** : 29,00 € (ancien 39,00 €, −26 %) · **Stock** : 16 (en_stock)
+- Aventure viking dans l’Angleterre médiévale.
+- Explorez les royaumes saxons, construisez votre colonie et devenez un guerrier Viking légendaire.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-RPG · Joueurs : 1 · Mode : Monde ouvert
+- **Photos** : prod-42-1.webp + prod-42-2.webp, prod-42-3.webp, prod-42-4.webp
+
+### prod-43 — Assassin’s Creed Shadows PS5 · [Destacado, Novedad]
+- **SKU** : CV-GAM-043 · **Marque** : Ubisoft · **Modèle** : Édition standard
+- **Prix** : 69,00 € · **Stock** : 11 (en_stock)
+- Aventure au Japon féodal avec deux héros complémentaires.
+- Jouez avec Naoe et Yasuke dans un monde ouvert du Japon féodal où furtivité, combat et saisons changent chaque mission.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-RPG · Joueurs : 1 · Langues : ES/FR/EN
+- **Photos** : prod-43-1.webp + prod-43-2.webp, prod-43-3.webp, prod-43-4.webp
+
+### prod-44 — Gran Turismo 7 PS5 · [Destacado, Oferta]
+- **SKU** : CV-GAM-044 · **Marque** : Sony Interactive · **Modèle** : Édition standard
+- **Prix** : 49,00 € (ancien 69,00 €, −29 %) · **Stock** : 13 (en_stock)
+- Simulation automobile réaliste avec voitures, circuits et personnalisations.
+- Découvrez des centaines de voitures et de circuits conçus pour tirer parti du retour haptique PS5.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Simulation · Joueurs : 1–2 · En ligne : Oui
+- **Photos** : prod-44-1.webp + prod-44-2.webp, prod-44-3.webp, prod-44-4.webp
+
+### prod-45 — God of War Ragnarök PS5 · [Destacado]
+- **SKU** : CV-GAM-045 · **Marque** : Sony Interactive · **Modèle** : Édition standard
+- **Prix** : 59,00 € · **Stock** : 17 (en_stock)
+- L’épopée mythologique de Kratos et Atreus sur PS5.
+- Voyagez dans les neuf royaumes dans une aventure mêlant combats spectaculaires, exploration et histoire nordique.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-aventure · Joueurs : 1 · Langues : ES/FR/EN
+- **Photos** : prod-45-1.webp + prod-45-2.webp, prod-45-3.webp, prod-45-4.webp
+
+### prod-46 — Astro Bot PS5 · [Destacado, Novedad]
+- **SKU** : CV-GAM-046 · **Marque** : Sony Interactive · **Modèle** : Édition standard
+- **Prix** : 49,00 € · **Stock** : 19 (en_stock)
+- Aventure de plateforme familiale conçue pour la manette DualSense.
+- Explorez plus de 50 mondes colorés, résolvez des défis créatifs et retrouvez les robots perdus.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Plateforme · Joueurs : 1 · Public : Tous publics
+- **Photos** : prod-46-1.webp + prod-46-2.webp, prod-46-3.webp, prod-46-4.webp
+
+### prod-47 — The Last of Us Part I PS5 · [Destacado, Oferta]
+- **SKU** : CV-GAM-047 · **Marque** : Naughty Dog · **Modèle** : Édition PS5
+- **Prix** : 59,00 € (ancien 69,00 €, −14 %) · **Stock** : 9 (en_stock)
+- Remake complet du chef-d’œuvre post-apocalyptique sur disque PS5.
+- Retrouvez Joel et Ellie avec graphismes remaniés, animations améliorées et ressenti DualSense.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-drama · Joueurs : 1 · Langues : ES/FR/EN
+- **Photos** : prod-47-1.webp + prod-47-2.webp, prod-47-3.webp, prod-47-4.webp
+
+### prod-48 — PlayStation Portal · [Destacado, Novedad]
+- **SKU** : CV-GAM-048 · **Marque** : Sony · **Modèle** : Remote Player
+- **Prix** : 185,59 € · **Stock** : 7 (en_stock)
+- Lecteur portable pour jouer à sa PS5 via Remote Play.
+- Écran LCD 8 pouces, commandes DualSense intégrées et sortie audio pour jouer aux jeux installés sur votre PS5.
+- Poids : 0.53 kg
+- **Caractéristiques** : Écran : LCD 8 pouces · Résolution : 1080p · Connexion : Wi-Fi · Compatible : PS5
+- **Photos** : prod-48-1.webp + prod-48-2.webp, prod-48-3.webp, prod-48-4.webp
+
+### prod-49 — Grand Theft Auto: The Trilogy · [Destacado]
+- **SKU** : CV-GAM-049 · **Marque** : Rockstar Games · **Modèle** : Definitive Edition PS4
+- **Prix** : 34,00 € · **Stock** : 12 (en_stock)
+- GTA III, Vice City et San Andreas sur disque PS4.
+- Compilation remasterisée des trois classiques GTA avec améliorations graphiques et contrôles modernisés.
+- Poids : 0.1 kg
+- **Caractéristiques** : Support : Blu-ray PS4 · Jeux : 3 · Genre : Action-aventure · Joueurs : 1
+- **Photos** : prod-49-1.webp + prod-49-2.webp, prod-49-3.webp, prod-49-4.webp
+
+## Movilidad eléctrica (2 publiés)
+
+### prod-33 — Trottinette électrique Xiaomi · [Destacado, Novedad, Oferta]
+- **SKU** : CV-MOV-033 · **Marque** : Xiaomi · **Modèle** : Mi Electric Scooter 4
+- **Prix** : 180,00 € · **Stock** : 12 (en_stock)
+- Trottinette pliable avec moteur silencieux et autonomie jusqu’à 35 km.
+- Trottinette urbaine équipée d’un moteur électrique, d’un écran intégré, d’une batterie longue durée et d’un éclairage avant/arrière.
+- Poids : 17 kg · Dimensions : 116 × 43 × 121 cm
+- **Caractéristiques** : Autonomie : 35 km · Moteur : 300 W · Pliage : Rapide · Garantie : 3 ans
+- **Photos** : prod-33-1.webp + prod-33-2.webp, prod-33-3.webp, prod-33-4.webp
+
+### prod-34 — Trottinette électrique Segway Ninebot · [Destacado, Novedad]
+- **SKU** : CV-MOV-034 · **Marque** : Segway · **Modèle** : Ninebot MAX G2
+- **Prix** : 355,94 € · **Stock** : 8 (en_stock)
+- Grande autonomie, suspension et pneus tubeless pour les trajets urbains.
+- Modèle longue distance avec suspension avant/arrière, freinage puissant, moteur 900 W et pneus tubeless 10 pouces.
+- Poids : 24 kg · Dimensions : 120 × 50 × 130 cm
+- **Caractéristiques** : Autonomie : 70 km · Moteur : 900 W · Pneus : Tubeless 10 pouces · Suspension : Avant et arrière
+- **Photos** : prod-34-1.webp + prod-34-2.webp, prod-34-3.webp, prod-34-4.webp
+
 ## Cocina y pequeños electrodomésticos (9 publiés)
 
-### prod-01 — Freidora de aire digital · [Destacado, Oferta]
+### prod-01 — Freidora de aire digital · [Oferta]
 - **SKU** : CV-COC-001 · **Marque** : Casavera Atelier · **Modèle** : CV-AF55D
 - **Prix** : 119,00 € (ancien 149,00 €, −20 %) · **Stock** : 18 (en_stock)
 - Capacidad de 5,5 L con control táctil preciso y 8 programas de cocción sin aceite.
@@ -25,16 +182,16 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 - **Caractéristiques** : Capacidad : 5,5 litros · Potencia : 1.700 W · Temperatura : 80 – 200 °C · Garantía : 3 años en España
 - **Photos** : prod-01-1.webp + prod-01-2.webp, prod-01-3.webp, prod-01-4.webp, prod-01-5.webp
 
-### prod-02 — Cafetera espresso · [Destacado, Oferta]
+### prod-02 — Cafetera espresso · [Oferta]
 - **SKU** : CV-COC-002 · **Marque** : Casavera Atelier · **Modèle** : CV-ES20B
 - **Prix** : 229,00 € (ancien 269,00 €, −15 %) · **Stock** : 12 (en_stock)
 - Bomba italiana de 20 bares con vaporizador orientable y cuerpo de acero cepillado.
 - Extrae espresso con crema densa gracias a su sistema Thermoblock de calentamiento rápido y portafiltro profesional de 58 mm. Incluye vaporizador de acero inoxidable para microespuma sedosa.
 - Poids : 6.2 kg · Dimensions : 24 × 30 × 31 cm
 - **Caractéristiques** : Presión : 20 bares · Depósito : 1,8 L extraíble · Potencia : 1.350 W · Material : Acero cepillado y negro mate
-- **Photos** : prod-02-1.webp + prod-02-2.webp, prod-02-3.webp
+- **Photos** : prod-02-1.webp + prod-02-2.webp, prod-02-3.webp, prod-02-4.webp, prod-02-5.webp
 
-### prod-03 — Cafetera superautomática · [Destacado, Novedad]
+### prod-03 — Cafetera superautomática · [Novedad]
 - **SKU** : CV-COC-003 · **Marque** : Casavera Atelier · **Modèle** : CV-SA15G
 - **Prix** : 499,00 € · **Stock** : 5 (pocas_unidades)
 - Molinillo cónico integrado de 13 niveles y preparación de café en un solo toque.
@@ -88,7 +245,7 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 - **Caractéristiques** : Capacidad bol : 5,5 L acero inox · Potencia : 1.300 W · Accesorios : Gancho, pala y varillas · Velocidades : 6 + pulso
 - **Photos** : prod-08-1.webp + prod-08-2.webp, prod-08-3.webp, prod-08-4.webp, prod-08-5.webp
 
-### prod-32 — Procesador de alimentos multifunción · [Destacado, Novedad, Oferta]
+### prod-32 — Procesador de alimentos multifunción · [Novedad, Oferta]
 - **SKU** : CV-HOG-032 · **Marque** : Casavera · **Modèle** : CV-FP12
 - **Prix** : 89,00 € (ancien 119,00 €, −25 %) · **Stock** : 14 (en_stock)
 - Robot de cocina 850 W con bol de 2,1 L, cuchilla picadora, disco rallador y batidor para masas ligeras.
@@ -99,7 +256,7 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 
 ## Limpieza y mantenimiento (6 publiés)
 
-### prod-09 — Robot aspirador · [Destacado, Oferta]
+### prod-09 — Robot aspirador · [Oferta]
 - **SKU** : CV-LIM-009 · **Marque** : Casavera Home · **Modèle** : CV-RB5000
 - **Prix** : 349,00 € (ancien 419,00 €, −17 %) · **Stock** : 8 (en_stock)
 - Navegación láser LiDAR, succión de 5.000 Pa y función de fregado controlado.
@@ -180,9 +337,9 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 - Ayuda a prevenir condensación, moho y olores de humedad en zonas costeras o interiores húmedos. Funcionamiento discreto de solo 39 dB.
 - Poids : 12.6 kg · Dimensions : 34 × 23 × 51 cm
 - **Caractéristiques** : Capacidad extracción : 20 L / 24 h · Depósito : 4,2 L con parada auto · Ruido : 39 dB · Área recomendada : Hasta 45 m²
-- **Photos** : prod-17-1.webp + prod-17-2.webp, prod-17-3.webp
+- **Photos** : prod-17-1.webp + prod-17-2.webp, prod-17-3.webp, prod-17-4.webp, prod-17-5.webp
 
-### prod-18 — Purificador de aire HEPA · [Destacado, Oferta]
+### prod-18 — Purificador de aire HEPA · [Oferta]
 - **SKU** : CV-CLI-018 · **Marque** : Casavera Clima · **Modèle** : CV-PA320
 - **Prix** : 179,00 € (ancien 209,00 €, −14 %) · **Stock** : 16 (en_stock)
 - Filtración verdadera HEPA H13 y carbón activo para polen, polvo y olores.
@@ -211,7 +368,7 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 
 ## Cuidado personal y ropa (4 publiés)
 
-### prod-21 — Secador de pelo iónico · [Destacado, Oferta]
+### prod-21 — Secador de pelo iónico · [Oferta]
 - **SKU** : CV-CUI-021 · **Marque** : Casavera Care · **Modèle** : CV-SP1800
 - **Prix** : 129,00 € (ancien 159,00 €, −19 %) · **Stock** : 16 (en_stock)
 - Motor de alta velocidad sin escobillas, control térmico inteligente y boquilla magnética.
@@ -258,7 +415,7 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 - **Caractéristiques** : Contenido : Pack de 6 unidades · Material : Lino sintético y estructura PP · Capacidad : Hasta talla 46 EU · Ventilación : Orificios traseros transpirables
 - **Photos** : prod-25-1.webp + prod-25-2.webp, prod-25-3.webp, prod-25-4.webp, prod-25-5.webp
 
-### prod-26 — Zapatero moderno · [Destacado]
+### prod-26 — Zapatero moderno
 - **SKU** : CV-ALM-026 · **Marque** : Casavera Living · **Modèle** : CV-ZM24
 - **Prix** : 159,00 € · **Stock** : 9 (en_stock)
 - Mueble estrecho de solo 24 cm de fondo en roble claro y acero negro mate.
@@ -303,7 +460,7 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 - Perfecto para días de lluvia o invierno en España. Alcanza una temperatura suave y segura para prendas delicadas ocupando mínimo espacio al guardarlo.
 - Poids : 3.3 kg · Dimensions : 147 × 54 × 94 cm (abierto)
 - **Caractéristiques** : Potencia : 230 W bajo consumo · Varillas : 18 barras calefactables · Temperatura : 45 – 55 °C · Carga máxima : 15 kg
-- **Photos** : prod-30-1.webp + prod-30-2.webp, prod-30-3.webp
+- **Photos** : prod-30-1.webp + prod-30-2.webp, prod-30-3.webp, prod-30-4.webp, prod-30-5.webp
 
 ### prod-31 — Báscula de cocina digital de precisión · [Novedad, Oferta]
 - **SKU** : CV-HOG-031 · **Marque** : Casavera · **Modèle** : CV-KS05
@@ -313,160 +470,3 @@ Généré depuis `src/data/catalog.ts` (32 produits). Prix en euros, IVA inclus.
 - Poids : 0.4 kg · Dimensions : 23 × 17 × 2 cm
 - **Caractéristiques** : Capacidad máxima : 5 kg · Precisión : 1 g · Unidades : g / ml / lb:oz · Alimentación : 2 pilas AAA (incluidas)
 - **Photos** : prod-31-1.webp + prod-31-2.webp, prod-31-3.webp, prod-31-4.webp, prod-31-5.webp
-
-## Movilidad eléctrica (2 publiés)
-
-### prod-33 — Trottinette électrique Xiaomi · [Destacado, Novedad, Oferta]
-- **SKU** : CV-MOV-033 · **Marque** : Xiaomi · **Modèle** : Mi Electric Scooter 4
-- **Prix** : 499,00 € (ancien 549,00 €, −9 %) · **Stock** : 12 (en_stock)
-- Trottinette pliable avec moteur silencieux et autonomie jusqu’à 35 km.
-- Trottinette urbaine équipée d’un moteur électrique, d’un écran intégré, d’une batterie longue durée et d’un éclairage avant/arrière.
-- Poids : 17 kg · Dimensions : 116 × 43 × 121 cm
-- **Caractéristiques** : Autonomie : 35 km · Moteur : 300 W · Pliage : Rapide · Garantie : 3 ans
-- **Photos** : prod-33-1.webp + prod-33-2.webp, prod-33-3.webp, prod-33-4.webp
-
-### prod-34 — Trottinette électrique Segway Ninebot · [Destacado, Novedad]
-- **SKU** : CV-MOV-034 · **Marque** : Segway · **Modèle** : Ninebot MAX G2
-- **Prix** : 699,00 € (ancien 749,00 €, −7 %) · **Stock** : 8 (en_stock)
-- Grande autonomie, suspension et pneus tubeless pour les trajets urbains.
-- Modèle longue distance avec suspension avant/arrière, freinage puissant, moteur 900 W et pneus tubeless 10 pouces.
-- Poids : 24 kg · Dimensions : 120 × 50 × 130 cm
-- **Caractéristiques** : Autonomie : 70 km · Moteur : 900 W · Pneus : Tubeless 10 pouces · Suspension : Avant et arrière
-- **Photos** : prod-34-1.webp + prod-34-2.webp, prod-34-3.webp, prod-34-4.webp
-
-## Consolas y videojuegos (15 publiés)
-
-### prod-35 — PlayStation 5 Slim · [Destacado, Novedad]
-- **SKU** : CV-GAM-035 · **Marque** : Sony · **Modèle** : CFI-2000 Lecteur UHD
-- **Prix** : 549,00 € (ancien 579,00 €, −5 %) · **Stock** : 15 (en_stock)
-- Console PS5 Slim avec lecteur Blu-ray, 1 To de stockage et manette DualSense.
-- La PS5 Slim offre graphismes 4K, SSD ultra rapide et vibrations haptiques DualSense. Version avec lecteur UHD.
-- Poids : 3.2 kg · Dimensions : 35.6 × 21.6 × 9.6 cm
-- **Caractéristiques** : Stockage : SSD 1 To · Sortie : 4K UHD · Lecteur : Blu-ray Ultra HD · Manette : DualSense
-- **Photos** : prod-35-1.webp + prod-35-2.webp, prod-35-3.webp, prod-35-4.webp
-
-### prod-36 — PlayStation 5 Slim Edition digitale · [Destacado, Novedad]
-- **SKU** : CV-GAM-036 · **Marque** : Sony · **Modèle** : CFI-2000 Digital
-- **Prix** : 449,00 € (ancien 479,00 €, −6 %) · **Stock** : 10 (en_stock)
-- PS5 Slim entièrement numérique avec SSD 1 To et manette DualSense.
-- PS5 Slim conçue pour les jeux numériques du PlayStation Store, avec design compact et stockage 1 To.
-- Poids : 2.6 kg
-- **Caractéristiques** : Stockage : SSD 1 To · Lecteur : Aucun · Téléchargements : PlayStation Store · Manette : DualSense
-- **Photos** : prod-36-1.webp + prod-36-2.webp, prod-36-3.webp, prod-36-4.webp
-
-### prod-37 — Manette Sony DualSense · [Destacado]
-- **SKU** : CV-GAM-037 · **Marque** : Sony · **Modèle** : DualSense
-- **Prix** : 74,00 € · **Stock** : 25 (en_stock)
-- Manette PS5 avec retour haptique, gâchettes adaptatives et microphone intégré.
-- Manette officielle PS5 sans fil avec détection de mouvement, haut-parleur, port USB-C et batterie rechargeable.
-- Poids : 0.28 kg
-- **Caractéristiques** : Connexion : Bluetooth / USB-C · Retour : Haptique · Gâchettes : Adaptatives · Compatibilité : PS5 et PC
-- **Photos** : prod-37-1.webp + prod-37-2.webp, prod-37-3.webp, prod-37-4.webp
-
-### prod-38 — Spider-Man 2 PS5 · [Destacado, Novedad]
-- **SKU** : CV-GAM-038 · **Marque** : Sony Interactive · **Modèle** : Édition standard
-- **Prix** : 69,00 € · **Stock** : 20 (en_stock)
-- Aventure PS5 sur disque avec Peter Parker et Miles Morales.
-- Affrontez Venom dans une New York plus vaste avec les ailes Web Wings et les nouveaux pouvoirs symbiotes.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-aventure · Joueurs : 1 · Langues : ES/FR/EN
-- **Photos** : prod-38-1.webp + prod-38-2.webp, prod-38-3.webp, prod-38-4.webp
-
-### prod-39 — EA SPORTS FC 26 PS5 · [Destacado, Novedad]
-- **SKU** : CV-GAM-039 · **Marque** : EA Sports · **Modèle** : Édition standard
-- **Prix** : 69,00 € · **Stock** : 18 (en_stock)
-- Jeu de football PS5 sur disque avec clubs et joueurs officiels.
-- Football nouvelle génération avec modes de jeu en réseau, amélioration de l’IA et licences officielles.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Sport · Joueurs : 1–4 · En ligne : Oui
-- **Photos** : prod-39-1.webp + prod-39-2.webp, prod-39-3.webp, prod-39-4.webp
-
-### prod-40 — Grand Theft Auto V PS5 · [Destacado, Oferta]
-- **SKU** : CV-GAM-040 · **Marque** : Rockstar Games · **Modèle** : Édition PS5
-- **Prix** : 39,00 € (ancien 49,00 €, −20 %) · **Stock** : 22 (en_stock)
-- GTA V sur disque PS5 avec graphismes améliorés et GTA Online.
-- Retrouvez Los Santos en 4K, avec chargements rapides, 60 FPS et commandes DualSense.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-aventure · Graphismes : 4K / 60 FPS · En ligne : GTA Online
-- **Photos** : prod-40-1.webp + prod-40-2.webp, prod-40-3.webp, prod-40-4.webp
-
-### prod-41 — Assassin’s Creed Mirage PS5 · [Destacado, Oferta]
-- **SKU** : CV-GAM-041 · **Marque** : Ubisoft · **Modèle** : Édition standard
-- **Prix** : 39,00 € (ancien 49,00 €, −20 %) · **Stock** : 14 (en_stock)
-- Retour aux origines avec un jeu d’infiltration dans Bagdad.
-- Incarnez Basim dans une aventure centrée sur l’infiltration, les assassins et les ruelles historiques de Bagdad.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-infiltration · Joueurs : 1 · Langues : ES/FR/EN
-- **Photos** : prod-41-1.webp + prod-41-2.webp, prod-41-3.webp, prod-41-4.webp
-
-### prod-42 — Assassin’s Creed Valhalla PS5 · [Oferta]
-- **SKU** : CV-GAM-042 · **Marque** : Ubisoft · **Modèle** : Édition standard
-- **Prix** : 29,00 € (ancien 39,00 €, −26 %) · **Stock** : 16 (en_stock)
-- Aventure viking dans l’Angleterre médiévale.
-- Explorez les royaumes saxons, construisez votre colonie et devenez un guerrier Viking légendaire.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-RPG · Joueurs : 1 · Mode : Monde ouvert
-- **Photos** : prod-42-1.webp + prod-42-2.webp, prod-42-3.webp, prod-42-4.webp
-
-### prod-43 — Assassin’s Creed Shadows PS5 · [Destacado, Novedad]
-- **SKU** : CV-GAM-043 · **Marque** : Ubisoft · **Modèle** : Édition standard
-- **Prix** : 69,00 € · **Stock** : 11 (en_stock)
-- Aventure au Japon féodal avec deux héros complémentaires.
-- Jouez avec Naoe et Yasuke dans un monde ouvert du Japon féodal où furtivité, combat et saisons changent chaque mission.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-RPG · Joueurs : 1 · Langues : ES/FR/EN
-- **Photos** : prod-43-1.webp + prod-43-2.webp, prod-43-3.webp, prod-43-4.webp
-
-### prod-44 — Gran Turismo 7 PS5 · [Oferta]
-- **SKU** : CV-GAM-044 · **Marque** : Sony Interactive · **Modèle** : Édition standard
-- **Prix** : 49,00 € (ancien 69,00 €, −29 %) · **Stock** : 13 (en_stock)
-- Simulation automobile réaliste avec voitures, circuits et personnalisations.
-- Découvrez des centaines de voitures et de circuits conçus pour tirer parti du retour haptique PS5.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Simulation · Joueurs : 1–2 · En ligne : Oui
-- **Photos** : prod-44-1.webp + prod-44-2.webp, prod-44-3.webp, prod-44-4.webp
-
-### prod-45 — God of War Ragnarök PS5 · [Destacado]
-- **SKU** : CV-GAM-045 · **Marque** : Sony Interactive · **Modèle** : Édition standard
-- **Prix** : 59,00 € · **Stock** : 17 (en_stock)
-- L’épopée mythologique de Kratos et Atreus sur PS5.
-- Voyagez dans les neuf royaumes dans une aventure mêlant combats spectaculaires, exploration et histoire nordique.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-aventure · Joueurs : 1 · Langues : ES/FR/EN
-- **Photos** : prod-45-1.webp + prod-45-2.webp, prod-45-3.webp, prod-45-4.webp
-
-### prod-46 — Astro Bot PS5 · [Destacado, Novedad]
-- **SKU** : CV-GAM-046 · **Marque** : Sony Interactive · **Modèle** : Édition standard
-- **Prix** : 49,00 € · **Stock** : 19 (en_stock)
-- Aventure de plateforme familiale conçue pour la manette DualSense.
-- Explorez plus de 50 mondes colorés, résolvez des défis créatifs et retrouvez les robots perdus.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Plateforme · Joueurs : 1 · Public : Tous publics
-- **Photos** : prod-46-1.webp + prod-46-2.webp, prod-46-3.webp, prod-46-4.webp
-
-### prod-47 — The Last of Us Part I PS5 · [Oferta]
-- **SKU** : CV-GAM-047 · **Marque** : Naughty Dog · **Modèle** : Édition PS5
-- **Prix** : 59,00 € (ancien 69,00 €, −14 %) · **Stock** : 9 (en_stock)
-- Remake complet du chef-d’œuvre post-apocalyptique sur disque PS5.
-- Retrouvez Joel et Ellie avec graphismes remaniés, animations améliorées et ressenti DualSense.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS5 · Genre : Action-drama · Joueurs : 1 · Langues : ES/FR/EN
-- **Photos** : prod-47-1.webp + prod-47-2.webp, prod-47-3.webp, prod-47-4.webp
-
-### prod-48 — PlayStation Portal · [Destacado, Novedad]
-- **SKU** : CV-GAM-048 · **Marque** : Sony · **Modèle** : Remote Player
-- **Prix** : 199,00 € · **Stock** : 7 (en_stock)
-- Lecteur portable pour jouer à sa PS5 via Remote Play.
-- Écran LCD 8 pouces, commandes DualSense intégrées et sortie audio pour jouer aux jeux installés sur votre PS5.
-- Poids : 0.53 kg
-- **Caractéristiques** : Écran : LCD 8 pouces · Résolution : 1080p · Connexion : Wi-Fi · Compatible : PS5
-- **Photos** : prod-48-1.webp + prod-48-2.webp, prod-48-3.webp, prod-48-4.webp
-
-### prod-49 — Grand Theft Auto: The Trilogy · [Destacado]
-- **SKU** : CV-GAM-049 · **Marque** : Rockstar Games · **Modèle** : Definitive Edition PS4
-- **Prix** : 34,00 € · **Stock** : 12 (en_stock)
-- GTA III, Vice City et San Andreas sur disque PS4.
-- Compilation remasterisée des trois classiques GTA avec améliorations graphiques et contrôles modernisés.
-- Poids : 0.1 kg
-- **Caractéristiques** : Support : Blu-ray PS4 · Jeux : 3 · Genre : Action-aventure · Joueurs : 1
-- **Photos** : prod-49-1.webp + prod-49-2.webp, prod-49-3.webp, prod-49-4.webp

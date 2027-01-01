@@ -166,6 +166,27 @@ export function isValidIbanFormat(iban: string): boolean {
   return /^[A-Z]{2}\d{2}[A-Z0-9]{10,30}$/.test(normalized);
 }
 
+
+/** Catégories mises en avant en tête de boutique : trottinettes (mobilidad),
+ *  puis consoles PS, manettes et jeux (gaming). Rang 0 = affiché en premier. */
+export const SPOTLIGHT_CATEGORY_IDS: readonly string[] = ['mobilidad', 'gaming'];
+
+export function spotlightRank(categoryId?: string | null): number {
+  const index = SPOTLIGHT_CATEGORY_IDS.indexOf(categoryId ?? '');
+  return index === -1 ? SPOTLIGHT_CATEGORY_IDS.length : index;
+}
+
+/** Ordre « vitrine » : catégories spotlight d'abord, puis produits featured.
+ *  Le tri JavaScript étant stable, l'ordre d'origine est conservé à rang égal. */
+export function bySpotlightThenFeatured(
+  a: { categoryId: string; featured?: boolean },
+  b: { categoryId: string; featured?: boolean },
+): number {
+  const rankDiff = spotlightRank(a.categoryId) - spotlightRank(b.categoryId);
+  if (rankDiff !== 0) return rankDiff;
+  return Number(b.featured ?? false) - Number(a.featured ?? false);
+}
+
 export function filterProducts<T extends { name: string; sku: string; brand?: string; categoryId: string; price: number; published: boolean; stock: number; isOffer?: boolean }>(
   products: T[],
   options: {
@@ -198,7 +219,13 @@ export function filterProducts<T extends { name: string; sku: string; brand?: st
   if (options.sort === 'price_asc') return [...filtered].sort((a, b) => a.price - b.price);
   if (options.sort === 'price_desc') return [...filtered].sort((a, b) => b.price - a.price);
   if (options.sort === 'name_asc') return [...filtered].sort((a, b) => a.name.localeCompare(b.name, 'es'));
-  return filtered;
+  // Tri par défaut (« destacado ») : mobilité et gaming en tête de catalogue.
+  return [...filtered].sort((a, b) =>
+    bySpotlightThenFeatured(
+      a as { categoryId: string; featured?: boolean },
+      b as { categoryId: string; featured?: boolean },
+    ),
+  );
 }
 
 export function canTransitionPaymentStatus(

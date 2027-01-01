@@ -1,7 +1,7 @@
 ﻿import { useState, type FormEvent } from 'react';
 import { ArrowRight, Search, Users, Package, Zap, ShieldCheck } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/catalog';
-import { isValidEmail } from '../lib/commerce';
+import { isValidEmail, bySpotlightThenFeatured } from '../lib/commerce';
 import { subscribeNewsletter } from '../lib/storeService';
 import type { AppView, Category, GeneralSettings, Product } from '../types';
 import { ProductCard } from './ProductCard';
@@ -36,11 +36,13 @@ export function HomeView({
   const [newsletterState, setNewsletterState] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
   const [newsletterError, setNewsletterError] = useState('');
 
-  const featuredProducts = products.filter((p) => p.published && p.featured).slice(0, 6);
-  const offerProducts = products.filter((p) => p.published && p.isOffer).slice(0, 3);
-  const newArrivals = products.filter((p) => p.published && p.isNew).slice(0, 3);
+  // Vitrine : les trottinettes, consoles PS, manettes et jeux s'affichent en haut.
+  const bySpotlight = (a: Product, b: Product) => bySpotlightThenFeatured(a, b);
+  const featuredProducts = products.filter((p) => p.published && p.featured).sort(bySpotlight).slice(0, 6);
+  const offerProducts = products.filter((p) => p.published && p.isOffer).sort(bySpotlight).slice(0, 3);
+  const newArrivals = products.filter((p) => p.published && p.isNew).sort(bySpotlight).slice(0, 3);
   const publishedCount = products.filter((p) => p.published).length;
-  const heroPill = products.find((p) => p.published)?.imageUrl;
+  const heroPill = featuredProducts[0]?.imageUrl ?? products.find((p) => p.published)?.imageUrl;
 
   const categoryNameById = new Map(categories.map((c) => [c.id, c.name]));
 
