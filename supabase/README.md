@@ -52,7 +52,7 @@ Il n'y a **aucun utilisateur admin** dans Supabase Auth et **aucun email** dans 
 
 1. Choisissez un mot de passe fort et calculez son SHA-256 (hex).
 2. Déposez le hash dans le secret Supabase : `supabase secrets set ADMIN_PASSWORD_HASH=<sha256-hex>`
-   (et/ou la variable Vercel `VITE_ADMIN_PASSWORD_HASH` — le site embarque un hash par défaut).
+   Ce secret doit rester côté serveur ; ne le définissez pas dans une variable frontend `VITE_*`.
 3. L'écran admin ne demande que le mot de passe. `admin-login` le vérifie et émet un JWT de session (12 h) ; `admin-api` le re-vérifie à chaque opération et exécute avec le service role.
 4. Aucune inscription publique n'est possible : il n'y a pas de compte à créer.
 5. URL Configuration (pour les liens courriel) : Site URL = votre domaine de production, Redirect URLs = domaine + `http://localhost:5173`.

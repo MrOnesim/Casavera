@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import type { User } from '@supabase/supabase-js';
 import { LogOut, RefreshCw, Shield } from 'lucide-react';
 import {
   FUNCTIONS_BASE_URL,
@@ -83,15 +82,11 @@ const SIDEBAR_ITEMS: Array<{ id: AdminTab; label: string }> = [
 // No administrator account or email exists anywhere in this system.
 
 interface AdminPanelProps {
-  user: User | null;
-  authReady: boolean;
   generalSettings: GeneralSettings;
   onStoreDataChanged: () => Promise<void>;
 }
 
 export function AdminPanel({
-  user,
-  authReady,
   generalSettings,
   onStoreDataChanged,
 }: AdminPanelProps) {
@@ -175,11 +170,11 @@ export function AdminPanel({
   }, [isAuthorizedAdmin, onStoreDataChanged]);
 
   useEffect(() => {
-    if (authReady && isAuthorizedAdmin) {
+    if (isAuthorizedAdmin) {
       setAuthError('');
       void loadAll();
     }
-  }, [authReady, isAuthorizedAdmin, loadAll]);
+  }, [isAuthorizedAdmin, loadAll]);
 
   // Email/password access only (no external providers).
 
@@ -214,15 +209,7 @@ export function AdminPanel({
     setAdminPassword('');
   };
 
-  if (!authReady) {
-    return (
-      <main className="min-h-[60vh] flex items-center justify-center text-sm text-[#5A5A56]">
-        Comprobando sesión...
-      </main>
-    );
-  }
-
-  if (!user || !isAuthorizedAdmin) {
+  if (!isAuthorizedAdmin) {
     return (
       <main className="max-w-md mx-auto px-5 py-20">
         <div className="border border-[#E5E5E0] bg-white p-10 text-center space-y-5">
@@ -235,11 +222,6 @@ export function AdminPanel({
             Escribe la contraseña única de administrador para gestionar productos, inventario, justificantes bancarios y configuración de CASAVERA.
           </p>
           {authError && <p className="text-xs text-[#B91C1C]">{authError}</p>}
-          {user && !isAuthorizedAdmin && (
-            <div className="text-xs text-[#991B1B] bg-[#FEF2F2] border border-[#B91C1C]/30 p-3">
-              La sesión actual ({user.email}) no tiene permisos de administrador.
-            </div>
-          )}
           <form onSubmit={handleEmailSignIn} className="space-y-3 text-left">
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">Acceso de administrador</p>
             <p className="flex items-center gap-2 text-[11px] text-[#5A5A56]">
@@ -271,17 +253,6 @@ export function AdminPanel({
               Un único acceso autorizado. La contraseña se verifica en el servidor — nunca en el navegador.
             </p>
           </form>
-
-          {user && (
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="w-full py-2.5 border border-[#E5E5E0] text-xs text-[#5A5A56] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
-            >
-              Cerrar sesión
-            </button>
-          )}
-
         </div>
       </main>
     );

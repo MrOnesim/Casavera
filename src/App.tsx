@@ -467,8 +467,6 @@ export default function App() {
               }
             >
               <AdminPanel
-                user={user}
-                authReady={authReady}
                 generalSettings={generalSettings}
                 onStoreDataChanged={loadStorefrontData}
               />
