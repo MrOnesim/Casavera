@@ -9,6 +9,7 @@ import {
   filterProducts,
   generateOrderCode,
   isValidIbanFormat,
+  isPromotionExpired,
   isValidSpanishPostalCode,
   validateReceiptSubmission,
 } from './commerce.ts';
@@ -43,6 +44,30 @@ test('calculateCartTotals applies percentage and fixed promotions accurately', (
   assert.equal(result.shippingFee, 0);
   assert.equal(result.total, 180);
   assert.equal(result.vatIncluded, 31.24);
+});
+
+test('promotion expiry is inclusive through the selected expiry date', () => {
+  const duringExpiryDay = Date.parse('2027-01-01T18:00:00.000Z');
+  const afterExpiryDay = Date.parse('2027-01-02T00:00:00.000Z');
+  assert.equal(isPromotionExpired('2027-01-01', duringExpiryDay), false);
+  assert.equal(isPromotionExpired('2027-01-01', afterExpiryDay), true);
+  assert.equal(isPromotionExpired(undefined, afterExpiryDay), false);
+  assert.equal(isPromotionExpired('not-a-date', duringExpiryDay), true);
+
+  const expiredTotals = calculateCartTotals(
+    [{ price: 100, quantity: 1 }],
+    { shippingFee: 0, freeShippingThreshold: 1000, vatRate: 21 },
+    {
+      id: 'expired',
+      code: 'OLD10',
+      discountType: 'percent',
+      discountValue: 10,
+      minSubtotal: 0,
+      active: true,
+      expiresAt: '2020-01-01',
+    }
+  );
+  assert.equal(expiredTotals.discount, 0);
 });
 
 test('computeAvailability categorizes stock levels properly', () => {

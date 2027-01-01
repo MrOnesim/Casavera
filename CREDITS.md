@@ -2,13 +2,11 @@
 
 ## Fotografías de producto (public/images/products)
 
-Las 160 fotografías de producto (5 por referencia, `prod-XX-N.webp`, formato
-WebP 1000 × 1000) son imágenes **reales** de producto obtenidas mediante búsqueda
-de imágenes web (tiendas, fabricantes y medios) y verificadas visualmente contra
-cada referencia del catálogo (véase `IMAGE_AUDIT.md`). **Su licencia no ha sido
-verificada.** Antes de publicar la tienda hay que sustituirlas por fotografías
-propias o por imágenes con licencia de uso comercial, o bien obtener la
-autorización de cada titular.
+Las 154 fotografías de producto (3 a 5 por referencia, `prod-XX-N.webp`) son
+imágenes **reales** de producto obtenidas mediante búsqueda de imágenes web
+(tiendas, fabricantes y medios). **Su licencia no ha sido verificada.** Antes de
+publicar la tienda hay que sustituirlas por fotografías propias o por imágenes con
+licencia de uso comercial, o bien obtener la autorización de cada titular.
 
 Las fotografías de categorías y la imagen de portada (`public/images/categories`,
 `public/images/hero-1.webp`) siguen listadas abajo con su licencia.
@@ -75,3 +73,17 @@ Total: fotografías con licencia registrada listadas abajo.
 |---|---|---|---|
 | otros-hogar-2.webp | Red thread (yarn).jpg | 多多123 | [fuente](https://commons.wikimedia.org/wiki/File:Red_thread_(yarn).jpg) |
 
+
+
+## Nouvelles références du catalogue
+
+- prod-33-1.webp | Anand Parthasarathy in MiStore Bangalore | by-sa | "Anand Parthasarathy in MiStore Bangalore" by Anapart is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.
+- prod-34-1.webp | 08.LauderdaleByTheSea.FL.11January2023 | by-sa | "08.LauderdaleByTheSea.FL.11January2023" by Elvert Barnes is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-34-2.webp | 09.LauderdaleByTheSea.FL.11January2023 | by-sa | "09.LauderdaleByTheSea.FL.11January2023" by Elvert Barnes is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-35-1.webp | the game we play | by-nd | "the game we play" by timsnell is licensed under CC BY-ND 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-nd/2.0/.
+- prod-35-2.webp | SIE headquarters with event lighting | by-sa | "SIE headquarters with event lighting" by Coolcaesar is licensed under CC BY-SA 4.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/4.0/.
+- prod-36-1.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-36-2.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-36-3.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-36-4.webp | Citroën GT | by-sa | "Citroën GT" by achimh is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.
+- prod-37-1.webp | Dualsense controller | by-sa | "Dualsense controller" by Sergey Galyonkin is licensed under CC BY-SA 2.0. To view a copy of this license, visit https://creativecommons.org/licenses/by-sa/2.0/.

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+﻿import { useState, type FormEvent } from 'react';
 import { ArrowRight, Search, Users, Package, Zap, ShieldCheck } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/catalog';
 import { isValidEmail } from '../lib/commerce';
@@ -15,7 +15,6 @@ interface HomeViewProps {
   categories: Category[];
   products: Product[];
   settings: GeneralSettings;
-  onSelectCategory: (categoryId: string) => void;
   onSelectProduct: (product: Product) => void;
   onAddToCart: (product: Product) => void;
   onNavigate: (view: AppView) => void;
@@ -26,7 +25,6 @@ export function HomeView({
   categories,
   products,
   settings,
-  onSelectCategory,
   onSelectProduct,
   onAddToCart,
   onNavigate,
@@ -201,6 +199,7 @@ export function HomeView({
                   delay={100}
                   suffix="+"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">Referencias seleccionadas</p>
@@ -217,6 +216,7 @@ export function HomeView({
                   delay={300}
                   suffix=" años"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">De garantía legal en España</p>
@@ -233,6 +233,7 @@ export function HomeView({
                   delay={500}
                   prefix="€"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">Envío gratuito desde</p>
@@ -249,84 +250,12 @@ export function HomeView({
                   delay={700}
                   suffix="+ años"
                   className="inline"
+                  animateOnScroll={false}
                 />
               </p>
               <p className="text-xs text-white/70">Experiencia en el sector</p>
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Editorial marquee — category index */}
-      <div className="overflow-hidden border-b border-[#E5E5E0] bg-[#F6F6F4] py-4" aria-hidden="true">
-        <div className="marquee-track flex w-max items-center gap-8 pr-8">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex items-center gap-8">
-              {categories.map((cat) => (
-                <span key={`${copy}-${cat.id}`} className="flex items-center gap-8 whitespace-nowrap">
-                  <span className="font-serif-display text-xl md:text-2xl italic text-[#141413]">{cat.name}</span>
-                  <span className="h-1.5 w-1.5 rotate-45 bg-[#A6894E]" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Categories editorial index */}
-      <section className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-20 border-b border-[#E5E5E0]">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-              <span className="text-gold-text">—</span> Categorías
-            </p>
-            <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
-              Seis familias, <em className="italic text-[#876E3A]">un hogar en orden</em>
-            </h2>
-          </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('catalog')}
-            className="text-xs font-medium text-[#141413] underline underline-offset-4 hover:text-[#876E3A] cursor-pointer self-start sm:self-auto"
-          >
-            Ver las {publishedCount} referencias
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
-          {categories.map((cat, idx) => {
-            const count = products.filter((p) => p.published && p.categoryId === cat.id).length;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => onSelectCategory(cat.id)}
-                className="group flex items-center justify-between gap-4 py-5 border-t border-[#E5E5E0] text-left hover:border-[#141413] transition-colors cursor-pointer"
-              >
-                <div className="min-w-0">
-                  <h3 className="font-serif-display text-[22px] leading-tight font-medium text-[#141413] group-hover:text-[#876E3A] transition-colors">
-                    {cat.name}
-                  </h3>
-                  <p className="text-xs text-[#5A5A56] mt-1.5 tabular-nums">
-                    {count} {count === 1 ? 'referencia' : 'referencias'}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-4">
-                  {cat.imageUrl && (
-                    <LazyImage
-                      src={cat.imageUrl}
-                      alt=""
-                      className="hidden h-14 w-20 object-cover transition-transform duration-500 group-hover:scale-[1.04] sm:block"
-                    />
-                  )}
-                  <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[#5A5A56] transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#141413]"
-                    aria-hidden="true"
-                  />
-                </div>
-              </button>
-            );
-          })}
         </div>
       </section>
 

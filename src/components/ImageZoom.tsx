@@ -46,6 +46,29 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
     };
   }, [zoomed, handleWheel]);
 
+  useEffect(() => {
+    setZoomed(false);
+    setScale(1);
+    setPosition({ x: 0, y: 0 });
+  }, [src]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [open]);
+
   return (
     <>
       {/* Thumbnail with zoom trigger */}
@@ -63,16 +86,22 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
         </div>
       </div>
 
-      {/* Lightbox dialog */}
-      <dialog
-        open={open}
-        onClick={(e) => e.target === e.currentTarget && setOpen(false)}
-        className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 sm:p-6 md:p-8"
-      >
+      {/* Lightbox dialog: only mounted while open so closed dialog styles cannot cover the page */}
+      {open && (
+        <dialog
+          open
+          onCancel={(e) => {
+            e.preventDefault();
+            setOpen(false);
+          }}
+          onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+          className="fixed inset-0 z-[100] m-0 h-full max-h-none w-full max-w-none border-0 bg-black/90 flex items-center justify-center p-4 sm:p-6 md:p-8"
+        >
         <div className="relative flex flex-col items-center justify-center w-full max-h-full">
           <button
             type="button"
             onClick={() => setOpen(false)}
+            aria-label="Cerrar imagen ampliada"
             className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
           >
             <X className="w-5 h-5" aria-hidden="true" />
@@ -105,16 +134,16 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
                 <button
                   type="button"
                   onClick={() => setScale((prev) => Math.max(1, prev - 0.2))}
-                  className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer"
-                  title="Alejar"
+                  aria-label="Alejar"
+                  className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   <ZoomOut className="w-3 h-3" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setScale((prev) => Math.min(4, prev + 0.2))}
-                  className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer"
-                  title="Acercar"
+                  aria-label="Acercar"
+                  className="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A6894E]"
                 >
                   <ZoomIn className="w-3 h-3" aria-hidden="true" />
                 </button>
@@ -124,7 +153,8 @@ export function ImageZoom({ src, alt }: ImageZoomProps) {
 
           <p className="mt-3 text-xs text-white/70 text-center">{alt}</p>
         </div>
-      </dialog>
+        </dialog>
+      )}
     </>
   );
 }

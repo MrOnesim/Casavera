@@ -112,13 +112,6 @@ export function Footer({ settings, onNavigate, onOpenLegal }: FooterProps) {
           </div>
           <div className="text-[11px] text-white/55 md:text-right leading-relaxed">
             <p>© {year} Casavera · {settings.storeName}</p>
-            <button
-              type="button"
-              onClick={() => onNavigate('admin')}
-              className={`mt-1 text-white/45 hover:text-white ${FOCUS}`}
-            >
-              Acceso administración
-            </button>
           </div>
         </div>
       </div>

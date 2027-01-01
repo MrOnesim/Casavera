@@ -58,6 +58,14 @@ export function roundCurrency(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+export function isPromotionExpired(expiresAt?: string, now = Date.now()): boolean {
+  if (!expiresAt) return false;
+  const expiration = /^\d{4}-\d{2}-\d{2}$/.test(expiresAt)
+    ? Date.parse(`${expiresAt}T23:59:59.999Z`)
+    : Date.parse(expiresAt);
+  return !Number.isFinite(expiration) || expiration < now;
+}
+
 export interface CartTotals {
   subtotal: number;
   discount: number;
@@ -78,7 +86,7 @@ export function calculateCartTotals(
   const itemCount = items.reduce((sum, item) => sum + Math.max(0, item.quantity), 0);
 
   let discount = 0;
-  if (promo && promo.active && subtotal >= promo.minSubtotal && subtotal > 0) {
+  if (promo && promo.active && !isPromotionExpired(promo.expiresAt) && subtotal >= promo.minSubtotal && subtotal > 0) {
     if (promo.discountType === 'percent') {
       discount = roundCurrency((subtotal * Math.min(100, Math.max(0, promo.discountValue))) / 100);
     } else {

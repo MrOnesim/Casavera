@@ -1,0 +1,1 @@
+Fix CountUp animations to trigger immediately (inside Reveal) and fix product view blockage by displaying main image directly
