@@ -10,7 +10,8 @@
     "start": "vite preview",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "lint": "tsc --noEmit",
-    "test": "node --test src/lib/commerce.test.ts"
+    "test": "node --test src/lib/commerce.test.ts",
+    "audit:images": "node scripts/audit-images.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
