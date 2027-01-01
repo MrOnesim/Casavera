@@ -704,7 +704,7 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
         searchAction={searchAction}
       />
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-        <span className="text-gold-text">—</span> Atención al cliente
+        Atención al cliente
       </p>
       <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413]">Contacto</h1>
       <p className="text-sm text-[#5A5A56] mt-3 max-w-xl leading-relaxed">
@@ -763,7 +763,7 @@ export function ContactView({ settings }: { settings: GeneralSettings }) {
       {/* Trust FAQ — answers drawn from the store's real policies */}
       <section className="mt-14 border-t border-[#E5E5E0] pt-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Preguntas frecuentes
+          Preguntas frecuentes
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-8">
           Comprar con <em className="italic text-[#876E3A]">tranquilidad</em>
@@ -862,7 +862,7 @@ export function LegalView({ pageKey, settings }: { pageKey: LegalPageKey; settin
         searchAction={searchAction}
       />
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-        <span className="text-gold-text">—</span> Documentación legal
+        Documentación legal
       </p>
       <div className="flex items-center gap-3 mb-8">
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#A6894E]/10 text-[#A6894E]" aria-hidden="true">

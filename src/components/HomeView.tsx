@@ -1,7 +1,7 @@
 ﻿import { useState, type FormEvent } from 'react';
 import { ArrowRight, Search, Users, Package, Zap, ShieldCheck } from 'lucide-react';
 import { HERO_IMAGE_URL } from '../data/catalog';
-import { isValidEmail, bySpotlightThenFeatured } from '../lib/commerce';
+import { isValidEmail, bySpotlightThenFeatured, SPOTLIGHT_CATEGORY_IDS } from '../lib/commerce';
 import { subscribeNewsletter } from '../lib/storeService';
 import type { AppView, Category, GeneralSettings, Product } from '../types';
 import { ProductCard } from './ProductCard';
@@ -39,6 +39,11 @@ export function HomeView({
   // Vitrine : les trottinettes, consoles PS, manettes et jeux s'affichent en haut.
   const bySpotlight = (a: Product, b: Product) => bySpotlightThenFeatured(a, b);
   const featuredProducts = products.filter((p) => p.published && p.featured).sort(bySpotlight).slice(0, 6);
+  const otherProducts = categories
+    .filter((category) => category.active && !SPOTLIGHT_CATEGORY_IDS.includes(category.id))
+    .map((category) => products.find((product) => product.published && product.categoryId === category.id))
+    .filter((product): product is Product => product !== undefined)
+    .slice(0, 6);
   const offerProducts = products.filter((p) => p.published && p.isOffer).sort(bySpotlight).slice(0, 3);
   const newArrivals = products.filter((p) => p.published && p.isNew).sort(bySpotlight).slice(0, 3);
   const publishedCount = products.filter((p) => p.published).length;
@@ -266,7 +271,7 @@ export function HomeView({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-              <span className="text-gold-text">—</span> Selección destacada
+              PlayStation · patinetes · juegos en disco
             </p>
             <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
               Imprescindibles{' '}
@@ -300,6 +305,44 @@ export function HomeView({
         </div>
       </section>
 
+      {/* Other product categories */}
+      {otherProducts.length > 0 && (
+        <section className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-20 border-b border-[#E5E5E0]">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
+                Más allá de la selección
+              </p>
+              <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
+                Más para <em className="italic text-[#876E3A]">tu hogar</em>
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5A5A56]">
+                Cocina, limpieza, climatización y otras categorías: una selección para descubrir el resto del catálogo.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('catalog')}
+              className="text-xs font-medium text-[#141413] underline underline-offset-4 hover:text-[#876E3A] cursor-pointer self-start sm:self-auto"
+            >
+              Descubrir todo el catálogo
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+            {otherProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                categoryName={categoryNameById.get(product.categoryId)}
+                onSelect={onSelectProduct}
+                onAddToCart={onAddToCart}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Offers & New Arrivals */}
       <section className="bg-[#F6F6F4] border-b border-[#E5E5E0]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-20 space-y-16">
@@ -307,7 +350,7 @@ export function HomeView({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-                  <span className="text-gold-text">—</span> Ofertas especiales
+                  Ofertas especiales
                 </p>
                 <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413]">
                   Precios reducidos <em className="italic text-[#876E3A]">hasta abril 2027</em>
@@ -338,7 +381,7 @@ export function HomeView({
             <div className="pt-8 border-t border-[#E5E5E0]">
               <div className="mb-10">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-                  <span className="text-gold-text">—</span> Nuevas incorporaciones
+                  Nuevas incorporaciones
                 </p>
                 <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413]">
                   Recién llegados <em className="italic text-[#876E3A]">al catálogo</em>
@@ -364,7 +407,7 @@ export function HomeView({
       <section className="max-w-[1280px] mx-auto px-5 md:px-10 py-16 md:py-20">
         <Reveal className="max-w-xl mx-auto text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A] mb-3">
-            <span className="text-gold-text">—</span> Boletín CASAVERA
+            Boletín CASAVERA
           </p>
           <h2 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
             Novedades y <em className="italic text-[#876E3A]">códigos promocionales</em>

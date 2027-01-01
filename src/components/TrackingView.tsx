@@ -97,7 +97,7 @@ export function TrackingView({ initialCode = '' }: TrackingViewProps) {
       />
       <div className="text-center max-w-lg mx-auto mb-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Seguimiento
+          Seguimiento
         </p>
         <h1 className="font-serif-display text-[clamp(2.2rem,5vw,3.4rem)] font-medium leading-[1.05] text-[#141413]">
           Consulta el estado de <em className="italic text-[#876E3A]">tu pedido</em>

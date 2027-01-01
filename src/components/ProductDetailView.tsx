@@ -406,7 +406,7 @@ export function ProductDetailView({
       {/* FAQ Accordion */}
       <section className="mt-16 pt-12 border-t border-[#E5E5E0]">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Preguntas frecuentes
+          Preguntas frecuentes
         </p>
         <h2 className="font-serif-display text-[clamp(1.7rem,3vw,2.3rem)] font-medium leading-[1.05] text-[#141413] mb-8">Resolvemos tus <em className="italic text-[#876E3A]">dudas</em></h2>
         <div className="divide-y divide-[#E5E5E0] max-w-2xl">
@@ -436,7 +436,7 @@ export function ProductDetailView({
       {related.length > 0 && (
         <section className="mt-16 pt-12 border-t border-[#E5E5E0]">
           <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-            <span className="text-gold-text">—</span> Seguir explorando
+            Seguir explorando
           </p>
           <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-8">Productos <em className="italic text-[#876E3A]">relacionados</em></h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">

@@ -370,7 +370,7 @@ export function CheckoutView({
       />
       <div className="border-b border-[#E5E5E0] pb-6 mb-10">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Proceso de compra
+          Proceso de compra
         </p>
         <h1 className="font-serif-display text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.05] text-[#141413]">
           {step <= 4 ? 'Finalizar pedido' : step === 5 ? 'Transferencia y justificante' : 'Justificante recibido'}
@@ -536,7 +536,7 @@ export function CheckoutView({
               <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
-                    <span className="text-gold-text">—</span> Completa tu compra
+                    Completa tu compra
                   </h3>
                   <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
                 </div>
@@ -718,7 +718,7 @@ export function CheckoutView({
               <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
-                    <span className="text-gold-text">—</span> Completa tu compra
+                    Completa tu compra
                   </h3>
                   <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
                 </div>
@@ -819,7 +819,7 @@ export function CheckoutView({
               <div className="pt-4 border-t border-[#E5E5E0] space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#876E3A]">
-                    <span className="text-gold-text">—</span> Completa tu compra
+                    Completa tu compra
                   </h3>
                   <span className="text-[10px] text-[#5A5A56]">{relatedProducts.length} sugeridos</span>
                 </div>

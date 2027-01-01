@@ -93,7 +93,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Hero Section */}
       <section className="text-center mb-16 md:mb-24">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Quiénes somos
+          Quiénes somos
         </p>
         <h1 className="font-serif-display text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-[#141413] mb-6">
           CASAVERA: <em className="italic text-[#876E3A]">electrodomésticos con transparencia real</em>
@@ -158,7 +158,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Company Info & Legal Transparency */}
       <section className="mb-16 md:mb-24 border-t border-[#E5E5E0] pt-16">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Transparencia legal y domicilio
+          Transparencia legal y domicilio
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10">
           Datos fiscales y registro <span className="text-[#876E3A]">verificables</span>
@@ -232,7 +232,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Our Values */}
       <section className="mb-16 md:mb-24">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Nuestros principios
+          Nuestros principios
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10 text-center">
           Lo que <span className="text-[#876E3A]">guía cada decisión</span>
@@ -253,7 +253,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* Team */}
       <section className="mb-16 md:mb-24 border-t border-[#E5E5E0] pt-16">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> El equipo
+          El equipo
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10 text-center">
           Personas reales <span className="text-[#876E3A]">detrás de cada pedido</span>
@@ -279,7 +279,7 @@ export function AboutView({ settings }: { settings: GeneralSettings }) {
       {/* History / Milestones */}
       <section className="mb-16 md:mb-24">
         <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#876E3A]">
-          <span className="text-gold-text">—</span> Nuestra historia
+          Nuestra historia
         </p>
         <h2 className="font-serif-display text-[clamp(1.9rem,4vw,2.75rem)] font-medium leading-[1.05] text-[#141413] mb-10 text-center">
           Hitos de <span className="text-[#876E3A]">crecimiento responsable</span>
