@@ -110,8 +110,6 @@ export function CartDrawer({
     };
   }, [open]);
 
-  if (!open) return null;
-
   const totals = calculateCartTotals(items, settings, appliedPromo);
   const remainingForFree = Math.max(0, settings.freeShippingThreshold - (totals.subtotal - totals.discount));
 
@@ -130,6 +128,8 @@ export function CartDrawer({
     if (deliveryDate.getDay() === 6) deliveryDate.setDate(deliveryDate.getDate() + 2); // Saturday -> Monday
     return deliveryDate.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
   }, [items]);
+
+  if (!open) return null;
 
   const handlePromo = async (e: FormEvent) => {
     e.preventDefault();
