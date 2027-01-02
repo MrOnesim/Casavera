@@ -105,8 +105,8 @@ export function HomeView({
   return (
     <main>
       <SEOHead
-        title="CASAVERA — Electrodomésticos y Hogar en España"
-        description="Tienda online española especializada en electrodomésticos, pequeños aparatos de cocina, climatización, cuidado personal y soluciones de almacenamiento con IVA incluido."
+        title="CASAVERA — Tecnología, movilidad y hogar en España"
+        description="Descubre consolas, videojuegos, patinetes eléctricos y productos para el hogar en CASAVERA. Precios con IVA incluido y pago por transferencia bancaria verificada."
         canonical="https://casavera.es/"
         ogImage={HERO_IMAGE_URL}
         ogType="website"
@@ -134,16 +134,16 @@ export function HomeView({
                 Colección {settings.campaignPeriod || 'Enero – Abril 2027'} · España
               </p>
               <h1 className="font-serif-display text-[clamp(2.7rem,6vw,4.5rem)] font-medium leading-[1.02] text-white">
-                Electrodomésticos sobrios para un{' '}
+                Tecnología, movilidad y soluciones para tu{' '}
                 {heroPill && (
                   <span className="mx-1 inline-block h-[0.68em] w-[1.85em] overflow-hidden rounded-full align-[-0.1em]" aria-hidden="true">
                     <LazyImage src={heroPill} alt="" className="h-full w-full" priority={true} />
                   </span>
                 )}{' '}
-                <em className="italic text-[#E7CF9B]">hogar en orden</em>
+                <em className="italic text-[#E7CF9B]">día a día</em>
               </h1>
               <p className="mt-6 text-base text-white/85 leading-relaxed max-w-[46ch]">
-                {publishedCount} referencias de cocina, limpieza y cuidado personal. IVA incluido. Pago por transferencia verificada.
+                {publishedCount} productos para tu día a día: consolas, videojuegos, patinetes eléctricos y artículos para el hogar. Precios con IVA incluido y pago por transferencia verificada.
               </p>
             </div>
 
@@ -157,7 +157,7 @@ export function HomeView({
                   type="search"
                   value={heroSearch}
                   onChange={(e) => setHeroSearch(e.target.value)}
-                  placeholder="Buscar freidora, espresso, purificador..."
+                  placeholder="Buscar PS5, patinete, cafetera..."
                   className="min-w-0 flex-1 px-4 py-3.5 text-sm bg-transparent text-[#141413] placeholder:text-[#5A5A56]/70 focus:outline-none"
                 />
                 <button
